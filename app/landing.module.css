@@ -43,28 +43,6 @@
   justify-self: start;
 }
 
-.wordmarkText {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  line-height: 1;
-}
-
-.wordmarkText strong {
-  font-size: 15px;
-  font-weight: 800;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-}
-
-.wordmarkText small {
-  font-size: 9.5px;
-  font-weight: 500;
-  letter-spacing: 0.32em;
-  text-transform: uppercase;
-  opacity: 0.75;
-}
-
 .navLinks {
   display: flex;
   gap: 36px;
@@ -215,7 +193,7 @@
   line-height: 1.02;
   letter-spacing: -0.035em;
   margin: 0;
-  max-width: 14ch;
+  max-width: 16ch;
   text-wrap: balance;
 }
 
@@ -379,7 +357,7 @@
 /* ───────── Premise ───────── */
 
 .premise {
-  padding: clamp(88px, 13vw, 168px) clamp(20px, 5vw, 72px);
+  padding: clamp(88px, 13vw, 168px) clamp(20px, 5vw, 72px) clamp(28px, 4vw, 48px);
 }
 
 .premiseText {
@@ -886,10 +864,6 @@
     display: none;
   }
 
-  .wordmarkText small {
-    display: none;
-  }
-
   .navSignIn {
     padding: 10px 12px;
   }
@@ -1227,9 +1201,7 @@
 /* ═════════ Responsive refinements ═════════ */
 
 .navSignIn,
-.navSignUp,
-.wordmarkText strong,
-.wordmarkText small {
+.navSignUp {
   white-space: nowrap;
 }
 
@@ -1288,7 +1260,7 @@
   }
 
   .premise {
-    padding-block: 72px;
+    padding-block: 72px 24px;
   }
 
   .upcomingRow {
@@ -1316,14 +1288,6 @@
 
 /* Very small phones */
 @media (max-width: 360px) {
-  .wordmarkText {
-    display: none;
-  }
-
-  .navSignIn {
-    padding-inline: 8px;
-  }
-
   .headline {
     font-size: 36px;
   }
@@ -1333,4 +1297,54 @@
   .headline {
     font-size: clamp(48px, 8.4vw, 68px);
   }
+}
+
+/* Small phones: the longer "Create an account" button needs the room, and
+   the hero still offers "I already have an account". */
+@media (max-width: 400px) {
+  .navSignIn {
+    display: none;
+  }
+
+  .navSignUp {
+    padding: 10px 16px;
+  }
+}
+
+/* ───────── Scripture ───────── */
+
+.scripture {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 clamp(20px, 5vw, 72px) clamp(64px, 8vw, 104px);
+}
+
+.scriptureRule {
+  width: 1px;
+  height: clamp(32px, 4vw, 48px);
+  background: var(--copper);
+  margin-bottom: clamp(20px, 3vw, 32px);
+}
+
+.scriptureQuote {
+  margin: 0;
+  max-width: 24ch;
+  font-family: var(--font-hanken), var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(26px, 3.4vw, 46px);
+  line-height: 1.16;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+  max-width: 22em;
+}
+
+.scriptureRef {
+  margin: 26px 0 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--copper);
 }

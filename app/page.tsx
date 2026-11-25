@@ -8,15 +8,16 @@ import { getSessionUser } from "@/lib/session";
 import { LESSONS } from "@/lib/lessons-data";
 import { PRODUCTS, formatCents } from "@/lib/products";
 import { PASS_THRESHOLD, MAX_ATTEMPTS } from "@/lib/progress";
-import { LogoMark } from "@/components/Logo";
+import { KcaLogo } from "@/components/Logo";
 import heroPhoto from "@/public/images/hero.jpg";
 import { LandingMotion } from "./LandingMotion";
 import styles from "./landing.module.css";
 
 export const metadata: Metadata = {
-  title: "Kingdom Culture Academy · A Journey into the Culture of Heaven on Earth",
+  title:
+    "Kingdom Culture Academy · A Journey into the Culture of Heaven on Earth",
   description:
-    "A ten-lesson journey that unlearns the culture of earth and forms you as a citizen and ambassador of the Kingdom. Lessons, reflections, quizzes, badges and a certificate of completion.",
+    "A ten-lesson course that gives you the tools to live the culture of heaven on earth, as a citizen and ambassador of the Kingdom. Lessons, reflections, quizzes, badges and a certificate of completion.",
   alternates: { canonical: "/" },
 };
 
@@ -64,9 +65,18 @@ function splitTitle(title: string): [string, string | null] {
 
 /** Mirrors the "coming soon" courses on the member dashboard. */
 const UPCOMING = [
-  { title: "Kingdom Prayer & Intercession", body: "Learning to pray as a governing citizen, not a beggar." },
-  { title: "Marketplace Ministry", body: "Carrying kingdom culture into work, business, and industry." },
-  { title: "Family Discipleship", body: "Raising children who know their identity from day one." },
+  {
+    title: "Kingdom Prayer & Intercession",
+    body: "Learning to pray as a governing citizen, not a beggar.",
+  },
+  {
+    title: "Marketplace Ministry",
+    body: "Carrying kingdom culture into work, business, and industry.",
+  },
+  {
+    title: "Family Discipleship",
+    body: "Raising children who know their identity from day one.",
+  },
 ];
 
 const STEPS = [
@@ -106,12 +116,12 @@ export default async function LandingPage() {
 
       {/* ───────── Nav (fixed) ───────── */}
       <header className={styles.nav}>
-        <Link href="/" className={styles.wordmark} aria-label="Kingdom Culture Academy">
-          <LogoMark size={46} />
-          <span className={styles.wordmarkText}>
-            <strong>Kingdom</strong>
-            <small>Culture Academy</small>
-          </span>
+        <Link
+          href="/"
+          className={styles.wordmark}
+          aria-label="Kingdom Culture Academy"
+        >
+          <KcaLogo height={40} />
         </Link>
         <nav className={styles.navLinks} aria-label="Sections">
           <a href="#journey">The Journey</a>
@@ -123,7 +133,7 @@ export default async function LandingPage() {
             Sign in
           </Link>
           <Link href="/login?mode=register" className={styles.navSignUp}>
-            Sign up
+            Create an account
           </Link>
         </div>
         <div className={styles.progress} aria-hidden="true" />
@@ -134,20 +144,30 @@ export default async function LandingPage() {
         <section className={styles.hero}>
           <div className={styles.heroInner}>
             <div className={styles.heroCopy}>
-              <p className={`${styles.kicker} ${styles.intro}`} style={{ "--d": 0 } as CssVars}>
+              <p
+                className={`${styles.kicker} ${styles.intro}`}
+                style={{ "--d": 0 } as CssVars}
+              >
                 The Kingdom Course
               </p>
               <h1 className={styles.headline}>
-                <Words text="Unlearn the culture of earth." />
+                <Words text="The tools to live" />
                 <em>
-                  <Words text="Live the culture of heaven." start={5} />
+                  <Words text="the culture of heaven on earth." start={4} />
                 </em>
               </h1>
-              <p className={`${styles.lede} ${styles.intro}`} style={{ "--d": 1 } as CssVars}>
-                The flagship course of Kingdom Culture Academy. Ten lessons that form you as a citizen and an
-                ambassador of the Kingdom, at the pace of your own life.
+              <p
+                className={`${styles.lede} ${styles.intro}`}
+                style={{ "--d": 1 } as CssVars}
+              >
+                Our flagship course. Ten lessons, reflections and quizzes that
+                equip you to live as a citizen and ambassador of the Kingdom,
+                right where you are.
               </p>
-              <div className={`${styles.ctaRow} ${styles.intro}`} style={{ "--d": 2 } as CssVars}>
+              <div
+                className={`${styles.ctaRow} ${styles.intro}`}
+                style={{ "--d": 2 } as CssVars}
+              >
                 <Link href="/login?mode=register" className={styles.ctaPrimary}>
                   Begin the journey
                   <span aria-hidden="true">→</span>
@@ -170,7 +190,10 @@ export default async function LandingPage() {
               <div className={styles.archTint} />
               <figcaption className={styles.archCaption}>
                 <span>Matthew 6:10</span>
-                <q>Your kingdom come, your will be done, on earth as it is in heaven.</q>
+                <q>
+                  Your kingdom come, your will be done, on earth as it is in
+                  heaven.
+                </q>
               </figcaption>
             </figure>
           </div>
@@ -188,10 +211,21 @@ export default async function LandingPage() {
         {/* ───────── Premise ───────── */}
         <section className={styles.premise}>
           <p className={styles.premiseText} data-scrub="">
-            <ScrubWords text="Every citizen is shaped by the culture they were raised in. This course asks a plain question:" />
+            <ScrubWords text="Every citizen is shaped by the culture they were raised in. This course gives you the culture of heaven:" />
             <em>
-              <ScrubWords text="what culture are you actually living from?" />
+              <ScrubWords text="10 lessons teaching you God's precepts" />
             </em>
+          </p>
+        </section>
+
+        {/* ───────── Scripture ───────── */}
+        <section className={styles.scripture}>
+          <span className={styles.scriptureRule} aria-hidden="true" />
+          <blockquote className={styles.scriptureQuote} {...rv("words")}>
+            <Words text="“Seek first the kingdom of God and his righteousness, and all these things will be added to you.”" />
+          </blockquote>
+          <p className={styles.scriptureRef} {...rv("up", 5)}>
+            Matthew 6:33
           </p>
         </section>
 
@@ -207,8 +241,8 @@ export default async function LandingPage() {
               <Words text="One formation." start={2} />
             </h2>
             <p className={styles.sectionLede} {...rv("up", 4)}>
-              From the original mandate to the eternal kingdom, each lesson builds on the last and closes with a seal
-              you earn.
+              From the original mandate to the eternal kingdom, each lesson
+              builds on the last and closes with a seal you earn.
             </p>
           </div>
 
@@ -216,8 +250,14 @@ export default async function LandingPage() {
             {LESSONS.map((lesson) => {
               const [main, sub] = splitTitle(lesson.title);
               return (
-                <li key={lesson.num} className={styles.lessonRow} {...rv("row")}>
-                  <span className={styles.lessonNum}>{String(lesson.num).padStart(2, "0")}</span>
+                <li
+                  key={lesson.num}
+                  className={styles.lessonRow}
+                  {...rv("row")}
+                >
+                  <span className={styles.lessonNum}>
+                    {String(lesson.num).padStart(2, "0")}
+                  </span>
                   <div className={styles.lessonBody}>
                     <h3 className={styles.lessonTitle}>{main}</h3>
                     {sub ? <p className={styles.lessonSub}>{sub}</p> : null}
@@ -233,10 +273,16 @@ export default async function LandingPage() {
         <section id="method" className={styles.method}>
           <div className={styles.methodInner}>
             <div className={styles.methodHead}>
-              <p className={`${styles.eyebrow} ${styles.eyebrowLight}`} {...rv("up")}>
+              <p
+                className={`${styles.eyebrow} ${styles.eyebrowLight}`}
+                {...rv("up")}
+              >
                 How it works
               </p>
-              <h2 className={`${styles.h2} ${styles.h2Light}`} {...rv("words", 1)}>
+              <h2
+                className={`${styles.h2} ${styles.h2Light}`}
+                {...rv("words", 1)}
+              >
                 <Words text="A rhythm you can keep." />
               </h2>
             </div>
@@ -265,22 +311,39 @@ export default async function LandingPage() {
 
           <div className={styles.beyondGrid}>
             <article className={styles.passport} {...rv("scale")}>
-              <span className={`${styles.corner} ${styles.cornerTL}`} aria-hidden="true" />
-              <span className={`${styles.corner} ${styles.cornerTR}`} aria-hidden="true" />
-              <span className={`${styles.corner} ${styles.cornerBL}`} aria-hidden="true" />
-              <span className={`${styles.corner} ${styles.cornerBR}`} aria-hidden="true" />
+              <span
+                className={`${styles.corner} ${styles.cornerTL}`}
+                aria-hidden="true"
+              />
+              <span
+                className={`${styles.corner} ${styles.cornerTR}`}
+                aria-hidden="true"
+              />
+              <span
+                className={`${styles.corner} ${styles.cornerBL}`}
+                aria-hidden="true"
+              />
+              <span
+                className={`${styles.corner} ${styles.cornerBR}`}
+                aria-hidden="true"
+              />
               <p className={styles.passportKicker}>Kingdom of Heaven</p>
               <h3 className={styles.passportTitle}>The Kingdom Passport</h3>
               <p className={styles.passportBody}>
-                A citizenship and ambassadorial passport, issued in your name with your photograph, a document to
-                keep as a mark of where you belong.
+                A citizenship and ambassadorial passport, issued in your name
+                with your photograph, a document to keep as a mark of where you
+                belong.
               </p>
               <span className={styles.passportNote}>Available to members</span>
             </article>
 
             <div className={styles.shelf}>
               {PRODUCTS.map((product, i) => (
-                <article key={product.id} className={styles.book} {...rv("up", i + 1)}>
+                <article
+                  key={product.id}
+                  className={styles.book}
+                  {...rv("up", i + 1)}
+                >
                   {product.coverImage ? (
                     <div className={styles.cover}>
                       <Image
@@ -295,7 +358,9 @@ export default async function LandingPage() {
                   <div className={styles.bookText}>
                     <p className={styles.bookFormat}>{product.subtitle}</p>
                     <h3 className={styles.bookTitle}>{product.name}</h3>
-                    <p className={styles.bookPrice}>{formatCents(product.priceCents)}</p>
+                    <p className={styles.bookPrice}>
+                      {formatCents(product.priceCents)}
+                    </p>
                   </div>
                 </article>
               ))}
@@ -313,12 +378,17 @@ export default async function LandingPage() {
               <Words text="This is where it begins." />
             </h2>
             <p className={styles.sectionLede} {...rv("up", 4)}>
-              The Kingdom Course is the foundation. More courses are on the way, each building on it.
+              The Kingdom Course is the foundation. More courses are on the way,
+              each building on it.
             </p>
           </div>
           <ul className={styles.upcomingList} {...rv("line")}>
             {UPCOMING.map((course, i) => (
-              <li key={course.title} className={styles.upcomingRow} {...rv("row", i * 0.5)}>
+              <li
+                key={course.title}
+                className={styles.upcomingRow}
+                {...rv("row", i * 0.5)}
+              >
                 <h3 className={styles.upcomingTitle}>{course.title}</h3>
                 <p className={styles.upcomingBody}>{course.body}</p>
                 <span className={styles.upcomingTag}>Coming soon</span>
