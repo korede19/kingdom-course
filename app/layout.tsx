@@ -29,25 +29,27 @@ const unbounded = Unbounded({
 
 const APP_URL = (process.env.NEXT_PUBLIC_APP_URL || "https://kingdomcultureacademy.com").replace(/\/$/, "");
 
+const SITE_DESCRIPTION =
+  "Kingdom Culture Academy: a ten-lesson course that gives you the tools to live the culture of heaven on earth.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(APP_URL),
   title: "Kingdom Culture Academy",
-  description:
-    "A 10-week journey into the Culture of Heaven on Earth — lessons, quizzes, badges, and a certificate of completion.",
+  description: SITE_DESCRIPTION,
+  applicationName: "Kingdom Culture Academy",
+  category: "education",
   openGraph: {
     title: "Kingdom Culture Academy",
-    description: "A 10-week journey into the Culture of Heaven on Earth.",
+    description: SITE_DESCRIPTION,
     url: APP_URL,
     siteName: "Kingdom Culture Academy",
-    images: [{ url: "/images/hero.jpg", width: 1200, height: 800, alt: "Kingdom Culture Academy" }],
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "Kingdom Culture Academy",
-    description: "A 10-week journey into the Culture of Heaven on Earth.",
-    images: ["/images/hero.jpg"],
+    description: SITE_DESCRIPTION,
   },
 };
 

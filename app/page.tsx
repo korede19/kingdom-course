@@ -13,12 +13,27 @@ import heroPhoto from "@/public/images/hero.jpg";
 import { LandingMotion } from "./LandingMotion";
 import styles from "./landing.module.css";
 
+const APP_URL = (process.env.NEXT_PUBLIC_APP_URL || "https://kingdomcultureacademy.com").replace(/\/$/, "");
+
+const PAGE_TITLE = "Kingdom Culture Academy | Live the Culture of Heaven on Earth";
+const PAGE_DESCRIPTION =
+  "A ten-lesson Kingdom course that gives you the tools to live the culture of heaven on earth. Lessons, quizzes, badges and a certificate of completion.";
+
 export const metadata: Metadata = {
-  title:
-    "Kingdom Culture Academy · A Journey into the Culture of Heaven on Earth",
-  description:
-    "A ten-lesson course that gives you the tools to live the culture of heaven on earth, as a citizen and ambassador of the Kingdom. Lessons, reflections, quizzes, badges and a certificate of completion.",
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
   alternates: { canonical: "/" },
+  openGraph: {
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    url: "/",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+  },
 };
 
 type CssVars = CSSProperties & Record<`--${string}`, string | number>;
@@ -98,6 +113,47 @@ const STEPS = [
   },
 ];
 
+function buildJsonLd() {
+  const org = `${APP_URL}/#organization`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": org,
+        name: "Kingdom Culture Academy",
+        alternateName: "KCA",
+        url: APP_URL,
+        logo: `${APP_URL}/icon.svg`,
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${APP_URL}/#website`,
+        url: APP_URL,
+        name: "Kingdom Culture Academy",
+        inLanguage: "en",
+        publisher: { "@id": org },
+      },
+      {
+        "@type": "Course",
+        "@id": `${APP_URL}/#course`,
+        name: "The Kingdom Course",
+        description: PAGE_DESCRIPTION,
+        url: APP_URL,
+        inLanguage: "en",
+        provider: { "@id": org },
+        educationalCredentialAwarded: "Certificate of completion",
+        hasCourseInstance: { "@type": "CourseInstance", courseMode: "online" },
+        syllabusSections: LESSONS.map((lesson) => ({
+          "@type": "Syllabus",
+          name: lesson.title,
+          position: lesson.num,
+        })),
+      },
+    ],
+  };
+}
+
 export default async function LandingPage() {
   const user = await getSessionUser();
   if (user) redirect("/dashboard");
@@ -112,6 +168,10 @@ export default async function LandingPage() {
 
   return (
     <div className={styles.page} data-landing="">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(buildJsonLd()).replace(/</g, "\\u003c") }}
+      />
       <LandingMotion />
 
       {/* ───────── Nav (fixed) ───────── */}
