@@ -208,25 +208,32 @@ export default async function LandingPage() {
                 className={`${styles.kicker} ${styles.intro}`}
                 style={{ "--d": 0 } as CssVars}
               >
-                The Kingdom Course
+                The Kingdom Culture Academy
               </p>
               <h1 className={styles.headline}>
-                <Words text="The tools to live" />
+                <Words text="Learn the culture of heaven" />
                 <em>
-                  <Words text="the culture of heaven on earth." start={4} />
+                  <Words text="to take dominion on earth." start={5} />
                 </em>
               </h1>
               <p
                 className={`${styles.lede} ${styles.intro}`}
                 style={{ "--d": 1 } as CssVars}
               >
-                Our flagship course. Ten lessons, reflections and quizzes that
-                equip you to live as a citizen and ambassador of the Kingdom,
-                right where you are.
+                Complete Jesus’ first command. Live as a citizen of the heavenly
+                kingdom and be prepared as its ambassador, to influence the
+                earth right where you are.
+              </p>
+              <p
+                className={`${styles.heroVerse} ${styles.intro}`}
+                style={{ "--d": 2 } as CssVars}
+              >
+                <q>Seek first the kingdom of God.</q>
+                <cite>Matthew 6:33</cite>
               </p>
               <div
                 className={`${styles.ctaRow} ${styles.intro}`}
-                style={{ "--d": 2 } as CssVars}
+                style={{ "--d": 3 } as CssVars}
               >
                 <Link href="/login?mode=register" className={styles.ctaPrimary}>
                   Begin the journey

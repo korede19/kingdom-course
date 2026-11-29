@@ -198,10 +198,10 @@
 }
 
 .headline em {
-  display: block;
+  /* inline so the gold text flows straight on from the white text, on the same lines */
+  display: inline;
   font-style: normal;
   color: var(--gold);
-  margin-top: 0.08em;
 }
 
 .lede {
@@ -1347,4 +1347,32 @@
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--copper);
+}
+
+/* Hero scripture */
+.heroVerse {
+  margin: 26px 0 0;
+  padding-left: 16px;
+  border-left: 2px solid var(--gold);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: rgba(244, 239, 227, 0.92);
+}
+
+.heroVerse q {
+  quotes: "\201C" "\201D";
+  font-weight: 600;
+}
+
+.heroVerse cite {
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
 }

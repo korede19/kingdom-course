@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
-export const alt = "Kingdom Culture Academy: the tools to live the culture of heaven on earth";
+export const alt = "Kingdom Culture Academy: learn the culture of heaven to take dominion on earth";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -48,12 +48,9 @@ export default async function OpenGraphImage() {
         </svg>
 
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 88, fontWeight: 700, lineHeight: 1.04, letterSpacing: -3 }}>The tools to live</div>
-          <div style={{ fontSize: 88, fontWeight: 700, lineHeight: 1.04, letterSpacing: -3, color: GOLD }}>
-            the culture of heaven
-          </div>
-          <div style={{ fontSize: 88, fontWeight: 700, lineHeight: 1.04, letterSpacing: -3, color: GOLD }}>
-            on earth.
+          <div style={{ fontSize: 74, fontWeight: 700, lineHeight: 1.04, letterSpacing: -3 }}>Learn the culture of heaven</div>
+          <div style={{ fontSize: 74, fontWeight: 700, lineHeight: 1.04, letterSpacing: -3, color: GOLD }}>
+            to take dominion on earth.
           </div>
           <div
             style={{
