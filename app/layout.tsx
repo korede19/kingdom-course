@@ -13,6 +13,8 @@ const spectral = Spectral({
   weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
   variable: "--font-spectral",
+  // Used only inside the course app: don't preload it on the public marketing pages.
+  preload: false,
 });
 
 const hanken = Hanken_Grotesk({
@@ -25,6 +27,8 @@ const unbounded = Unbounded({
   subsets: ["latin"],
   weight: ["500", "600", "700", "800"],
   variable: "--font-unbounded",
+  // Used only inside the course app: don't preload it on the public marketing pages.
+  preload: false,
 });
 
 const APP_URL = (process.env.NEXT_PUBLIC_APP_URL || "https://kingdomcultureacademy.com").replace(/\/$/, "");
@@ -38,6 +42,10 @@ export const metadata: Metadata = {
   description: SITE_DESCRIPTION,
   applicationName: "Kingdom Culture Academy",
   category: "education",
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION } : undefined,
+  },
   openGraph: {
     title: "Kingdom Culture Academy",
     description: SITE_DESCRIPTION,

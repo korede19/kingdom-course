@@ -1,0 +1,600 @@
+/* Shared by the landing page header and the marketing-site header. Colours are literal
+   because the phone menu is portalled to <body>, outside either page's CSS variables. */
+
+.skip {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 300;
+  padding: 12px 18px;
+  border-radius: 10px;
+  background: #f2c99b;
+  color: #0b2622;
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip:focus {
+  transform: none;
+  outline: 3px solid #0b2622;
+  outline-offset: 2px;
+}
+
+/* ───────── Brand (logo) ───────── */
+
+.brand {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  text-decoration: none;
+  animation: brandIn 0.45s ease both;
+}
+
+@keyframes brandIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+.brandName {
+  font-family: var(--font-hanken), var(--font-sans), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 23px;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: #f4efe3;
+}
+
+.brandTag {
+  margin-top: 4px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #f2c99b;
+  white-space: nowrap;
+}
+
+@media (max-width: 380px) {
+  .brandName {
+    font-size: 20px;
+  }
+
+  .brandTag {
+    font-size: 9px;
+    letter-spacing: 0.14em;
+  }
+}
+
+/* ───────── Desktop mega menu ───────── */
+
+.megaRoot {
+  display: contents;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.triggerGroup {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  transition: background 0.2s ease;
+}
+
+.triggerGroup:hover,
+.triggerGroup[data-open] {
+  background: rgba(244, 239, 227, 0.1);
+}
+
+.trigger {
+  position: relative;
+  padding: 10px 2px 10px 16px;
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  color: rgba(244, 239, 227, 0.82);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.triggerGroup:hover .trigger,
+.triggerGroup[data-open] .trigger,
+.trigger[aria-current] {
+  color: #f4efe3;
+}
+
+.trigger[aria-current]::after {
+  content: "";
+  position: absolute;
+  left: 16px;
+  right: 2px;
+  bottom: 4px;
+  height: 2px;
+  border-radius: 2px;
+  background: #f2c99b;
+}
+
+.caretButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  padding: 0 12px 0 6px;
+  border: 0;
+  border-radius: 0 999px 999px 0;
+  background: transparent;
+  color: rgba(244, 239, 227, 0.82);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.triggerGroup:hover .caretButton,
+.caretButton[aria-expanded="true"] {
+  color: #f4efe3;
+}
+
+.caret {
+  transition: transform 0.25s ease;
+}
+
+.caretButton[aria-expanded="true"] .caret {
+  transform: rotate(180deg);
+}
+
+.trigger:focus-visible,
+.caretButton:focus-visible,
+.megaLink:focus-visible,
+.megaCta:focus-visible,
+.megaFeature:focus-visible,
+.megaFootnote a:focus-visible,
+.menuButton:focus-visible,
+.closeButton:focus-visible,
+.sheetLink:focus-visible,
+.sheetGhost:focus-visible,
+.sheetPrimary:focus-visible,
+.brand:focus-visible {
+  outline: 3px solid #f2c99b;
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+.mega {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  z-index: 60;
+  background: #0b2622;
+  border-top: 1px solid rgba(244, 239, 227, 0.14);
+  border-bottom: 1px solid rgba(244, 239, 227, 0.14);
+  box-shadow: 0 40px 60px -36px rgba(0, 0, 0, 0.7);
+  padding: 34px max(clamp(20px, 5vw, 72px), calc((100% - 1240px) / 2)) 40px;
+  color: #f4efe3;
+  animation: megaIn 0.2s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes megaIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+.megaInner {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5.5fr) minmax(0, 3.5fr);
+  gap: clamp(28px, 4vw, 64px);
+  align-items: start;
+}
+
+.megaEyebrow {
+  margin: 0 0 12px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #f2c99b;
+}
+
+.megaBlurb {
+  margin: 0 0 22px;
+  font-family: var(--font-hanken), var(--font-sans), system-ui, sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+
+.megaCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 24px;
+  border-radius: 999px;
+  background: #f2c99b;
+  color: #0b2622;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.megaCta:hover {
+  background: #f7dab7;
+}
+
+.megaFootnote {
+  margin: 16px 0 0;
+  font-size: 14px;
+  color: rgba(244, 239, 227, 0.68);
+}
+
+.megaFootnote a {
+  color: #f2c99b;
+  font-weight: 600;
+}
+
+.megaLinks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 4px;
+}
+
+.megaLink {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  text-decoration: none;
+  color: #f4efe3;
+  transition: background 0.2s ease;
+}
+
+.megaLink:hover {
+  background: rgba(244, 239, 227, 0.08);
+}
+
+.megaLinkLabel {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+}
+
+.megaLinkHint {
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: rgba(244, 239, 227, 0.68);
+}
+
+.megaFeature {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px;
+  border-radius: 18px;
+  background: rgba(244, 239, 227, 0.07);
+  border: 1px solid rgba(244, 239, 227, 0.12);
+  color: #f4efe3;
+  text-decoration: none;
+}
+
+a.megaFeature {
+  transition: background 0.2s ease;
+}
+
+a.megaFeature:hover {
+  background: rgba(244, 239, 227, 0.12);
+}
+
+.featureTitle {
+  font-family: var(--font-hanken), var(--font-sans), system-ui, sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.featureText {
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: rgba(244, 239, 227, 0.72);
+}
+
+.covers {
+  display: flex;
+  margin-bottom: 6px;
+}
+
+.coverThumb {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 2px solid #0b2622;
+  margin-left: calc(var(--n, 0) * -14px);
+  transform: rotate(calc((var(--n, 0) - 1) * 4deg));
+}
+
+.glance {
+  margin: 0 0 4px;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  gap: 18px;
+  font-size: 13.5px;
+  color: rgba(244, 239, 227, 0.72);
+}
+
+.glance li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.glance strong {
+  font-family: var(--font-hanken), var(--font-sans), system-ui, sans-serif;
+  font-size: 26px;
+  line-height: 1;
+  color: #f2c99b;
+}
+
+/* ───────── Menu button (below 1280px) ───────── */
+
+.menuButton {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 239, 227, 0.32);
+  background: transparent;
+  color: #f4efe3;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.menuButton:hover {
+  background: rgba(244, 239, 227, 0.1);
+}
+
+@media (max-width: 1279px) {
+  .megaRoot {
+    display: none;
+  }
+
+  .menuButton {
+    display: inline-flex;
+  }
+}
+
+/* ───────── Full-screen sheet ───────── */
+
+.sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  background: #0b2622;
+  color: #f4efe3;
+  overflow-y: auto;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  /* The sheet grows as a circle out of the Menu button (top right) and shrinks back on close. */
+  clip-path: circle(150% at calc(100% - 64px) 38px);
+  animation: sheetOpen 0.6s cubic-bezier(0.7, 0, 0.2, 1) both;
+}
+
+.sheetClosing {
+  animation: sheetClose 0.34s cubic-bezier(0.5, 0, 0.75, 0) both;
+  pointer-events: none;
+}
+
+@keyframes sheetOpen {
+  from {
+    clip-path: circle(0 at calc(100% - 64px) 38px);
+  }
+}
+
+@keyframes sheetClose {
+  to {
+    clip-path: circle(0 at calc(100% - 64px) 38px);
+  }
+}
+
+/* Each row rises into place a beat after the one above it. */
+.sheetTop,
+.sheetLink,
+.sheetAccount {
+  animation: itemIn 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(0.16s + var(--i, 0) * 0.06s);
+}
+
+.sheetClosing .sheetTop,
+.sheetClosing .sheetLink,
+.sheetClosing .sheetAccount {
+  animation: itemOut 0.2s ease both;
+  animation-delay: 0s;
+}
+
+@keyframes itemIn {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
+
+@keyframes itemOut {
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+.sheetTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px clamp(20px, 5vw, 48px);
+  border-bottom: 1px solid rgba(244, 239, 227, 0.16);
+}
+
+.sheetTitle {
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #f2c99b;
+}
+
+.closeButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 239, 227, 0.32);
+  background: transparent;
+  color: #f4efe3;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sheetNav {
+  display: flex;
+  flex-direction: column;
+  padding: 8px clamp(20px, 5vw, 48px);
+  max-width: 720px;
+  width: 100%;
+  margin-inline: auto;
+}
+
+.sheetLink {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px 4px;
+  min-height: 64px;
+  border-bottom: 1px solid rgba(244, 239, 227, 0.12);
+  text-decoration: none;
+  color: #f4efe3;
+}
+
+.sheetLabel {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.sheetHint {
+  font-size: 15px;
+  line-height: 1.45;
+  color: rgba(244, 239, 227, 0.68);
+}
+
+@media (hover: hover) {
+  .sheetLink {
+    transition: padding-left 0.25s ease;
+  }
+
+  .sheetLink:hover {
+    padding-left: 14px;
+  }
+}
+
+.menuButton:active,
+.closeButton:active {
+  transform: scale(0.96);
+}
+
+.sheetLink[aria-current="page"] .sheetLabel {
+  color: #f2c99b;
+}
+
+.sheetLink[aria-current="page"] .sheetLabel::after {
+  content: "  ·  you are here";
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: rgba(244, 239, 227, 0.6);
+}
+
+.sheetAccount {
+  margin-top: auto;
+  padding: 24px clamp(20px, 5vw, 48px) 36px;
+  max-width: 720px;
+  width: 100%;
+  margin-inline: auto;
+  display: grid;
+  gap: 12px;
+}
+
+.sheetAccountTitle {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(244, 239, 227, 0.6);
+}
+
+.sheetGhost,
+.sheetPrimary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  border-radius: 999px;
+  font-size: 17px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.sheetGhost {
+  border: 1.5px solid rgba(244, 239, 227, 0.4);
+  color: #f4efe3;
+}
+
+.sheetPrimary {
+  background: #f2c99b;
+  color: #0b2622;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet,
+  .sheetTop,
+  .sheetLink,
+  .sheetAccount {
+    animation: none;
+  }
+
+  .sheetLink {
+    transition: none;
+  }
+
+  .brand,
+  .mega {
+    animation: none;
+  }
+
+  .caret {
+    transition: none;
+  }
+}

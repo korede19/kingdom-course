@@ -38,13 +38,19 @@ function button(label: string, href: string): string {
   return `<a href="${href}" style="display:inline-block;margin:18px 0;padding:14px 26px;border-radius:10px;background:#123b36;color:#f2c99b;font-weight:bold;text-decoration:none;">${label}</a>`;
 }
 
-async function sendEmail(to: string, subject: string, html: string): Promise<void> {
+async function sendEmail(to: string, subject: string, html: string, replyTo?: string): Promise<void> {
   const resend = getClient();
   if (!resend) {
     console.info(`[Email] (not sent — no API key) To: ${to} | Subject: ${subject}`);
     return;
   }
-  const { error } = await resend.emails.send({ from: FROM_EMAIL, to, subject, html });
+  const { error } = await resend.emails.send({
+    from: FROM_EMAIL,
+    to,
+    subject,
+    html,
+    ...(replyTo ? { replyTo } : {}),
+  });
   if (error) {
     console.error(`[Email] Failed to send "${subject}" to ${to}:`, error);
   }
@@ -88,4 +94,56 @@ export async function sendProgressNudgeEmail(email: string, name: string, lesson
     ${button("Continue Your Journey", `${APP_URL}/course`)}
   `);
   await sendEmail(email, `${lessonsLeft} lesson${lessonsLeft === 1 ? "" : "s"} left to your certificate`, html);
+}
+
+function esc(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+export type BookingEmailData = {
+  name: string;
+  email: string;
+  phone: string;
+  eventType: string;
+  interest: string;
+  organization: string;
+  participants: string;
+  location: string;
+  message?: string | null;
+};
+
+/** Goes to the booking inbox. Reply-To is the requester so "Reply" answers them directly. */
+export async function sendBookingNotificationEmail(to: string, data: BookingEmailData): Promise<void> {
+  const row = (label: string, value: string) =>
+    `<tr><td style="padding:6px 16px 6px 0;color:#7c7157;vertical-align:top;white-space:nowrap;">${label}</td><td style="padding:6px 0;">${esc(value)}</td></tr>`;
+  const html = wrapper(`
+    <h1 style="color:#123b36;font-size:22px;margin:0 0 12px;">New booking request</h1>
+    <p>${esc(data.name)} would like to talk about <strong>${esc(data.interest)}</strong>.</p>
+    <table style="border-collapse:collapse;font-size:14.5px;">
+      ${row("Name", data.name)}
+      ${row("Email", data.email)}
+      ${row("Phone", data.phone)}
+      ${row("Organisation", data.organization)}
+      ${row("Event type", data.eventType)}
+      ${row("Participants", data.participants)}
+      ${row("Location", data.location)}
+      ${data.message ? row("Message", data.message) : ""}
+    </table>
+    <p style="color:#7c7157;font-size:13.5px;">Reply to this email to answer ${esc(data.name)} directly.</p>
+  `);
+  await sendEmail(to, `Booking request: ${data.interest} (${data.name})`, html, data.email);
+}
+
+/** Receipt for the person who submitted the form. */
+export async function sendBookingConfirmationEmail(email: string, name: string, replyTo?: string): Promise<void> {
+  const html = wrapper(`
+    <h1 style="color:#123b36;font-size:22px;margin:0 0 12px;">Thank you, ${esc(name)}</h1>
+    <p>Your booking request has reached David Dixon's team. We read every one personally and will reply within two working days to talk through your event.</p>
+    <p style="color:#7c7157;font-size:13.5px;">If something is urgent, just reply to this email.</p>
+  `);
+  await sendEmail(email, "We received your booking request", html, replyTo);
 }

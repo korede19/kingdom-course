@@ -151,3 +151,21 @@ model AdminSession {
 
   @@index([adminId])
 }
+
+/// Public booking requests from /contact (keynote, concert, custom song, etc).
+model BookingInquiry {
+  id           String   @id @default(cuid())
+  name         String
+  email        String
+  phone        String
+  eventType    String
+  interest     String
+  organization String
+  participants String
+  location     String
+  message      String?  @db.Text
+  status       String   @default("new") // "new" | "contacted" | "booked" | "closed"
+  createdAt    DateTime @default(now())
+
+  @@index([status, createdAt])
+}

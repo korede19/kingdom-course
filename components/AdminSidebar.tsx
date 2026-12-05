@@ -85,6 +85,15 @@ export function AdminSidebar({ adminName }: { adminName: string }) {
             </span>
             Passports
           </Link>
+          <Link
+            href="/admin/bookings"
+            className={pathname.startsWith("/admin/bookings") ? styles.navItemActive : styles.navItem}
+          >
+            <span className={styles.navIcon}>
+              <Icon name="mail" size={18} />
+            </span>
+            Bookings
+          </Link>
         </nav>
 
         <div className={styles.spacer} />

@@ -5,7 +5,10 @@ import { AuthHero } from "@/app/login/AuthHero";
 import { ForgotPasswordForm } from "./ForgotPasswordForm";
 import styles from "../login/page.module.css";
 
-export const metadata: Metadata = { title: "Forgot Password · Kingdom Culture Academy" };
+export const metadata: Metadata = {
+  title: "Forgot Password · Kingdom Culture Academy",
+  robots: { index: false, follow: false },
+};
 
 export default async function ForgotPasswordPage() {
   const user = await getSessionUser();

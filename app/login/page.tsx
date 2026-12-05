@@ -7,6 +7,7 @@ import styles from "./page.module.css";
 
 export const metadata: Metadata = {
   title: "Log In · Kingdom Culture Academy",
+  robots: { index: false, follow: true },
 };
 
 export default async function LoginPage({

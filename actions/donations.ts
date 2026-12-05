@@ -4,6 +4,7 @@ import { z } from "zod";
 import { redirect } from "next/navigation";
 import { requireUser } from "@/lib/session";
 import { getStripe, getAppUrl } from "@/lib/stripe";
+import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
 
 const donationSchema = z.object({
   name: z.string().trim().min(1, "Please enter your name and email."),
@@ -89,4 +90,92 @@ export async function submitDonationAction(
   }
 
   redirect(session.url);
+}
+
+const musicGiftSchema = z.object({
+  name: z.string().trim().min(1, "Please enter your name and email.").max(120),
+  email: z
+    .string()
+    .trim()
+    .min(1, "Please enter your name and email.")
+    .pipe(z.email("Enter a valid email address.")),
+  amount: z
+    .number()
+    .min(1, "Please choose or enter a gift of at least $1.")
+    .max(10000, "For gifts over $10,000 please contact us directly."),
+});
+
+/**
+ * Public one-time gift from /music: no account needed. Same Stripe flow and webhook as /give
+ * (the Donation row is only created once Stripe confirms payment); userId is simply absent.
+ */
+export async function submitMusicGiftAction(
+  _prev: DonationState,
+  formData: FormData,
+): Promise<DonationState> {
+  const amountRaw = formData.get("amount");
+  const parsed = musicGiftSchema.safeParse({
+    name: formData.get("name"),
+    email: formData.get("email"),
+    amount:
+      typeof amountRaw === "string" && amountRaw.trim() !== ""
+        ? Number(amountRaw)
+        : NaN,
+  });
+  if (!parsed.success) {
+    return {
+      error:
+        parsed.error.issues[0]?.message ?? "Please check your gift details.",
+    };
+  }
+
+  const ip = await getClientIp();
+  const rate = checkRateLimit(`music-gift:${ip}`, 10, 60 * 60 * 1000);
+  if (!rate.ok)
+    return {
+      error: "Too many attempts from this connection. Please try again later.",
+    };
+
+  const { name, email, amount } = parsed.data;
+  const appUrl = getAppUrl();
+
+  // Only the Stripe call is guarded: redirect() works by throwing, so it must stay outside the try.
+  let checkoutUrl: string | null = null;
+  try {
+    const session = await getStripe().checkout.sessions.create({
+      mode: "payment",
+      payment_method_types: ["card"],
+      customer_email: email,
+      line_items: [
+        {
+          quantity: 1,
+          price_data: {
+            currency: "usd",
+            unit_amount: Math.round(amount * 100),
+            product_data: { name: "David Dixon Music: Gift" },
+          },
+        },
+      ],
+      metadata: {
+        kind: "donation",
+        name,
+        email,
+        frequency: "once",
+        source: "music",
+      },
+      success_url: `${appUrl}/music?thanks=1&session_id={CHECKOUT_SESSION_ID}#gift`,
+      cancel_url: `${appUrl}/music?error=cancelled#gift`,
+    });
+    checkoutUrl = session.url;
+  } catch (err) {
+    console.error("[Music gift] Could not create Stripe checkout:", err);
+  }
+
+  if (!checkoutUrl) {
+    return {
+      error:
+        "We couldn't open secure checkout just now. Nothing was charged. Please try again in a moment.",
+    };
+  }
+  redirect(checkoutUrl);
 }

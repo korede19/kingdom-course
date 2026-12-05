@@ -8,7 +8,10 @@ import { getSessionUser } from "@/lib/session";
 import { LESSONS } from "@/lib/lessons-data";
 import { PRODUCTS, formatCents } from "@/lib/products";
 import { PASS_THRESHOLD, MAX_ATTEMPTS } from "@/lib/progress";
-import { KcaLogo } from "@/components/Logo";
+import { BrandLink, MegaNav, MenuButton, SkipLink } from "@/components/PrimaryNav";
+import { personNode } from "@/lib/schema";
+import { ids } from "@/lib/site";
+import { CREATE_ACCOUNT, FOOTER_ITEMS, SIGN_IN } from "@/lib/nav";
 import heroPhoto from "@/public/images/hero.jpg";
 import { LandingMotion } from "./LandingMotion";
 import styles from "./landing.module.css";
@@ -125,7 +128,9 @@ function buildJsonLd() {
         alternateName: "KCA",
         url: APP_URL,
         logo: `${APP_URL}/icon.svg`,
+        founder: { "@id": ids.person },
       },
+      personNode(),
       {
         "@type": "WebSite",
         "@id": `${APP_URL}/#website`,
@@ -173,33 +178,25 @@ export default async function LandingPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(buildJsonLd()).replace(/</g, "\\u003c") }}
       />
       <LandingMotion />
+      <SkipLink />
 
       {/* ───────── Nav (fixed) ───────── */}
       <header className={styles.nav}>
-        <Link
-          href="/"
-          className={styles.wordmark}
-          aria-label="Kingdom Culture Academy"
-        >
-          <KcaLogo height={40} />
-        </Link>
-        <nav className={styles.navLinks} aria-label="Sections">
-          <a href="#journey">The Journey</a>
-          <a href="#method">Method</a>
-          <a href="#beyond">Beyond the Course</a>
-        </nav>
+        <BrandLink className={styles.wordmark} kcaHeight={40} />
+        <MegaNav />
         <div className={styles.navActions}>
-          <Link href="/login" className={styles.navSignIn}>
-            Sign in
+          <Link href={SIGN_IN.href} className={styles.navSignIn}>
+            {SIGN_IN.label}
           </Link>
-          <Link href="/login?mode=register" className={styles.navSignUp}>
-            Create an account
+          <Link href={CREATE_ACCOUNT.href} className={styles.navSignUp}>
+            {CREATE_ACCOUNT.label}
           </Link>
+          <MenuButton />
         </div>
         <div className={styles.progress} aria-hidden="true" />
       </header>
 
-      <main>
+      <main id="content">
         {/* ───────── Hero ───────── */}
         <section className={styles.hero}>
           <div className={styles.heroInner}>
@@ -485,11 +482,26 @@ export default async function LandingPage() {
       </main>
 
       <footer className={styles.footer}>
-        <span>© {new Date().getFullYear()} Kingdom Culture Academy</span>
-        <nav aria-label="Legal">
-          <Link href="/terms">Terms</Link>
-          <Link href="/privacy">Privacy</Link>
-        </nav>
+        <div className={styles.footerTop}>
+          <div>
+            <div className={styles.footerBrand}>Kingdom Culture Academy</div>
+            <p className={styles.footerLine}>With David Dixon, The SingInspirationalist</p>
+          </div>
+          <nav aria-label="Footer">
+            {FOOTER_ITEMS.map((item) => (
+              <Link key={item.href} href={item.href}>
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+        </div>
+        <div className={styles.footerBottom}>
+          <span>© {new Date().getFullYear()} Kingdom Culture Academy</span>
+          <nav aria-label="Legal">
+            <Link href="/terms">Terms</Link>
+            <Link href="/privacy">Privacy</Link>
+          </nav>
+        </div>
       </footer>
     </div>
   );
