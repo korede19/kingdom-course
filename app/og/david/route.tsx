@@ -73,7 +73,7 @@ export async function GET() {
             color: "rgba(244,239,227,0.68)",
           }}
         >
-          Keynote Concert · Free Music · Book David
+          Keynote Concert · Music · Book David
         </div>
       </div>
     </div>,

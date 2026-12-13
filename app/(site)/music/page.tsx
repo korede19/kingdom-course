@@ -36,7 +36,7 @@ export default async function MusicPage({
     <>
       <section className={styles.hero}>
         <JsonLd data={graph(musicNode())} />
-        <Breadcrumbs trail={[{ name: "Free Music", path: "/music" }]} />
+        <Breadcrumbs trail={[{ name: "Music", path: "/music" }]} />
         <p className={styles.kicker}>Music · Free to download</p>
         <h1 className={styles.title}>
           <RiseWords text="Nine albums," />{" "}

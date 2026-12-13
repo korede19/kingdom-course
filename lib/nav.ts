@@ -1,6 +1,6 @@
 /**
  * The one source of truth for site navigation, used by every header, the phone menu and
- * the footers. Labels are deliberately plain words ("Free Music", not "Discography") so a
+ * the footers. Labels are deliberately plain words ("Music", not "Discography") so a
  * first-time visitor of any age can tell what each link does without clicking it.
  */
 export type NavItem = { href: string; label: string; hint: string };
@@ -8,7 +8,7 @@ export type NavItem = { href: string; label: string; hint: string };
 export const NAV_ITEMS: NavItem[] = [
   { href: "/", label: "The Course", hint: "A free 10-lesson online course on living Kingdom culture" },
   { href: "/about", label: "About David", hint: "His story, his message and how he serves" },
-  { href: "/music", label: "Free Music", hint: "Nine albums to download at no cost" },
+  { href: "/music", label: "Music", hint: "Nine albums to download at no cost" },
   { href: "/past-events", label: "Past Events", hint: "Who David has performed for, and what they say" },
   { href: "/contact", label: "Book David", hint: "Invite David to speak or sing at your event" },
 ];
@@ -71,7 +71,7 @@ export const MEGA_GROUPS: MegaGroup[] = [
     blurb: "Singer, speaker and author. Get to know him, listen to his music and see where he has performed.",
     links: [
       { href: "/about", label: "About David", hint: "His story, his message and how he serves" },
-      { href: "/music", label: "Free Music", hint: "Nine albums to download at no cost" },
+      { href: "/music", label: "Music", hint: "Nine albums to download at no cost" },
       { href: "/past-events", label: "Past Events", hint: "Who David has performed for, and what they say" },
     ],
   },

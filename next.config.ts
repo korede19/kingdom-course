@@ -7,8 +7,6 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   async redirects() {
     return [
-      // www → apex (one canonical host)
-      { source: "/:path*", has: [{ type: "host", value: "www.thesinginspirationalist.com" }], destination: "https://thesinginspirationalist.com/:path*", permanent: true },
       // thesinginspirationalist.com
       { source: "/albums-2", destination: "/music", permanent: true },
       { source: "/albums", destination: "/music", permanent: true },
@@ -17,11 +15,6 @@ const nextConfig: NextConfig = {
       { source: "/calendar", destination: "/contact", permanent: true },
       { source: "/contact-us", destination: "/contact", permanent: true },
       { source: "/argument", destination: "/about", permanent: true },
-      // keynoteconcert.net (only when that domain points at this app)
-      { source: "/", has: [{ type: "host", value: "(www\\.)?keynoteconcert\\.net" }], destination: "https://thesinginspirationalist.com/keynote-concert", permanent: true },
-      { source: "/happy-clients", has: [{ type: "host", value: "(www\\.)?keynoteconcert\\.net" }], destination: "https://thesinginspirationalist.com/past-events", permanent: true },
-      { source: "/bonuses-and-perks", has: [{ type: "host", value: "(www\\.)?keynoteconcert\\.net" }], destination: "https://thesinginspirationalist.com/keynote-concert", permanent: true },
-      { source: "/:path*", has: [{ type: "host", value: "(www\\.)?keynoteconcert\\.net" }], destination: "https://thesinginspirationalist.com/:path*", permanent: true },
     ];
   },
 };

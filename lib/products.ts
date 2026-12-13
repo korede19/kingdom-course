@@ -17,7 +17,7 @@ export const PRODUCTS: Product[] = [
     subtitle: "eBook (PDF)",
     description:
       "A collection of songs and reflections to carry you through seasons of change, written to be sung, prayed, and lived.",
-    priceCents: 999,
+    priceCents: 1400,
     isDigital: true,
     coverImage: "/images/covers/sfacl-cover.jpg",
   },
@@ -27,7 +27,7 @@ export const PRODUCTS: Product[] = [
     subtitle: "eBook (PDF)",
     description:
       "A communication resource for every relationship. David Dixon teaches the Speaker/Listener technique, a step-by-step way to talk without fighting.",
-    priceCents: 2499,
+    priceCents: 1900,
     isDigital: true,
     coverImage: "/images/covers/argument-resolution-cover.jpg",
   },
