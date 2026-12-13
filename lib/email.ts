@@ -58,7 +58,7 @@ async function sendEmail(to: string | string[], subject: string, html: string, r
 
 export async function sendWelcomeEmail(email: string, name: string): Promise<void> {
   const html = wrapper(`
-    <h1 style="color:#123b36;font-size:22px;margin:0 0 12px;">Welcome, ${name} 👋</h1>
+    <h1 style="color:#123b36;font-size:22px;margin:0 0 12px;">Welcome, ${esc(name)} 👋</h1>
     <p>Your account is ready. Lesson 1 is waiting for you — <em>The Original Mandate</em>.</p>
     <p>Over the next 10 weeks you'll unlearn the culture of the kingdom of earth and be formed into a citizen and ambassador of the Kingdom of Heaven.</p>
     ${button("Start Lesson 1", `${APP_URL}/course/1`)}
@@ -67,19 +67,19 @@ export async function sendWelcomeEmail(email: string, name: string): Promise<voi
   await sendEmail(email, "Welcome to Kingdom Culture Academy", html);
 }
 
-export async function sendPasswordResetEmail(email: string, name: string, resetUrl: string): Promise<void> {
+export async function sendPasswordResetEmail(email: string, name: string, code: string): Promise<void> {
   const html = wrapper(`
-    <h1 style="color:#123b36;font-size:22px;margin:0 0 12px;">Reset your password</h1>
-    <p>Hi ${name}, we received a request to reset your password. This link expires in 1 hour.</p>
-    ${button("Reset Password", resetUrl)}
-    <p style="color:#7c7157;font-size:13.5px;">If you didn't request this, you can safely ignore this email — your password won't change.</p>
+    <h1 style="color:#123b36;font-size:22px;margin:0 0 12px;">Your password reset code</h1>
+    <p>Hi ${esc(name)}, use this code to reset your password. It expires in <strong>10 minutes</strong>.</p>
+    <p style="margin:22px 0;font-family:Menlo,Consolas,monospace;font-size:34px;letter-spacing:0.35em;font-weight:bold;color:#123b36;">${esc(code)}</p>
+    <p style="color:#7c7157;font-size:13.5px;">Never share this code with anyone. If you didn't ask for it, you can safely ignore this email. Your password won't change.</p>
   `);
-  await sendEmail(email, "Reset your password · Kingdom Culture Academy", html);
+  await sendEmail(email, `${code} is your Kingdom Culture Academy code`, html);
 }
 
 export async function sendCourseCompletionEmail(email: string, name: string): Promise<void> {
   const html = wrapper(`
-    <h1 style="color:#123b36;font-size:22px;margin:0 0 12px;">Congratulations, ${name} 🎉</h1>
+    <h1 style="color:#123b36;font-size:22px;margin:0 0 12px;">Congratulations, ${esc(name)} 🎉</h1>
     <p>You've completed all 10 lessons of Kingdom Culture Academy. You are now recognized as a formed citizen and ambassador of the Kingdom of Heaven.</p>
     <p>Your Certificate of Completion is ready.</p>
     ${button("View Your Certificate", `${APP_URL}/certificate`)}
@@ -89,7 +89,7 @@ export async function sendCourseCompletionEmail(email: string, name: string): Pr
 
 export async function sendProgressNudgeEmail(email: string, name: string, lessonsLeft: number): Promise<void> {
   const html = wrapper(`
-    <h1 style="color:#123b36;font-size:22px;margin:0 0 12px;">Still with us, ${name}?</h1>
+    <h1 style="color:#123b36;font-size:22px;margin:0 0 12px;">Still with us, ${esc(name)}?</h1>
     <p>You're just ${lessonsLeft} lesson${lessonsLeft === 1 ? "" : "s"} away from your Certificate of Completion.</p>
     ${button("Continue Your Journey", `${APP_URL}/course`)}
   `);

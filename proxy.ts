@@ -19,10 +19,9 @@ export function proxy(request: NextRequest) {
   const hasAdminCookie = request.cookies.has(ADMIN_SESSION_COOKIE);
 
   if (pathname.startsWith("/admin")) {
-    if (pathname === "/admin/login") {
-      if (hasAdminCookie) return NextResponse.redirect(new URL("/admin", request.url));
-      return NextResponse.next();
-    }
+    // The login page checks the session itself: a cookie can mean "signed in" or "password done, code
+    // still needed", and only the database knows which.
+    if (pathname === "/admin/login") return NextResponse.next();
     if (!hasAdminCookie) {
       return NextResponse.redirect(new URL("/admin/login", request.url));
     }
@@ -37,9 +36,8 @@ export function proxy(request: NextRequest) {
     return NextResponse.redirect(new URL("/login", request.url));
   }
 
-  if (pathname === "/login" && hasSessionCookie) {
-    return NextResponse.redirect(new URL("/dashboard", request.url));
-  }
+  // /login deliberately isn't redirected here: a cookie that is stale or invalid would bounce the visitor
+  // between /dashboard and /login forever. The login page itself sends genuinely signed-in users on.
 
   return NextResponse.next();
 }
@@ -51,7 +49,6 @@ export const config = {
     "/certificate/:path*",
     "/shop/:path*",
     "/give/:path*",
-    "/login",
     "/admin/:path*",
   ],
 };

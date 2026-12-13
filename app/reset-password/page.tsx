@@ -13,18 +13,18 @@ export const metadata: Metadata = {
 export default async function ResetPasswordPage({
   searchParams,
 }: {
-  searchParams: Promise<{ token?: string }>;
+  searchParams: Promise<{ email?: string }>;
 }) {
   const user = await getSessionUser();
   if (user) redirect("/dashboard");
 
-  const { token } = await searchParams;
+  const { email } = await searchParams;
 
   return (
     <div className={styles.page}>
       <AuthHero />
       <div className={styles.formSide}>
-        <ResetPasswordForm token={token ?? ""} />
+        <ResetPasswordForm email={typeof email === "string" ? email.slice(0, 254) : ""} />
       </div>
     </div>
   );

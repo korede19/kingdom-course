@@ -141,10 +141,10 @@ export function AuthCard({
               id="reg-password"
               name="password"
               type={showRegisterPassword ? "text" : "password"}
-              placeholder="At least 6 characters"
+              placeholder="At least 8 characters"
               className={`${styles.input} ${styles.inputWithToggle}`}
               required
-              minLength={6}
+              minLength={8}
             />
             <button
               type="button"

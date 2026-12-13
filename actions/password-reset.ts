@@ -5,97 +5,161 @@ import { redirect } from "next/navigation";
 import { prisma } from "@/lib/db";
 import { hashPassword } from "@/lib/password";
 import { sendPasswordResetEmail } from "@/lib/email";
-import { generateRawToken, hashToken } from "@/lib/tokens";
+import {
+  RESET_CODE_MAX_ATTEMPTS,
+  RESET_CODE_TTL_MS,
+  generateResetCode,
+  hashResetCode,
+  resetCodeMatches,
+} from "@/lib/resetCode";
 import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
+import { MIN_PASSWORD_LENGTH } from "@/lib/constants";
 
-export type ResetRequestState = { message: string; error?: boolean } | null;
+export type ResetRequestState = { error: string } | null;
 
-const RESET_TOKEN_TTL_MS = 60 * 60 * 1000; // 1 hour
-const REQUEST_LIMIT = 4;
+const REQUEST_IP_LIMIT = 5;
+const REQUEST_EMAIL_LIMIT = 3;
 const REQUEST_WINDOW_MS = 15 * 60 * 1000;
+const RESEND_COOLDOWN_MS = 60 * 1000;
 
-const emailSchema = z.object({
-  email: z.string().trim().toLowerCase().pipe(z.email("Enter a valid email address.")),
-});
+const emailField = z.string().trim().toLowerCase().pipe(z.email("Enter a valid email address."));
 
-const GENERIC_SENT_MESSAGE = "If an account exists for that email, we've sent a password reset link.";
-
+/**
+ * Step 1: email in, code out. The visitor always lands on the "enter your code" page whether or not
+ * the account exists, so this form can't be used to find out who has an account.
+ */
 export async function requestPasswordResetAction(
   _prevState: ResetRequestState,
   formData: FormData,
 ): Promise<ResetRequestState> {
-  const parsed = emailSchema.safeParse({ email: formData.get("email") });
+  const parsed = emailField.safeParse(formData.get("email"));
   if (!parsed.success) {
-    return { error: true, message: parsed.error.issues[0]?.message ?? "Enter a valid email address." };
+    return { error: parsed.error.issues[0]?.message ?? "Enter a valid email address." };
   }
+  const email = parsed.data;
 
   const ip = await getClientIp();
-  const rate = checkRateLimit(`reset-request:${ip}`, REQUEST_LIMIT, REQUEST_WINDOW_MS);
-  if (!rate.ok) {
-    return { error: true, message: "Too many requests. Please try again later." };
+  if (
+    !checkRateLimit(`reset-request:ip:${ip}`, REQUEST_IP_LIMIT, REQUEST_WINDOW_MS).ok ||
+    !checkRateLimit(`reset-request:email:${email}`, REQUEST_EMAIL_LIMIT, REQUEST_WINDOW_MS).ok
+  ) {
+    return { error: "Too many requests. Please wait a few minutes and try again." };
   }
 
-  const { email } = parsed.data;
   const user = await prisma.user.findUnique({ where: { email } });
+  if (user) {
+    const latest = await prisma.passwordResetCode.findFirst({
+      where: { userId: user.id },
+      orderBy: { createdAt: "desc" },
+    });
+    const coolingDown = latest && Date.now() - latest.createdAt.getTime() < RESEND_COOLDOWN_MS;
 
-  // Always return the same message whether or not the account exists, to avoid leaking which emails are registered.
-  if (!user) {
-    return { message: GENERIC_SENT_MESSAGE };
+    if (!coolingDown) {
+      const code = generateResetCode();
+      await prisma.$transaction([
+        // Only the newest code works.
+        prisma.passwordResetCode.deleteMany({ where: { userId: user.id } }),
+        prisma.passwordResetCode.create({
+          data: {
+            userId: user.id,
+            codeHash: hashResetCode(user.id, code),
+            expiresAt: new Date(Date.now() + RESET_CODE_TTL_MS),
+          },
+        }),
+      ]);
+      sendPasswordResetEmail(user.email, user.name, code).catch((err: unknown) =>
+        console.error("[PasswordReset] Failed to send reset code:", err),
+      );
+    }
   }
 
-  const rawToken = generateRawToken();
-  await prisma.passwordResetToken.create({
-    data: {
-      userId: user.id,
-      tokenHash: hashToken(rawToken),
-      expiresAt: new Date(Date.now() + RESET_TOKEN_TTL_MS),
-    },
-  });
-
-  const appUrl = (process.env.NEXT_PUBLIC_APP_URL || "https://kingdomcultureacademy.com").replace(/\/$/, "");
-  const resetUrl = `${appUrl}/reset-password?token=${rawToken}`;
-  sendPasswordResetEmail(user.email, user.name, resetUrl).catch((err: unknown) =>
-    console.error("[PasswordReset] Failed to send reset email:", err),
-  );
-
-  return { message: GENERIC_SENT_MESSAGE };
+  redirect(`/reset-password?email=${encodeURIComponent(email)}`);
 }
 
-export type ResetPasswordState = { error: string } | null;
+/** `code` is sent back so a typo elsewhere in the form doesn't make people retype it. */
+export type ResetPasswordState = { error: string; code?: string } | null;
 
 const resetSchema = z.object({
-  token: z.string().min(1),
-  password: z.string().min(6, "Password should be at least 6 characters."),
+  email: emailField,
+  code: z.string().trim().regex(/^\d{6}$/, "Enter the 6-digit code from your email."),
+  password: z.string().min(MIN_PASSWORD_LENGTH, `Password should be at least ${MIN_PASSWORD_LENGTH} characters.`),
 });
 
+const VERIFY_LIMIT = 10;
+const VERIFY_WINDOW_MS = 15 * 60 * 1000;
+const BAD_CODE = "That code is incorrect or has expired. Check the email, or go back and request a new code.";
+
+/** Step 2: email + code + new password. */
 export async function resetPasswordAction(
   _prevState: ResetPasswordState,
   formData: FormData,
 ): Promise<ResetPasswordState> {
   const parsed = resetSchema.safeParse({
-    token: formData.get("token"),
+    email: formData.get("email"),
+    code: formData.get("code"),
     password: formData.get("password"),
   });
   if (!parsed.success) {
-    return { error: parsed.error.issues[0]?.message ?? "Please check your details." };
+    const typed = String(formData.get("code") ?? "").replace(/\D/g, "").slice(0, 6);
+    return { error: parsed.error.issues[0]?.message ?? "Please check your details.", code: typed };
+  }
+  const { email, code, password } = parsed.data;
+
+  const ip = await getClientIp();
+  if (
+    !checkRateLimit(`reset-verify:ip:${ip}`, VERIFY_LIMIT, VERIFY_WINDOW_MS).ok ||
+    !checkRateLimit(`reset-verify:email:${email}`, VERIFY_LIMIT, VERIFY_WINDOW_MS).ok
+  ) {
+    return { error: "Too many attempts. Please wait a few minutes and try again." };
   }
 
-  const { token, password } = parsed.data;
-  const tokenHash = hashToken(token);
+  const user = await prisma.user.findUnique({ where: { email } });
+  const record = user
+    ? await prisma.passwordResetCode.findFirst({
+        where: { userId: user.id, usedAt: null },
+        orderBy: { createdAt: "desc" },
+      })
+    : null;
 
-  const resetToken = await prisma.passwordResetToken.findUnique({ where: { tokenHash } });
-  if (!resetToken || resetToken.usedAt || resetToken.expiresAt < new Date()) {
-    return { error: "This reset link is invalid or has expired. Please request a new one." };
+  if (!user || !record || record.expiresAt < new Date() || record.attempts >= RESET_CODE_MAX_ATTEMPTS) {
+    return { error: BAD_CODE, code };
+  }
+
+  // Count the guess first so parallel requests can't sneak extra tries past the limit.
+  const { attempts } = await prisma.passwordResetCode.update({
+    where: { id: record.id },
+    data: { attempts: { increment: 1 } },
+    select: { attempts: true },
+  });
+  if (attempts > RESET_CODE_MAX_ATTEMPTS) return { error: BAD_CODE, code };
+
+  if (!resetCodeMatches(user.id, code, record.codeHash)) {
+    const left = RESET_CODE_MAX_ATTEMPTS - attempts;
+    return {
+      code,
+      error:
+        left > 0
+          ? `That code isn't right. You have ${left} ${left === 1 ? "try" : "tries"} left.`
+          : "Too many wrong codes. Please go back and request a new one.",
+    };
   }
 
   const passwordHash = await hashPassword(password);
 
-  await prisma.$transaction([
-    prisma.user.update({ where: { id: resetToken.userId }, data: { passwordHash } }),
-    prisma.passwordResetToken.update({ where: { id: resetToken.id }, data: { usedAt: new Date() } }),
-    // Log out everywhere for safety once the password has changed.
-    prisma.session.deleteMany({ where: { userId: resetToken.userId } }),
-  ]);
+  // One all-or-nothing step: claim the code (only one request can flip usedAt from null), change the
+  // password and sign everyone out. If anything fails, nothing is used up and the code still works.
+  const done = await prisma.$transaction(async (tx) => {
+    const claimed = await tx.passwordResetCode.updateMany({
+      where: { id: record.id, usedAt: null },
+      data: { usedAt: new Date() },
+    });
+    if (claimed.count !== 1) return false;
+    await tx.user.update({ where: { id: user.id }, data: { passwordHash } });
+    await tx.passwordResetCode.deleteMany({ where: { userId: user.id } });
+    await tx.session.deleteMany({ where: { userId: user.id } });
+    return true;
+  });
+  if (!done) return { error: BAD_CODE, code };
 
   redirect("/login?reset=success");
 }

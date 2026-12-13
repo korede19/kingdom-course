@@ -34,6 +34,10 @@ export function checkRateLimit(key: string, limit: number, windowMs: number): { 
 
 export async function getClientIp(): Promise<string> {
   const h = await headers();
+  // Behind Cloudflare this header is set by Cloudflare itself, unlike x-forwarded-for's first entry,
+  // which a visitor can fake to dodge the limits.
+  const cf = h.get("cf-connecting-ip");
+  if (cf) return cf.trim();
   const forwarded = h.get("x-forwarded-for");
   if (forwarded) return forwarded.split(",")[0]!.trim();
   const real = h.get("x-real-ip");

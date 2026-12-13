@@ -21,7 +21,7 @@ model User {
   cartItems           CartItem[]
   orders              Order[]
   donations           Donation[]
-  resetTokens         PasswordResetToken[]
+  resetCodes          PasswordResetCode[]
   passportApplication PassportApplication?
 }
 
@@ -34,16 +34,19 @@ model Session {
   @@index([userId])
 }
 
-model PasswordResetToken {
+/// A 6-digit code emailed for "forgot password". Only a keyed hash is stored; it lives 10 minutes
+/// and dies after 5 wrong guesses.
+model PasswordResetCode {
   id        String    @id @default(cuid())
   userId    String
   user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
-  tokenHash String    @unique
+  codeHash  String
+  attempts  Int       @default(0)
   expiresAt DateTime
   usedAt    DateTime?
   createdAt DateTime  @default(now())
 
-  @@index([userId])
+  @@index([userId, createdAt])
 }
 
 model LessonProgress {
@@ -88,13 +91,13 @@ model Order {
 }
 
 model OrderItem {
-  id            String @id @default(cuid())
-  orderId       String
-  order         Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
-  productId     String
-  name          String
+  id             String @id @default(cuid())
+  orderId        String
+  order          Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId      String
+  name           String
   unitPriceCents Int
-  quantity      Int
+  quantity       Int
 }
 
 model PassportApplication {
@@ -140,14 +143,36 @@ model Admin {
   passwordHash String
   createdAt    DateTime @default(now())
 
-  sessions AdminSession[]
+  /// Two-step login (authenticator app). The secret is stored encrypted; it only counts once
+  /// totpEnabledAt is set. totpLastStep stops a code being used twice.
+  totpSecret    String?
+  totpEnabledAt DateTime?
+  totpLastStep  Int?
+
+  sessions      AdminSession[]
+  recoveryCodes AdminRecoveryCode[]
+}
+
+/// One-time backup codes for when the phone is lost. Only hashes are stored.
+model AdminRecoveryCode {
+  id        String    @id @default(cuid())
+  adminId   String
+  admin     Admin     @relation(fields: [adminId], references: [id], onDelete: Cascade)
+  codeHash  String
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([adminId])
 }
 
 model AdminSession {
-  id        String   @id @default(cuid())
-  adminId   String
-  admin     Admin    @relation(fields: [adminId], references: [id], onDelete: Cascade)
-  expiresAt DateTime
+  id          String   @id @default(cuid())
+  adminId     String
+  admin       Admin    @relation(fields: [adminId], references: [id], onDelete: Cascade)
+  expiresAt   DateTime
+  /// True between "password accepted" and "code accepted"; such a session grants no access.
+  mfaPending  Boolean  @default(false)
+  mfaAttempts Int      @default(0)
 
   @@index([adminId])
 }

@@ -3,9 +3,9 @@
 import { z } from "zod";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/db";
-import { hashPassword, verifyPassword } from "@/lib/password";
+import { DUMMY_HASH, hashPassword, verifyPassword } from "@/lib/password";
 import { createSession, destroySession } from "@/lib/session";
-import { LESSON_NUMS } from "@/lib/constants";
+import { LESSON_NUMS, MIN_PASSWORD_LENGTH } from "@/lib/constants";
 import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
 import { sendWelcomeEmail } from "@/lib/email";
 
@@ -17,6 +17,7 @@ const loginSchema = z.object({
 });
 
 const LOGIN_LIMIT = 8;
+const LOGIN_ACCOUNT_LIMIT = 20;
 const LOGIN_WINDOW_MS = 10 * 60 * 1000;
 
 export async function loginAction(_prevState: AuthState, formData: FormData): Promise<AuthState> {
@@ -31,13 +32,17 @@ export async function loginAction(_prevState: AuthState, formData: FormData): Pr
   const { email, password } = parsed.data;
   const ip = await getClientIp();
   const rate = checkRateLimit(`login:${ip}:${email}`, LOGIN_LIMIT, LOGIN_WINDOW_MS);
-  if (!rate.ok) {
-    const minutes = Math.ceil(rate.retryAfterSeconds / 60);
+  // A second, IP-independent limit per account stops guessing spread across many connections.
+  const accountRate = checkRateLimit(`login-account:${email}`, LOGIN_ACCOUNT_LIMIT, LOGIN_WINDOW_MS);
+  if (!rate.ok || !accountRate.ok) {
+    const minutes = Math.ceil(Math.max(rate.retryAfterSeconds, accountRate.retryAfterSeconds) / 60);
     return { error: `Too many login attempts. Try again in ${minutes} minute${minutes === 1 ? "" : "s"}.` };
   }
 
   const user = await prisma.user.findUnique({ where: { email } });
-  if (!user || !(await verifyPassword(password, user.passwordHash))) {
+  // Always run a password check, even for unknown emails, so response time doesn't reveal who has an account.
+  const passwordOk = await verifyPassword(password, user?.passwordHash ?? DUMMY_HASH);
+  if (!user || !passwordOk) {
     return { error: "No matching account. Check your details or register." };
   }
 
@@ -48,7 +53,7 @@ export async function loginAction(_prevState: AuthState, formData: FormData): Pr
 const registerSchema = z.object({
   name: z.string().trim().min(1, "Please fill in every field."),
   email: z.string().trim().toLowerCase().pipe(z.email("Enter a valid email address.")),
-  password: z.string().min(6, "Password should be at least 6 characters."),
+  password: z.string().min(MIN_PASSWORD_LENGTH, `Password should be at least ${MIN_PASSWORD_LENGTH} characters.`),
 });
 
 const REGISTER_LIMIT = 5;
