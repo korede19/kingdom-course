@@ -80,11 +80,16 @@ export async function submitBookingAction(_prev: BookingState, formData: FormDat
     return { error: "Something went wrong on our side. Please try again in a moment.", values };
   }
 
-  const inbox = process.env.BOOKING_INBOX_EMAIL || process.env.ADMIN_EMAIL;
+  // One address or several separated by commas, e.g. "a@x.com, b@y.com".
+  const inboxes = (process.env.BOOKING_INBOX_EMAIL || process.env.ADMIN_EMAIL || "")
+    .split(",")
+    .map((e) => e.trim())
+    .filter(Boolean);
+  const inbox = inboxes.length ? inboxes : undefined;
   try {
     if (inbox) await sendBookingNotificationEmail(inbox, data);
     else console.warn("[Booking] BOOKING_INBOX_EMAIL is not set. Inquiry saved but no notification sent.");
-    await sendBookingConfirmationEmail(data.email, data.name, inbox || undefined);
+    await sendBookingConfirmationEmail(data.email, data.name, inbox?.[0]);
   } catch (err) {
     // The inquiry is already saved; an email hiccup should not tell the visitor it failed.
     console.error("[Booking] Email failed:", err);

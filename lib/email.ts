@@ -38,7 +38,7 @@ function button(label: string, href: string): string {
   return `<a href="${href}" style="display:inline-block;margin:18px 0;padding:14px 26px;border-radius:10px;background:#123b36;color:#f2c99b;font-weight:bold;text-decoration:none;">${label}</a>`;
 }
 
-async function sendEmail(to: string, subject: string, html: string, replyTo?: string): Promise<void> {
+async function sendEmail(to: string | string[], subject: string, html: string, replyTo?: string): Promise<void> {
   const resend = getClient();
   if (!resend) {
     console.info(`[Email] (not sent — no API key) To: ${to} | Subject: ${subject}`);
@@ -117,7 +117,7 @@ export type BookingEmailData = {
 };
 
 /** Goes to the booking inbox. Reply-To is the requester so "Reply" answers them directly. */
-export async function sendBookingNotificationEmail(to: string, data: BookingEmailData): Promise<void> {
+export async function sendBookingNotificationEmail(to: string | string[], data: BookingEmailData): Promise<void> {
   const row = (label: string, value: string) =>
     `<tr><td style="padding:6px 16px 6px 0;color:#7c7157;vertical-align:top;white-space:nowrap;">${label}</td><td style="padding:6px 0;">${esc(value)}</td></tr>`;
   const html = wrapper(`
