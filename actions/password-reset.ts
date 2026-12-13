@@ -4,7 +4,7 @@ import { z } from "zod";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/db";
 import { hashPassword } from "@/lib/password";
-import { sendPasswordResetEmail } from "@/lib/email";
+import { sendPasswordChangedEmail, sendPasswordResetEmail } from "@/lib/email";
 import {
   RESET_CODE_MAX_ATTEMPTS,
   RESET_CODE_TTL_MS,
@@ -160,6 +160,10 @@ export async function resetPasswordAction(
     return true;
   });
   if (!done) return { error: BAD_CODE, code };
+
+  sendPasswordChangedEmail(user.email, user.name).catch((err: unknown) =>
+    console.error("[PasswordReset] Failed to send password-changed notice:", err),
+  );
 
   redirect("/login?reset=success");
 }

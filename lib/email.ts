@@ -147,3 +147,90 @@ export async function sendBookingConfirmationEmail(email: string, name: string, 
   `);
   await sendEmail(email, "We received your booking request", html, replyTo);
 }
+
+const money = (cents: number) => `$${(cents / 100).toFixed(2)}`;
+
+/** Where "something happened" notices for the team go: the booking inbox(es), else the admin address. */
+export function adminInboxes(): string[] {
+  return (process.env.BOOKING_INBOX_EMAIL || process.env.ADMIN_EMAIL || "")
+    .split(",")
+    .map((e) => e.trim())
+    .filter(Boolean);
+}
+
+export async function sendAdminNoticeEmail(subject: string, title: string, rows: [string, string][]): Promise<void> {
+  const to = adminInboxes();
+  if (to.length === 0) return;
+  const table = rows
+    .map(
+      ([k, v]) =>
+        `<tr><td style="padding:6px 16px 6px 0;color:#7c7157;vertical-align:top;white-space:nowrap;">${esc(k)}</td><td style="padding:6px 0;">${esc(v)}</td></tr>`,
+    )
+    .join("");
+  const html = wrapper(`
+    <h1 style="color:#123b36;font-size:22px;margin:0 0 12px;">${esc(title)}</h1>
+    <table style="border-collapse:collapse;font-size:14.5px;">${table}</table>
+    ${button("Open admin", `${APP_URL}/admin`)}
+  `);
+  await sendEmail(to, subject, html);
+}
+
+export async function sendOrderConfirmationEmail(
+  email: string,
+  name: string,
+  items: { name: string; quantity: number; unitPriceCents: number }[],
+  totalCents: number,
+): Promise<void> {
+  const lines = items
+    .map(
+      (i) =>
+        `<tr><td style="padding:6px 16px 6px 0;">${esc(i.name)}${i.quantity > 1 ? ` × ${i.quantity}` : ""}</td><td style="padding:6px 0;text-align:right;">${money(i.unitPriceCents * i.quantity)}</td></tr>`,
+    )
+    .join("");
+  const html = wrapper(`
+    <h1 style="color:#123b36;font-size:22px;margin:0 0 12px;">Thank you, ${esc(name)}</h1>
+    <p>We've received your payment. Here is your receipt:</p>
+    <table style="border-collapse:collapse;font-size:14.5px;width:100%;">
+      ${lines}
+      <tr><td style="padding:10px 16px 0 0;border-top:1px solid #ede3c4;"><strong>Total</strong></td><td style="padding:10px 0 0;border-top:1px solid #ede3c4;text-align:right;"><strong>${money(totalCents)}</strong></td></tr>
+    </table>
+    <p>Your downloads are ready in the shop.</p>
+    ${button("Go to the shop", `${APP_URL}/shop`)}
+  `);
+  await sendEmail(email, "Your Kingdom Culture Academy receipt", html);
+}
+
+export async function sendDonationThankYouEmail(
+  email: string,
+  name: string,
+  amountCents: number,
+  frequency: string,
+): Promise<void> {
+  const monthly = frequency === "monthly";
+  const html = wrapper(`
+    <h1 style="color:#123b36;font-size:22px;margin:0 0 12px;">Thank you, ${esc(name)}</h1>
+    <p>Your ${monthly ? "monthly " : ""}gift of <strong>${money(amountCents)}</strong> has been received. Your generosity helps us keep the course free and growing.</p>
+    ${monthly ? '<p style="color:#7c7157;font-size:13.5px;">You will be charged this amount each month until you cancel.</p>' : ""}
+    <p style="color:#7c7157;font-size:13.5px;">Keep this email as your receipt.</p>
+  `);
+  await sendEmail(email, "Thank you for your gift", html);
+}
+
+export async function sendPassportPaidEmail(email: string, name: string): Promise<void> {
+  const html = wrapper(`
+    <h1 style="color:#123b36;font-size:22px;margin:0 0 12px;">Your Kingdom Passport application is in</h1>
+    <p>Hi ${esc(name)}, we've received your payment and your application is now with our team. We will be in touch about the next steps.</p>
+    ${button("View your application", `${APP_URL}/passport`)}
+  `);
+  await sendEmail(email, "Kingdom Passport: payment received", html);
+}
+
+export async function sendPasswordChangedEmail(email: string, name: string): Promise<void> {
+  const html = wrapper(`
+    <h1 style="color:#123b36;font-size:22px;margin:0 0 12px;">Your password was changed</h1>
+    <p>Hi ${esc(name)}, the password for your account was just changed, and you were signed out everywhere.</p>
+    <p style="color:#7c7157;font-size:13.5px;">If this was you, there is nothing to do. If it was not, reset your password right away.</p>
+    ${button("Reset password", `${APP_URL}/forgot-password`)}
+  `);
+  await sendEmail(email, "Your password was changed · Kingdom Culture Academy", html);
+}

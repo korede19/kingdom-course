@@ -3,6 +3,7 @@ import type Stripe from "stripe";
 import { getStripe } from "@/lib/stripe";
 import { prisma } from "@/lib/db";
 import { fulfillCheckoutSession } from "@/lib/stripeFulfillment";
+import { sendDonationThankYouEmail } from "@/lib/email";
 
 export const dynamic = "force-dynamic";
 
@@ -39,10 +40,12 @@ async function handleInvoicePaid(invoice: Stripe.Invoice) {
 
   const customerId = typeof invoice.customer === "string" ? invoice.customer : null;
 
-  await prisma.donation.upsert({
-    where: { stripeInvoiceId: invoice.id },
-    update: {},
-    create: {
+  // Stripe may deliver the same event twice; only the first one records the gift and sends the thank-you.
+  const already = await prisma.donation.findUnique({ where: { stripeInvoiceId: invoice.id } });
+  if (already) return;
+
+  await prisma.donation.create({
+    data: {
       userId: userId || null,
       name,
       email,
@@ -55,6 +58,10 @@ async function handleInvoicePaid(invoice: Stripe.Invoice) {
       stripeCustomerId: customerId,
     },
   });
+
+  sendDonationThankYouEmail(email, name, invoice.amount_paid, frequency || "monthly").catch((err: unknown) =>
+    console.error("[Email] Donation thank-you failed:", err),
+  );
 }
 
 export async function POST(req: Request) {
