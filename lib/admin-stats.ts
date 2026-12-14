@@ -10,15 +10,19 @@ export type OverviewStats = {
   orderRevenueCents: number;
   donationCount: number;
   donationTotalCents: number;
+  newBookings: number;
+  subscribers: number;
 };
 
 export async function getOverviewStats(): Promise<OverviewStats> {
-  const [totalUsers, certificatesEarned, passedLessonCount, orderAgg, donationAgg] = await Promise.all([
+  const [totalUsers, certificatesEarned, passedLessonCount, orderAgg, donationAgg, newBookings, subscribers] = await Promise.all([
     prisma.user.count(),
     prisma.user.count({ where: { completionDate: { not: null } } }),
     prisma.lessonProgress.count({ where: { quizPassed: true } }),
     prisma.order.aggregate({ _count: true, _sum: { totalCents: true }, where: { paymentStatus: "paid" } }),
     prisma.donation.aggregate({ _count: true, _sum: { amountCents: true }, where: { paymentStatus: "paid" } }),
+    prisma.bookingInquiry.count({ where: { status: "new" } }),
+    prisma.newsletterSubscriber.count({ where: { confirmedAt: { not: null }, unsubscribedAt: null } }),
   ]);
 
   const avgCompletionPercent =
@@ -32,6 +36,8 @@ export async function getOverviewStats(): Promise<OverviewStats> {
     orderRevenueCents: orderAgg._sum.totalCents ?? 0,
     donationCount: donationAgg._count,
     donationTotalCents: donationAgg._sum.amountCents ?? 0,
+    newBookings,
+    subscribers,
   };
 }
 

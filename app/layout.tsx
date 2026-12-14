@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Hanken_Grotesk, Figtree, Spectral, Unbounded } from "next/font/google";
 import "./globals.css";
 
@@ -36,6 +37,9 @@ const APP_URL = (process.env.NEXT_PUBLIC_APP_URL || "https://kingdomcultureacade
 const SITE_DESCRIPTION =
   "Kingdom Culture Academy: a ten-lesson course that gives you the tools to live the culture of heaven on earth.";
 
+/** Privacy-friendly analytics (no cookies). Off until NEXT_PUBLIC_PLAUSIBLE_DOMAIN is set. */
+const PLAUSIBLE_DOMAIN = process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN;
+
 export const metadata: Metadata = {
   metadataBase: new URL(APP_URL),
   title: "Kingdom Culture Academy",
@@ -68,7 +72,17 @@ export const viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${figtree.variable} ${spectral.variable} ${unbounded.variable} ${hanken.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        {PLAUSIBLE_DOMAIN ? (
+          <Script
+            defer
+            data-domain={PLAUSIBLE_DOMAIN}
+            src={process.env.NEXT_PUBLIC_PLAUSIBLE_SRC || "https://plausible.io/js/script.js"}
+            strategy="afterInteractive"
+          />
+        ) : null}
+      </body>
     </html>
   );
 }

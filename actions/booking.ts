@@ -3,7 +3,7 @@
 import { z } from "zod";
 import { prisma } from "@/lib/db";
 import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
-import { sendBookingConfirmationEmail, sendBookingNotificationEmail } from "@/lib/email";
+import { adminInboxes, sendBookingConfirmationEmail, sendBookingNotificationEmail } from "@/lib/email";
 import { BOOKING_EVENT_TYPES, BOOKING_INTERESTS } from "@/lib/booking";
 
 export type BookingValues = {
@@ -81,10 +81,7 @@ export async function submitBookingAction(_prev: BookingState, formData: FormDat
   }
 
   // One address or several separated by commas, e.g. "a@x.com, b@y.com".
-  const inboxes = (process.env.BOOKING_INBOX_EMAIL || process.env.ADMIN_EMAIL || "")
-    .split(",")
-    .map((e) => e.trim())
-    .filter(Boolean);
+  const inboxes = adminInboxes();
   const inbox = inboxes.length ? inboxes : undefined;
   try {
     if (inbox) await sendBookingNotificationEmail(inbox, data);

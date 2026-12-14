@@ -1,5 +1,6 @@
 import "server-only";
 import { Resend } from "resend";
+import { newsletterToken } from "@/lib/newsletter";
 
 const FROM_EMAIL = process.env.RESEND_FROM_EMAIL || "Kingdom Culture Academy <onboarding@resend.dev>";
 const APP_URL = (process.env.NEXT_PUBLIC_APP_URL || "https://kingdomcultureacademy.com").replace(/\/$/, "");
@@ -233,4 +234,19 @@ export async function sendPasswordChangedEmail(email: string, name: string): Pro
     ${button("Reset password", `${APP_URL}/forgot-password`)}
   `);
   await sendEmail(email, "Your password was changed · Kingdom Culture Academy", html);
+}
+
+export function newsletterUnsubscribeUrl(subscriberId: string): string {
+  return `${APP_URL}/newsletter/unsubscribe?id=${subscriberId}&t=${newsletterToken(subscriberId, "unsubscribe")}`;
+}
+
+export async function sendNewsletterConfirmEmail(email: string, subscriberId: string, token: string): Promise<void> {
+  const confirmUrl = `${APP_URL}/newsletter/confirm?id=${subscriberId}&t=${token}`;
+  const html = wrapper(`
+    <h1 style="color:#123b36;font-size:22px;margin:0 0 12px;">Confirm your email</h1>
+    <p>Thanks for joining David Dixon's list. Please confirm that this is your address, and we'll send you news about new music, events and courses.</p>
+    ${button("Yes, keep me posted", confirmUrl)}
+    <p style="color:#7c7157;font-size:13.5px;">If you didn't sign up, ignore this email and nothing will happen. <a href="${newsletterUnsubscribeUrl(subscriberId)}" style="color:#a85f1e;">Unsubscribe</a></p>
+  `);
+  await sendEmail(email, "Please confirm your email · David Dixon", html);
 }

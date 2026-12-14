@@ -467,6 +467,131 @@
   max-width: 34ch;
 }
 
+/* ───────── Free music ───────── */
+
+.music {
+  scroll-margin-top: 56px;
+  background: var(--paper-deep);
+  padding: clamp(72px, 10vw, 128px) clamp(20px, 5vw, 72px);
+}
+
+.musicInner {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(36px, 6vw, 96px);
+}
+
+.musicActions {
+  margin-top: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 22px;
+}
+
+.musicNews {
+  margin-top: 36px;
+}
+
+.giftLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 24px;
+  border-radius: 999px;
+  border: 1.5px solid var(--copper, #a85f1e);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: none;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.giftLink span {
+  color: var(--copper, #a85f1e);
+}
+
+.giftLink:hover {
+  background: var(--ink);
+  color: var(--gold);
+}
+
+.giftLink:hover span {
+  color: var(--gold);
+}
+
+.giftLink:focus-visible,
+.musicFan:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+}
+
+/* Three covers fanned like a hand of cards */
+.musicFan {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  justify-self: center;
+  aspect-ratio: 1.25 / 1;
+}
+
+.musicCover {
+  position: absolute;
+  width: 48%;
+  height: auto;
+  /* Show the top of each cover only: the bottom strip carries a contact email address. */
+  aspect-ratio: 1 / 0.82;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 14px;
+  box-shadow: 0 24px 40px -22px rgba(11, 38, 34, 0.65);
+  transition: translate 0.35s ease;
+}
+
+.musicCover0 {
+  left: 0;
+  top: 14%;
+  rotate: -7deg;
+}
+
+.musicCover1 {
+  left: 26%;
+  top: 0;
+  z-index: 2;
+}
+
+.musicCover2 {
+  left: 52%;
+  top: 14%;
+  rotate: 7deg;
+}
+
+@media (hover: hover) {
+  .musicFan:hover .musicCover0 {
+    translate: -10px 0;
+  }
+
+  .musicFan:hover .musicCover1 {
+    translate: 0 -10px;
+  }
+
+  .musicFan:hover .musicCover2 {
+    translate: 10px 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .musicInner {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ───────── Journey ───────── */
 
 .journey {

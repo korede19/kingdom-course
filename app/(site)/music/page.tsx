@@ -11,6 +11,7 @@ import { graph, musicNode } from "@/lib/schema";
 import { Breadcrumbs } from "../Breadcrumbs";
 import { SuccessMark } from "../SuccessMark";
 import { GiftForm } from "./GiftForm";
+import { NewsletterForm } from "@/components/NewsletterForm";
 
 const TITLE = "Free Music Downloads by David Dixon | Gospel & More";
 const DESCRIPTION =
@@ -53,8 +54,8 @@ export default async function MusicPage({
           <a href="#albums" className={styles.btn}>
             Browse the albums ↓
           </a>
-          <a href="#gift" className={styles.ghost}>
-            Give a gift
+          <a href="#gift" className={styles.btnGold}>
+            <span aria-hidden="true">♥</span> Give a gift
           </a>
         </div>
       </section>
@@ -93,20 +94,35 @@ export default async function MusicPage({
             </li>
           ))}
         </ul>
+
+        <aside className={styles.giftBand} {...rv(0)}>
+          <p>
+            <strong>Every album is free.</strong> If one of them lifted you, a
+            gift of any size keeps the songs coming.
+          </p>
+          <a href="#gift" className={styles.btnGold}>
+            <span aria-hidden="true">♥</span> Give a gift
+          </a>
+        </aside>
       </section>
 
-      <section id="gift" className={`${styles.section} ${styles.sectionDeep}`}>
+      <section id="gift" className={`${styles.section} ${styles.giftSection}`}>
         <div className={styles.split}>
           <div {...rv(0)}>
-            <p className={styles.eyebrow}>Optional</p>
-            <h2 className={styles.h2}>If the music blessed you, give.</h2>
+            <p className={styles.eyebrow}>Optional · Always welcome</p>
+            <h2 className={styles.h2}>Free to receive. Golden to give.</h2>
             <div className={`${styles.prose} ${styles.proseTop}`}>
               <p>
-                Nothing here is locked behind a price. A gift simply helps David
-                keep writing, recording and sharing songs for people who need
-                them.
+                Nothing here is locked behind a price, and it never will be. But
+                free is not the same as worthless. Every song took time, craft
+                and care, and a gift is the simplest way to say thank you.
               </p>
             </div>
+            <ul className={styles.giftWhy}>
+              <li>Helps David keep writing, recording and sharing songs</li>
+              <li>Keeps every album free for the next person who needs it</li>
+              <li>Any amount, from $1. A receipt is emailed to you</li>
+            </ul>
           </div>
           <div {...rv(1)}>
             {thanks === "1" ? (
@@ -129,6 +145,23 @@ export default async function MusicPage({
                 <GiftForm />
               </>
             )}
+          </div>
+        </div>
+      </section>
+
+      <section className={`${styles.section} ${styles.sectionDeep}`}>
+        <div className={styles.split}>
+          <div {...rv(0)}>
+            <p className={styles.eyebrow}>Stay in touch</p>
+            <h2 className={styles.h2}>Never miss a new song.</h2>
+          </div>
+          <div {...rv(1)}>
+            <NewsletterForm
+              source="music"
+              tone="light"
+              heading="New albums, straight to your inbox"
+              text="A short note when there is a new album, a new event or something worth sharing. No spam, and you can leave any time."
+            />
           </div>
         </div>
       </section>

@@ -11,11 +11,16 @@ import { BrandLink, MegaNav, MenuButton, SkipLink } from "@/components/PrimaryNa
 import { personNode } from "@/lib/schema";
 import { ids } from "@/lib/site";
 import { CREATE_ACCOUNT, FOOTER_ITEMS, SIGN_IN } from "@/lib/nav";
+import { ALBUMS } from "@/lib/music";
+import { NewsletterForm } from "@/components/NewsletterForm";
 import heroPhoto from "@/public/images/hero.jpg";
 import { LandingMotion } from "./LandingMotion";
 import styles from "./landing.module.css";
 
 const APP_URL = (process.env.NEXT_PUBLIC_APP_URL || "https://kingdomcultureacademy.com").replace(/\/$/, "");
+
+/** Left, centre, right of the fan on the home page. Chosen for variety of colour, not for order. */
+const FEATURED_COVERS = ["gospel-standard", "original-country-music", "christmas-spirit"];
 
 const PAGE_TITLE = "Kingdom Culture Academy | Live the Culture of Heaven on Earth";
 const PAGE_DESCRIPTION =
@@ -371,6 +376,56 @@ export default async function LandingPage() {
                 </li>
               ))}
             </ol>
+          </div>
+        </section>
+
+        {/* ───────── Free music ───────── */}
+        <section id="music" className={styles.music}>
+          <div className={styles.musicInner}>
+            <div className={styles.musicCopy}>
+              <p className={styles.eyebrow} {...rv("up")}>
+                Free music by David Dixon
+              </p>
+              <h2 className={styles.h2} {...rv("words", 1)}>
+                <Words text="Songs for the journey." />
+              </h2>
+              <p className={styles.sectionLede} {...rv("up", 3)}>
+                Nine albums of gospel, Broadway, pop and opera, country and
+                more. Every one is free to download. If a song lifts you, give a
+                gift to keep them coming.
+              </p>
+              <div className={styles.musicActions} {...rv("up", 4)}>
+                <Link href="/music" className={styles.ctaPrimary}>
+                  Browse the albums
+                  <span aria-hidden="true">→</span>
+                </Link>
+                <Link href="/music#gift" className={styles.giftLink}>
+                  <span aria-hidden="true">♥</span> Give a gift
+                </Link>
+              </div>
+              <div className={styles.musicNews} {...rv("up", 5)}>
+                <NewsletterForm source="home" tone="light" heading="Hear about new music first" />
+              </div>
+            </div>
+
+            <Link
+              href="/music"
+              className={styles.musicFan}
+              aria-label="Browse David Dixon's free albums"
+              {...rv("scale", 2)}
+            >
+              {FEATURED_COVERS.map((slug) => ALBUMS.find((x) => x.slug === slug)!).map((album, i) => (
+                <Image
+                  key={album.slug}
+                  src={album.cover}
+                  alt=""
+                  width={360}
+                  height={360}
+                  sizes="(min-width: 960px) 230px, 40vw"
+                  className={`${styles.musicCover} ${styles[`musicCover${i}` as "musicCover0"]}`}
+                />
+              ))}
+            </Link>
           </div>
         </section>
 

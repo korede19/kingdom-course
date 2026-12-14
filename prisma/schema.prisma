@@ -194,3 +194,17 @@ model BookingInquiry {
 
   @@index([status, createdAt])
 }
+
+/// Email list signups from the home page and /music. Double opt-in: confirmedAt is set only after
+/// the person clicks the link in the confirmation email.
+model NewsletterSubscriber {
+  id             String    @id @default(cuid())
+  email          String    @unique
+  source         String // "home" | "music"
+  confirmedAt    DateTime?
+  unsubscribedAt DateTime?
+  lastEmailedAt  DateTime?
+  createdAt      DateTime  @default(now())
+
+  @@index([confirmedAt])
+}

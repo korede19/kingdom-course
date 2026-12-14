@@ -86,6 +86,26 @@ export default async function AdminOverviewPage({ searchParams }: { searchParams
             <div className={styles.statMeta}>{stats.donationCount} gift{stats.donationCount === 1 ? "" : "s"}</div>
           </div>
         </div>
+        <Link href="/admin/bookings" className={styles.statCard} style={{ textDecoration: "none", color: "inherit" }}>
+          <div className={`${styles.statIcon} ${styles.statIconGold}`}>
+            <Icon name="mail" size={22} color="#A85F1E" />
+          </div>
+          <div className={styles.statBody}>
+            <div className={styles.statValue}>{stats.newBookings.toLocaleString()}</div>
+            <div className={styles.statLabel}>New Booking Requests</div>
+            <div className={styles.statMeta}>{stats.newBookings === 0 ? "All caught up" : "Waiting for a reply"}</div>
+          </div>
+        </Link>
+        <Link href="/admin/subscribers" className={styles.statCard} style={{ textDecoration: "none", color: "inherit" }}>
+          <div className={`${styles.statIcon} ${styles.statIconGreen}`}>
+            <Icon name="heart" size={22} color="#123B36" />
+          </div>
+          <div className={styles.statBody}>
+            <div className={styles.statValue}>{stats.subscribers.toLocaleString()}</div>
+            <div className={styles.statLabel}>Newsletter Subscribers</div>
+            <div className={styles.statMeta}>Confirmed emails</div>
+          </div>
+        </Link>
       </div>
 
       <div className={styles.tableHeader}>

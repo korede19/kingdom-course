@@ -1,10 +1,11 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
 import Link from "next/link";
 import { submitBookingAction, type BookingState } from "@/actions/booking";
 import { BOOKING_EVENT_TYPES, BOOKING_INTERESTS } from "@/lib/booking";
 import { rv } from "@/lib/reveal";
+import { track } from "@/lib/analytics";
 import styles from "../site.module.css";
 import { SuccessMark } from "../SuccessMark";
 
@@ -13,6 +14,11 @@ export function ContactForm({ defaultInterest }: { defaultInterest?: string }) {
     submitBookingAction,
     null,
   );
+
+  const sent = Boolean(state && "success" in state);
+  useEffect(() => {
+    if (sent) track("Booking request");
+  }, [sent]);
 
   if (state && "success" in state) {
     return (

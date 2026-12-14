@@ -609,6 +609,138 @@
   color: var(--copper);
 }
 
+/* Gift: the one place on the page that should feel golden */
+.btnGold {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 26px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: none;
+  color: var(--gold);
+  border: 1.5px solid var(--gold);
+  background: rgba(242, 201, 155, 0.1);
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.btnGold:hover {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.btnGold:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.btnGold span {
+  color: inherit;
+}
+
+.giftBand {
+  margin-top: 48px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 32px;
+  padding: 22px 28px;
+  border-radius: 18px;
+  background: var(--ink);
+  border: 1px solid rgba(242, 201, 155, 0.5);
+  box-shadow: 0 20px 44px -26px rgba(168, 95, 30, 0.6);
+  color: var(--paper);
+}
+
+.giftBand p {
+  margin: 0;
+  max-width: 56ch;
+  font-size: 16.5px;
+  line-height: 1.55;
+}
+
+.giftBand strong {
+  color: var(--gold);
+}
+
+.giftSection {
+  background:
+    radial-gradient(60% 80% at 85% 20%, rgba(242, 201, 155, 0.2), rgba(242, 201, 155, 0) 70%),
+    var(--ink);
+  color: var(--paper);
+}
+
+.giftSection .eyebrow {
+  color: var(--gold);
+}
+
+.giftSection .h2 {
+  color: var(--paper);
+}
+
+.giftSection .prose p {
+  color: rgba(244, 239, 227, 0.82);
+}
+
+.giftWhy {
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+
+.giftWhy li {
+  position: relative;
+  padding-left: 30px;
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: rgba(244, 239, 227, 0.9);
+}
+
+.giftWhy li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.35em;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 4px rgba(242, 201, 155, 0.2);
+}
+
+.giftSection .giftForm {
+  color: var(--ink);
+  border: 0;
+  border-top: 5px solid var(--gold);
+  box-shadow:
+    0 0 0 1px rgba(242, 201, 155, 0.35),
+    0 40px 80px -36px rgba(242, 201, 155, 0.5);
+}
+
+.giftSection .btnInk {
+  background: var(--gold);
+  color: var(--ink);
+  border: 1.5px solid var(--copper);
+  box-shadow: 0 12px 28px -12px rgba(168, 95, 30, 0.75);
+}
+
+.giftSection .btnInk:hover:not(:disabled) {
+  background: #f7dab7;
+}
+
+.giftSection .amountOn {
+  background: var(--gold);
+  color: var(--ink);
+  border-color: var(--copper);
+  box-shadow: 0 0 0 2px var(--copper);
+}
+
 .giftForm {
   display: grid;
   gap: 18px;

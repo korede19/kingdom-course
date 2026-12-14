@@ -95,6 +95,15 @@ export function AdminSidebar({ adminName }: { adminName: string }) {
             Bookings
           </Link>
           <Link
+            href="/admin/subscribers"
+            className={pathname.startsWith("/admin/subscribers") ? styles.navItemActive : styles.navItem}
+          >
+            <span className={styles.navIcon}>
+              <Icon name="heart" size={18} />
+            </span>
+            Newsletter
+          </Link>
+          <Link
             href="/admin/security"
             className={pathname.startsWith("/admin/security") ? styles.navItemActive : styles.navItem}
           >

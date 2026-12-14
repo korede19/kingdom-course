@@ -4,7 +4,7 @@ import styles from "../legal.module.css";
 
 export const metadata: Metadata = { title: "Terms of Service · Kingdom Culture Academy" };
 
-const LAST_UPDATED = "July 23, 2026";
+const LAST_UPDATED = "December 14, 2026";
 
 export default function TermsPage() {
   return (
@@ -60,7 +60,9 @@ export default function TermsPage() {
             <p>
               Items purchased through the Shop and gifts made through Give are recorded against your account.
               Prices are shown at the time of purchase. We do not store full payment card details on our
-              servers; any payment is handled through the checkout method shown at the time.
+              servers; any payment is handled through the checkout method shown at the time. Music on the Music page
+              is free to download, and any gift you choose to give is voluntary. Booking requests are not binding
+              on either side until a written agreement for your event is made.
             </p>
           </div>
 

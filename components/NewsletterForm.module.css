@@ -1,0 +1,134 @@
+.box {
+  max-width: 560px;
+  padding: clamp(22px, 3vw, 32px);
+  border-radius: 20px;
+}
+
+.dark {
+  background: rgba(244, 239, 227, 0.06);
+  border: 1px solid rgba(242, 201, 155, 0.35);
+  color: #f4efe3;
+}
+
+.light {
+  background: #fbf8ef;
+  border: 1px solid rgba(11, 38, 34, 0.15);
+  color: #0b2622;
+}
+
+.heading {
+  margin: 0 0 8px;
+  font-family: var(--font-hanken), var(--font-sans), sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: -0.015em;
+}
+
+.text {
+  margin: 0 0 18px;
+  font-size: 15.5px;
+  line-height: 1.6;
+  opacity: 0.85;
+}
+
+.form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.input {
+  flex: 1 1 220px;
+  min-width: 0;
+  padding: 14px 18px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(11, 38, 34, 0.25);
+  background: #fff;
+  color: #0b2622;
+  font: inherit;
+  font-size: 16px;
+}
+
+.input:focus-visible {
+  outline: 3px solid #f2c99b;
+  outline-offset: 2px;
+}
+
+.button {
+  padding: 14px 26px;
+  border-radius: 999px;
+  border: 0;
+  background: #f2c99b;
+  color: #0b2622;
+  font: inherit;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.button:hover:not(:disabled) {
+  background: #f7dab7;
+}
+
+.button:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+
+.light .button {
+  background: #0b2622;
+  color: #f2c99b;
+}
+
+.light .button:hover:not(:disabled) {
+  background: #123b36;
+}
+
+.success {
+  margin: 0;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: rgba(242, 201, 155, 0.18);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.light .success {
+  background: #f6e3c8;
+  color: #5a3d12;
+}
+
+.error {
+  margin: 10px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffb4a2;
+}
+
+.light .error {
+  color: #a3261a;
+}
+
+.fine {
+  margin: 12px 0 0;
+  font-size: 13px;
+  opacity: 0.7;
+}
+
+.trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
