@@ -1,4 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
+import { PRODUCTS, formatCents } from "@/lib/products";
 import { JsonLd } from "@/components/JsonLd";
 import { rv } from "@/lib/reveal";
 import { faqNode, graph, serviceNode } from "@/lib/schema";
@@ -141,6 +143,53 @@ export function ServicePage({ service: s }: { service: ServiceContent }) {
           </div>
         </div>
       </section>
+
+      {s.slug === "keynote-concert" ? (
+        <section id="more" className={styles.section}>
+          <p className={styles.eyebrow} {...rv(0)}>
+            More from David
+          </p>
+          <h2 className={styles.h2} {...rv(1)}>
+            Books and keepsakes to take further
+          </h2>
+          <div className={`${styles.cards} ${styles.cardsTwo}`}>
+            {PRODUCTS.map((product, i) => (
+              <article key={product.id} className={styles.card} {...rv(i)}>
+                {product.coverImage ? (
+                  <Image
+                    src={product.coverImage}
+                    alt={`Cover of ${product.name}`}
+                    width={160}
+                    height={220}
+                    sizes="160px"
+                    style={{ height: "auto", borderRadius: 6, marginBottom: 14 }}
+                  />
+                ) : null}
+                <h3>{product.name}</h3>
+                <p>{product.description}</p>
+                <p>
+                  <strong>{formatCents(product.priceCents)}</strong> · {product.subtitle}
+                </p>
+                <Link href="/shop">Get it in the shop →</Link>
+              </article>
+            ))}
+            <article className={styles.card} {...rv(2)}>
+              <h3>The Kingdom Passport</h3>
+              <p>
+                A citizenship and ambassadorial passport, issued in your name with your photograph, a document to keep
+                as a mark of where you belong.
+              </p>
+              <Link href="/passport">Learn more →</Link>
+            </article>
+          </div>
+          <p className={styles.related} {...rv(3)}>
+            Shop and passport require a free account.{" "}
+            <Link href="/login?mode=register">Create one</Link>
+            {" · "}
+            <Link href="/">Take the free online course</Link>
+          </p>
+        </section>
+      ) : null}
 
       <section className={`${styles.section} ${styles.sectionDeep}`}>
         <p className={styles.eyebrow} {...rv(0)}>

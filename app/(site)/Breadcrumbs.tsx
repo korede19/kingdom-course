@@ -9,6 +9,14 @@ export function Breadcrumbs({ trail }: { trail: { name: string; path: string }[]
   return (
     <>
       <JsonLd data={graph(breadcrumbNode(all))} />
+      <div className={styles.paths}>
+        <span className={styles.pathHere} aria-current="page">
+          Book David Dixon
+        </span>
+        <Link href="/" className={styles.pathOther}>
+          Free online course <span aria-hidden="true">→</span>
+        </Link>
+      </div>
       <nav aria-label="Breadcrumb" className={styles.crumbs}>
         <ol>
           {all.map((c, i) => (

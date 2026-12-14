@@ -40,9 +40,9 @@ export default function SiteLayout({
       <footer className={styles.footer}>
         <div className={styles.footerTop} {...rv(0)}>
           <div>
-            <div className={styles.footerBrand}>Kingdom Culture Academy</div>
+            <div className={styles.footerBrand}>David Dixon</div>
             <p className={styles.footerLine}>
-              With David Dixon, The SingInspirationalist
+              The SingInspirationalist · Keynote speaker, singer and author
             </p>
           </div>
           <nav aria-label="Footer">
@@ -54,7 +54,7 @@ export default function SiteLayout({
           </nav>
         </div>
         <div className={styles.footerBottom}>
-          <span>© {new Date().getFullYear()} Kingdom Culture Academy</span>
+          <span>© {new Date().getFullYear()} David Dixon · <Link href="/">Kingdom Culture Academy</Link></span>
           <nav aria-label="Legal">
             <Link href="/terms">Terms</Link>
             <Link href="/privacy">Privacy</Link>

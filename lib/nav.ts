@@ -58,7 +58,7 @@ export const MEGA_GROUPS: MegaGroup[] = [
       { href: "/", label: "Course overview", hint: "What the course is and who it is for" },
       { href: "/#journey", label: "What you will learn", hint: "The ten lessons, one at a time" },
       { href: "/#method", label: "How it works", hint: "Read, reflect, take a short quiz, earn your badge" },
-      { href: "/#beyond", label: "Books and Kingdom Passport", hint: "Go deeper once you have started" },
+      { href: "/keynote-concert#more", label: "Books and Kingdom Passport", hint: "Go further, from David's Keynote Concert page" },
     ],
     cta: { href: "/login?mode=register", label: "Create a free account" },
     footnote: { href: "/login", lead: "Already a student?", label: "Sign in" },

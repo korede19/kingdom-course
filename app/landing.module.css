@@ -95,6 +95,25 @@
   background: rgba(244, 239, 227, 0.1);
 }
 
+.navBook {
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 9px 18px;
+  border-radius: 999px;
+  color: var(--gold);
+  border: 1px solid rgba(242, 201, 155, 0.55);
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.navBook:hover {
+  background: rgba(242, 201, 155, 0.14);
+  border-color: var(--gold);
+}
+
 .navSignUp {
   background: var(--gold);
   color: var(--ink);
@@ -225,6 +244,80 @@
 
 .ctaGhost:hover {
   border-color: var(--gold);
+}
+
+/* Two-door switch at the top of the hero: this page is the course; the other door is booking David */
+.paths {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 30px;
+}
+
+.pathHere,
+.pathOther {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.pathHere {
+  font-weight: 600;
+  color: rgba(244, 239, 227, 0.86);
+  border: 1px solid rgba(244, 239, 227, 0.3);
+}
+
+/* The booking door is the filled one: it is what a first-time visitor planning an event is looking for. */
+.pathOther {
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--gold);
+  border: 1px solid var(--gold);
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.pathOther span {
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+
+.pathOther:hover {
+  background: #f7dab7;
+  border-color: #f7dab7;
+}
+
+.pathOther:hover span {
+  transform: translateX(4px);
+}
+
+.pathOther:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* One gentle nudge of the arrow after the page settles, so the eye finds the second door. */
+@media (prefers-reduced-motion: no-preference) {
+  .pathOther span {
+    animation: nudge 0.9s ease 2.2s 2;
+  }
+}
+
+@keyframes nudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(6px);
+  }
 }
 
 /* Arched frame, a nod to a chapel window */
@@ -524,6 +617,19 @@
 
 .beyondHead {
   margin-bottom: clamp(40px, 6vw, 72px);
+}
+
+.doorway {
+  padding-block: clamp(56px, 8vw, 104px);
+}
+
+.doorway .beyondHead {
+  margin-bottom: 0;
+  max-width: 620px;
+}
+
+.doorwayCta {
+  margin-top: 30px;
 }
 
 .beyondGrid {
@@ -1190,7 +1296,8 @@
 /* ═════════ Responsive refinements ═════════ */
 
 .navSignIn,
-.navSignUp {
+.navSignUp,
+.navBook {
   white-space: nowrap;
 }
 
@@ -1201,7 +1308,8 @@
   }
 
   .navSignIn,
-  .navSignUp {
+  .navSignUp,
+  .navBook {
     display: none;
   }
 }

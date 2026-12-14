@@ -6,7 +6,6 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getSessionUser } from "@/lib/session";
 import { LESSONS } from "@/lib/lessons-data";
-import { PRODUCTS, formatCents } from "@/lib/products";
 import { PASS_THRESHOLD, MAX_ATTEMPTS } from "@/lib/progress";
 import { BrandLink, MegaNav, MenuButton, SkipLink } from "@/components/PrimaryNav";
 import { personNode } from "@/lib/schema";
@@ -185,6 +184,9 @@ export default async function LandingPage() {
         <BrandLink className={styles.wordmark} kcaHeight={40} />
         <MegaNav />
         <div className={styles.navActions}>
+          <Link href="/keynote-concert" className={styles.navBook}>
+            Book David
+          </Link>
           <Link href={SIGN_IN.href} className={styles.navSignIn}>
             {SIGN_IN.label}
           </Link>
@@ -201,6 +203,17 @@ export default async function LandingPage() {
         <section className={styles.hero}>
           <div className={styles.heroInner}>
             <div className={styles.heroCopy}>
+              <div
+                className={`${styles.paths} ${styles.intro}`}
+                style={{ "--d": 0 } as CssVars}
+              >
+                <span className={styles.pathHere} aria-current="page">
+                  Free online course
+                </span>
+                <Link href="/keynote-concert" className={styles.pathOther}>
+                  Planning an event? Book David <span aria-hidden="true">→</span>
+                </Link>
+              </div>
               <p
                 className={`${styles.kicker} ${styles.intro}`}
                 style={{ "--d": 0 } as CssVars}
@@ -217,9 +230,8 @@ export default async function LandingPage() {
                 className={`${styles.lede} ${styles.intro}`}
                 style={{ "--d": 1 } as CssVars}
               >
-                Complete Jesus’ first command. Live as a citizen of the heavenly
-                kingdom and be prepared as its ambassador, to influence the
-                earth right where you are.
+                Seek, study, know first the culture of the Heaven, then you will
+                know and fulfill God’s will for your life.
               </p>
               <p
                 className={`${styles.heroVerse} ${styles.intro}`}
@@ -362,8 +374,8 @@ export default async function LandingPage() {
           </div>
         </section>
 
-        {/* ───────── Beyond ───────── */}
-        <section id="beyond" className={styles.beyond}>
+        {/* ───────── Doorway to the Keynote Concert track ───────── */}
+        <section id="beyond" className={`${styles.beyond} ${styles.doorway}`}>
           <div className={styles.beyondHead}>
             <p className={styles.eyebrow} {...rv("up")}>
               Beyond the course
@@ -371,63 +383,16 @@ export default async function LandingPage() {
             <h2 className={styles.h2} {...rv("words", 1)}>
               <Words text="Carry it further." />
             </h2>
-          </div>
-
-          <div className={styles.beyondGrid}>
-            <article className={styles.passport} {...rv("scale")}>
-              <span
-                className={`${styles.corner} ${styles.cornerTL}`}
-                aria-hidden="true"
-              />
-              <span
-                className={`${styles.corner} ${styles.cornerTR}`}
-                aria-hidden="true"
-              />
-              <span
-                className={`${styles.corner} ${styles.cornerBL}`}
-                aria-hidden="true"
-              />
-              <span
-                className={`${styles.corner} ${styles.cornerBR}`}
-                aria-hidden="true"
-              />
-              <p className={styles.passportKicker}>Kingdom of Heaven</p>
-              <h3 className={styles.passportTitle}>The Kingdom Passport</h3>
-              <p className={styles.passportBody}>
-                A citizenship and ambassadorial passport, issued in your name
-                with your photograph, a document to keep as a mark of where you
-                belong.
-              </p>
-              <span className={styles.passportNote}>Available to members</span>
-            </article>
-
-            <div className={styles.shelf}>
-              {PRODUCTS.map((product, i) => (
-                <article
-                  key={product.id}
-                  className={styles.book}
-                  {...rv("up", i + 1)}
-                >
-                  {product.coverImage ? (
-                    <div className={styles.cover}>
-                      <Image
-                        src={product.coverImage}
-                        alt={`Cover of ${product.name}`}
-                        fill
-                        sizes="(min-width: 960px) 160px, 40vw"
-                        className={styles.coverImage}
-                      />
-                    </div>
-                  ) : null}
-                  <div className={styles.bookText}>
-                    <p className={styles.bookFormat}>{product.subtitle}</p>
-                    <h3 className={styles.bookTitle}>{product.name}</h3>
-                    <p className={styles.bookPrice}>
-                      {formatCents(product.priceCents)}
-                    </p>
-                  </div>
-                </article>
-              ))}
+            <p className={styles.sectionLede} {...rv("up", 3)}>
+              Planning an event? David Dixon brings music, story and a clear
+              message to conferences, companies and communities. His books and
+              the Kingdom Passport live there too.
+            </p>
+            <div className={styles.doorwayCta} {...rv("up", 4)}>
+              <Link href="/keynote-concert" className={styles.ctaPrimary}>
+                Explore the Keynote Concert
+                <span aria-hidden="true">→</span>
+              </Link>
             </div>
           </div>
         </section>
