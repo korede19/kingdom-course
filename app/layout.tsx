@@ -24,9 +24,9 @@ const hanken = Hanken_Grotesk({
   variable: "--font-hanken",
 });
 
+// Variable font: no explicit weights, so one font request covers every weight.
 const unbounded = Unbounded({
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
   variable: "--font-unbounded",
   // Used only inside the course app: don't preload it on the public marketing pages.
   preload: false,
