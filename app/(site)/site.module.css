@@ -539,7 +539,8 @@
     grid-template-columns: 1fr;
   }
 
-  .navSignIn {
+  .navSignIn,
+  .navGive {
     display: none;
   }
 }
@@ -1441,5 +1442,346 @@
 @media (max-width: 900px) {
   .cardsTwo {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ───────── Give page: monthly / one-time switch ───────── */
+.freq {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 18px;
+  padding: 5px;
+  border-radius: 16px;
+  background: rgba(11, 38, 34, 0.07);
+}
+
+.freqOn,
+.freqOff {
+  font: inherit;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 12px 10px;
+  border-radius: 12px;
+  border: 0;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  color: var(--ink);
+  background: transparent;
+}
+
+.freqOn {
+  background: var(--ink);
+  color: var(--gold);
+}
+
+.freqOn small,
+.freqOff small,
+.amount small,
+.amountOn small {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  opacity: 0.8;
+}
+
+.freqOn:focus-visible,
+.freqOff:focus-visible,
+.amount:focus-visible,
+.amountOn:focus-visible {
+  outline: 3px solid var(--copper, #a85f1e);
+  outline-offset: 2px;
+}
+
+.amount small,
+.amountOn small {
+  display: block;
+  margin-top: 2px;
+}
+
+.amount,
+.amountOn {
+  text-align: center;
+  border-radius: 16px;
+}
+
+.navGive {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--paper);
+  text-decoration: none;
+  padding: 8px 4px;
+  white-space: nowrap;
+}
+
+.navGive span {
+  color: var(--gold);
+}
+
+.navGive:hover {
+  color: var(--gold);
+}
+
+/* ───────── Gift nudge after a download ───────── */
+.nudge {
+  position: fixed;
+  z-index: 45;
+  left: 50%;
+  bottom: 18px;
+  translate: -50% 0;
+  width: min(560px, calc(100vw - 28px));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+  padding: 14px 18px;
+  border-radius: 18px;
+  background: var(--ink);
+  color: var(--paper);
+  border: 1px solid rgba(244, 239, 227, 0.2);
+  box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.7);
+  animation: nudgeIn 0.4s ease both;
+}
+
+.nudge p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.nudge > div {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.nudge a {
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nudge button {
+  font: inherit;
+  font-size: 14px;
+  background: none;
+  border: 0;
+  color: rgba(244, 239, 227, 0.75);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.nudge a:focus-visible,
+.nudge button:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+@keyframes nudgeIn {
+  from {
+    opacity: 0;
+    translate: -50% 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nudge {
+    animation: none;
+  }
+}
+
+/* ───────── Speaker one-sheet (printable) ───────── */
+.sheet {
+  max-width: 860px;
+  margin: 0 auto;
+  background: #fff;
+  color: #0b2622;
+  padding: clamp(24px, 4vw, 48px);
+  border-radius: 20px;
+}
+
+.sheetTop {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.sheetTitle {
+  margin: 4px 0;
+  font-size: clamp(34px, 5vw, 52px);
+  letter-spacing: -0.03em;
+}
+
+.sheetSub {
+  margin: 0;
+  color: rgba(11, 38, 34, 0.75);
+}
+
+.sheetH {
+  margin: 30px 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid #a85f1e;
+  font-size: 15px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8c4b12;
+}
+
+.sheetServices,
+.sheetList,
+.sheetQuotes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+.sheetServices li {
+  display: grid;
+  gap: 2px;
+}
+
+.sheetServices span,
+.sheetQuotes span {
+  color: rgba(11, 38, 34, 0.72);
+}
+
+.sheetQuotes span {
+  display: block;
+  font-size: 14px;
+}
+
+.sheetClients,
+.sheetContact {
+  margin: 0;
+  line-height: 1.7;
+}
+
+@media print {
+  .nav,
+  .footer,
+  .noPrint,
+  .progress {
+    display: none !important;
+  }
+
+  .shell {
+    background: #fff !important;
+  }
+
+  .sheet {
+    padding: 0;
+    border-radius: 0;
+  }
+}
+
+.nextSteps {
+  margin: 18px 0 22px;
+  padding-left: 20px;
+  line-height: 1.7;
+  text-align: left;
+}
+
+.nextActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 22px;
+}
+
+.nextLink {
+  font-weight: 700;
+  color: #8c4b12;
+}
+
+/* ───────── Header actions: one quiet link, one outline button, one filled button ───────── */
+.navActions {
+  gap: 10px;
+}
+
+.navSignIn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 14px 0 4px;
+  margin-right: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(244, 239, 227, 0.78);
+  border-radius: 0;
+  border-right: 1px solid rgba(244, 239, 227, 0.22);
+  padding-right: 18px;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.navSignIn:hover {
+  color: var(--paper);
+  background: none;
+}
+
+.navGive {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(242, 201, 155, 0.55);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--paper);
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.navGive span {
+  color: var(--gold);
+  font-size: 13px;
+}
+
+.navGive:hover {
+  color: var(--paper);
+  background: rgba(242, 201, 155, 0.14);
+  border-color: var(--gold);
+}
+
+.navGive:focus-visible,
+.navSignIn:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 999px;
+}
+
+.navCta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 22px;
+  font-weight: 700;
+  box-shadow: 0 10px 22px -12px rgba(242, 201, 155, 0.6);
+}
+
+/* The hide rules above this block are overridden by the display set here, so repeat them. */
+@media (max-width: 1279px) {
+  .navSignIn,
+  .navGive,
+  .navCta {
+    display: none;
   }
 }

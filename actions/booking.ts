@@ -59,6 +59,16 @@ export async function submitBookingAction(_prev: BookingState, formData: FormDat
   // Honeypot: real visitors never see or fill this field. Pretend success so bots move on.
   if (raw("website").trim() !== "") return { success: true };
 
+  // The short form on the home page leaves out the detail fields; fill them so the saved inquiry and the
+  // emails still read sensibly, and David's team can ask for the rest when they reply.
+  if (raw("quick") === "1") {
+    const notGiven = "Not given yet";
+    values.organization ||= notGiven;
+    values.participants ||= notGiven;
+    values.location ||= notGiven;
+    values.interest ||= "Something else";
+  }
+
   const parsed = bookingSchema.safeParse(values);
   if (!parsed.success) {
     return { error: parsed.error.issues[0]?.message ?? "Please check your details.", values };

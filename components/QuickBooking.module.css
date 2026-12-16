@@ -1,0 +1,136 @@
+.card {
+  background: #fbf8f0;
+  color: #0b2622;
+  border-radius: 22px;
+  padding: clamp(22px, 3vw, 34px);
+  box-shadow: 0 30px 60px -34px rgba(11, 38, 34, 0.55);
+  border: 1px solid rgba(11, 38, 34, 0.1);
+}
+
+.title,
+.thanksTitle {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.note {
+  margin: 8px 0 20px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: rgba(11, 38, 34, 0.75);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.field input,
+.field select,
+.field textarea {
+  font: inherit;
+  font-size: 16px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(11, 38, 34, 0.25);
+  background: #fff;
+  color: #0b2622;
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.field input:focus-visible,
+.field select:focus-visible,
+.field textarea:focus-visible {
+  outline: 3px solid #a85f1e;
+  outline-offset: 1px;
+}
+
+.honey {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.error {
+  margin: 14px 0 0;
+  color: #a1260f;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.submit {
+  margin-top: 18px;
+  width: 100%;
+  padding: 16px 24px;
+  border: 0;
+  border-radius: 999px;
+  background: #0b2622;
+  color: #f2c99b;
+  font: inherit;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.submit:hover:not(:disabled) {
+  background: #123a34;
+}
+
+.submit:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.submit:focus-visible {
+  outline: 3px solid #a85f1e;
+  outline-offset: 3px;
+}
+
+.fine {
+  margin: 14px 0 0;
+  font-size: 13px;
+  color: rgba(11, 38, 34, 0.7);
+}
+
+.fine a {
+  color: #8c4b12;
+  font-weight: 700;
+}
+
+@media (max-width: 560px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.steps {
+  margin: 0 0 20px;
+  padding-left: 20px;
+  line-height: 1.7;
+}
+
+a.submit {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+}

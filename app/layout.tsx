@@ -1,33 +1,47 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Hanken_Grotesk, Figtree, Spectral, Unbounded } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const figtree = Figtree({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+// Self-hosted (from the @fontsource packages) instead of fetched from Google at build time: the
+// Google download failed intermittently on the host's build server and stopped deploys.
+// (next/font needs plain string literals here, so no template strings or loops.)
+const figtree = localFont({
+  src: "../node_modules/@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2",
+  weight: "300 900",
   variable: "--font-figtree",
+  display: "swap",
 });
 
-const spectral = Spectral({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
-  variable: "--font-spectral",
+const hanken = localFont({
+  src: "../node_modules/@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2",
+  weight: "100 900",
+  variable: "--font-hanken",
+  display: "swap",
+});
+
+const unbounded = localFont({
+  src: "../node_modules/@fontsource-variable/unbounded/files/unbounded-latin-wght-normal.woff2",
+  weight: "200 900",
+  variable: "--font-unbounded",
+  display: "swap",
   // Used only inside the course app: don't preload it on the public marketing pages.
   preload: false,
 });
 
-const hanken = Hanken_Grotesk({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-hanken",
-});
-
-// Variable font: no explicit weights, so one font request covers every weight.
-const unbounded = Unbounded({
-  subsets: ["latin"],
-  variable: "--font-unbounded",
+const spectral = localFont({
+  src: [
+    { path: "../node_modules/@fontsource/spectral/files/spectral-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "../node_modules/@fontsource/spectral/files/spectral-latin-400-italic.woff2", weight: "400", style: "italic" },
+    { path: "../node_modules/@fontsource/spectral/files/spectral-latin-500-normal.woff2", weight: "500", style: "normal" },
+    { path: "../node_modules/@fontsource/spectral/files/spectral-latin-500-italic.woff2", weight: "500", style: "italic" },
+    { path: "../node_modules/@fontsource/spectral/files/spectral-latin-600-normal.woff2", weight: "600", style: "normal" },
+    { path: "../node_modules/@fontsource/spectral/files/spectral-latin-600-italic.woff2", weight: "600", style: "italic" },
+    { path: "../node_modules/@fontsource/spectral/files/spectral-latin-700-normal.woff2", weight: "700", style: "normal" },
+    { path: "../node_modules/@fontsource/spectral/files/spectral-latin-700-italic.woff2", weight: "700", style: "italic" },
+  ],
+  variable: "--font-spectral",
+  display: "swap",
   // Used only inside the course app: don't preload it on the public marketing pages.
   preload: false,
 });

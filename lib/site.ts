@@ -9,6 +9,9 @@ export const DAVID = {
   sameAs: ["https://www.youtube.com/@DavidDixon7", "https://www.facebook.com/davedixonentertainment"],
 };
 
+/** Shown on the site and used for tap-to-call links. */
+export const PHONE = { display: "+1 (714) 356-0202", tel: "+17143560202" };
+
 export const ORG = { name: "Kingdom Culture Academy", alternateName: "KCA" };
 
 export const ids = {

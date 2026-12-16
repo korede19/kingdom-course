@@ -11,6 +11,7 @@ import { graph, musicNode } from "@/lib/schema";
 import { Breadcrumbs } from "../Breadcrumbs";
 import { SuccessMark } from "../SuccessMark";
 import { GiftForm } from "./GiftForm";
+import { GiftNudge } from "./GiftNudge";
 import { NewsletterForm } from "@/components/NewsletterForm";
 
 const TITLE = "Free Music Downloads by David Dixon | Gospel & More";
@@ -35,6 +36,7 @@ export default async function MusicPage({
 
   return (
     <>
+      <GiftNudge />
       <section className={styles.hero}>
         <JsonLd data={graph(musicNode())} />
         <Breadcrumbs trail={[{ name: "Music", path: "/music" }]} />
@@ -72,6 +74,7 @@ export default async function MusicPage({
             <li key={a.slug} className={styles.album} {...rv(i % 3, "scale")}>
               <a
                 href={a.downloadUrl}
+                data-download=""
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.albumLink}

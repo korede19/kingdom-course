@@ -30,9 +30,25 @@ export function ContactForm({ defaultInterest }: { defaultInterest?: string }) {
           request personally and will reply within two working days to talk
           through your event.
         </p>
-        <Link href="/about" className={`${styles.btn} ${styles.btnInk}`}>
-          Back to About David
-        </Link>
+        <ol className={styles.nextSteps}>
+          <li>
+            <strong>Within two working days:</strong> David’s team replies to talk through your event.
+          </li>
+          <li>
+            <strong>Then:</strong> you receive a custom proposal and quote.
+          </li>
+          <li>
+            <strong>Meanwhile:</strong> share the one-sheet with your team, or listen to David’s music.
+          </li>
+        </ol>
+        <div className={styles.nextActions}>
+          <Link href="/speaker-sheet" className={`${styles.btn} ${styles.btnInk}`}>
+            Open the speaker one-sheet
+          </Link>
+          <Link href="/music" className={styles.nextLink}>
+            Listen to the music →
+          </Link>
+        </div>
       </div>
     );
   }

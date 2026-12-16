@@ -127,6 +127,9 @@ export default async function CertificatePage() {
           Back to Progress Map
         </Link>
         <PrintButton className={styles.printButton} />
+        <Link href="/give" className={styles.backButton}>
+          ♥ Give a gift, keep it free for the next student
+        </Link>
       </div>
     </div>
   );

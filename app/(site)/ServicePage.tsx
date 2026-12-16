@@ -186,7 +186,7 @@ export function ServicePage({ service: s }: { service: ServiceContent }) {
             Shop and passport require a free account.{" "}
             <Link href="/login?mode=register">Create one</Link>
             {" · "}
-            <Link href="/">Take the free online course</Link>
+            <Link href="/free-course">Take the free online course</Link>
           </p>
         </section>
       ) : null}

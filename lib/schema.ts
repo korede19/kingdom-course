@@ -1,5 +1,5 @@
 import { ALBUMS } from "@/lib/music";
-import { APP_URL, DAVID, ORG, absolute, ids } from "@/lib/site";
+import { APP_URL, DAVID, ORG, PHONE, absolute, ids } from "@/lib/site";
 
 /** Small builders for schema.org JSON-LD, so every page describes the same people the same way. */
 
@@ -10,6 +10,7 @@ export function personNode() {
     name: DAVID.name,
     alternateName: DAVID.alternateNames,
     jobTitle: DAVID.jobTitle,
+    telephone: PHONE.display,
     url: absolute("/about"),
     alumniOf: { "@type": "CollegeOrUniversity", name: "Azusa Pacific University" },
     knowsAbout: [

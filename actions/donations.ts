@@ -92,7 +92,9 @@ export async function submitDonationAction(
   redirect(session.url);
 }
 
-const musicGiftSchema = z.object({
+const SOURCES = ["music", "home", "support", "course", "keynote"] as const;
+
+const publicGiftSchema = z.object({
   name: z.string().trim().min(1, "Please enter your name and email.").max(120),
   email: z
     .string()
@@ -103,24 +105,29 @@ const musicGiftSchema = z.object({
     .number()
     .min(1, "Please choose or enter a gift of at least $1.")
     .max(10000, "For gifts over $10,000 please contact us directly."),
+  frequency: z.enum(["once", "monthly"]),
+  source: z.enum(SOURCES),
 });
 
 /**
- * Public one-time gift from /music: no account needed. Same Stripe flow and webhook as /give
- * (the Donation row is only created once Stripe confirms payment); userId is simply absent.
+ * Public gift, no account needed: a one-time gift or a monthly one. Same Stripe flow and webhook as
+ * /give (the Donation row is only created once Stripe confirms payment, or the first invoice on a
+ * subscription is paid); userId is simply absent. `source` records which page the gift came from.
  */
-export async function submitMusicGiftAction(
+export async function submitPublicGiftAction(
   _prev: DonationState,
   formData: FormData,
 ): Promise<DonationState> {
   const amountRaw = formData.get("amount");
-  const parsed = musicGiftSchema.safeParse({
+  const parsed = publicGiftSchema.safeParse({
     name: formData.get("name"),
     email: formData.get("email"),
     amount:
       typeof amountRaw === "string" && amountRaw.trim() !== ""
         ? Number(amountRaw)
         : NaN,
+    frequency: formData.get("frequency") === "monthly" ? "monthly" : "once",
+    source: formData.get("source") || "support",
   });
   if (!parsed.success) {
     return {
@@ -136,39 +143,61 @@ export async function submitMusicGiftAction(
       error: "Too many attempts from this connection. Please try again later.",
     };
 
-  const { name, email, amount } = parsed.data;
+  const { name, email, amount, frequency, source } = parsed.data;
   const appUrl = getAppUrl();
+  const unitAmount = Math.round(amount * 100);
+  const metadata = { kind: "donation", name, email, frequency, source };
+  const back =
+    source === "music"
+      ? { ok: `${appUrl}/music?thanks=1&session_id={CHECKOUT_SESSION_ID}#gift`, no: `${appUrl}/music?error=cancelled#gift` }
+      : { ok: `${appUrl}/support?thanks=1&session_id={CHECKOUT_SESSION_ID}`, no: `${appUrl}/support?error=cancelled` };
 
   // Only the Stripe call is guarded: redirect() works by throwing, so it must stay outside the try.
   let checkoutUrl: string | null = null;
   try {
-    const session = await getStripe().checkout.sessions.create({
-      mode: "payment",
-      payment_method_types: ["card"],
-      customer_email: email,
-      line_items: [
-        {
-          quantity: 1,
-          price_data: {
-            currency: "usd",
-            unit_amount: Math.round(amount * 100),
-            product_data: { name: "David Dixon Music: Gift" },
-          },
-        },
-      ],
-      metadata: {
-        kind: "donation",
-        name,
-        email,
-        frequency: "once",
-        source: "music",
-      },
-      success_url: `${appUrl}/music?thanks=1&session_id={CHECKOUT_SESSION_ID}#gift`,
-      cancel_url: `${appUrl}/music?error=cancelled#gift`,
-    });
+    const session =
+      frequency === "monthly"
+        ? await getStripe().checkout.sessions.create({
+            mode: "subscription",
+            payment_method_types: ["card"],
+            customer_email: email,
+            line_items: [
+              {
+                quantity: 1,
+                price_data: {
+                  currency: "usd",
+                  unit_amount: unitAmount,
+                  recurring: { interval: "month" },
+                  product_data: { name: "David Dixon: Monthly Gift" },
+                },
+              },
+            ],
+            metadata,
+            subscription_data: { metadata },
+            success_url: back.ok,
+            cancel_url: back.no,
+          })
+        : await getStripe().checkout.sessions.create({
+            mode: "payment",
+            payment_method_types: ["card"],
+            customer_email: email,
+            line_items: [
+              {
+                quantity: 1,
+                price_data: {
+                  currency: "usd",
+                  unit_amount: unitAmount,
+                  product_data: { name: "David Dixon: Gift" },
+                },
+              },
+            ],
+            metadata,
+            success_url: back.ok,
+            cancel_url: back.no,
+          });
     checkoutUrl = session.url;
   } catch (err) {
-    console.error("[Music gift] Could not create Stripe checkout:", err);
+    console.error("[Public gift] Could not create Stripe checkout:", err);
   }
 
   if (!checkoutUrl) {
@@ -178,4 +207,14 @@ export async function submitMusicGiftAction(
     };
   }
   redirect(checkoutUrl);
+}
+
+/** The /music gift form: a one-time gift from the music page. */
+export async function submitMusicGiftAction(
+  prev: DonationState,
+  formData: FormData,
+): Promise<DonationState> {
+  formData.set("frequency", "once");
+  formData.set("source", "music");
+  return submitPublicGiftAction(prev, formData);
 }

@@ -13,7 +13,7 @@ export function Breadcrumbs({ trail }: { trail: { name: string; path: string }[]
         <span className={styles.pathHere} aria-current="page">
           David Dixon
         </span>
-        <Link href="/" className={styles.pathOther}>
+        <Link href="/free-course" className={styles.pathOther}>
           Free online course <span aria-hidden="true">→</span>
         </Link>
       </div>

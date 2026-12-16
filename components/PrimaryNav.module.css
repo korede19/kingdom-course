@@ -24,7 +24,10 @@
 
 /* ───────── Brand (logo) ───────── */
 
-.brand {
+a.brand {
+  /* a.brand outranks the page headers' own .wordmark rules (centred, with a gap), which would pull the name and tagline apart */
+  align-items: flex-start;
+  gap: 0;
   display: inline-flex;
   flex-direction: column;
   justify-content: center;

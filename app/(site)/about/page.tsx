@@ -55,7 +55,7 @@ export default function DavePage() {
           <Link href="/contact" className={styles.btn}>
             Book David →
           </Link>
-          <Link href="/" className={styles.ghost}>
+          <Link href="/free-course" className={styles.ghost}>
             Take the free course
           </Link>
         </div>

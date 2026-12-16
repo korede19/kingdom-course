@@ -39,6 +39,7 @@ function isCurrent(pathname: string, href: string): boolean {
 }
 
 function inDavidSection(pathname: string): boolean {
+  if (pathname === "/") return true;
   return DAVID_SECTION_PREFIXES.some(
     (p) => pathname === p || pathname.startsWith(`${p}/`),
   );
@@ -61,7 +62,7 @@ export function BrandLink({
     return (
       <Link
         key="david"
-        href="/about"
+        href="/"
         className={`${className ?? ""} ${styles.brand}`}
       >
         <span className={styles.brandName}>David Dixon</span>
@@ -72,9 +73,9 @@ export function BrandLink({
   return (
     <Link
       key="kca"
-      href="/"
+      href="/free-course"
       className={`${className ?? ""} ${styles.brand}`}
-      aria-label="Kingdom Culture Academy, home page"
+      aria-label="Kingdom Culture Academy, course home page"
     >
       <KcaLogo height={kcaHeight} />
     </Link>
@@ -148,6 +149,13 @@ export function MegaNav() {
     clearTimers();
     leaveTimer.current = setTimeout(() => setOpenId(null), 240);
   };
+
+  // On the course pages the course group leads; everywhere else David's groups do.
+  const orderedGroups = inDavidSection(pathname)
+    ? MEGA_GROUPS
+    : [...MEGA_GROUPS].sort(
+        (a, b) => Number(b.id === "course") - Number(a.id === "course"),
+      );
 
   const renderPanel = (g: (typeof MEGA_GROUPS)[number]) => (
     <div
@@ -252,13 +260,10 @@ export function MegaNav() {
       }}
     >
       <nav className={styles.links} aria-label="Main">
-        {MEGA_GROUPS.map((g) => {
-          const current =
-            g.id === "course"
-              ? pathname === "/"
-              : g.match.some(
-                  (m) => pathname === m || pathname.startsWith(`${m}/`),
-                );
+        {orderedGroups.map((g) => {
+          const current = g.match.some(
+            (m) => pathname === m || pathname.startsWith(`${m}/`),
+          );
           const isOpen = openId === g.id;
           return (
             <Fragment key={g.id}>

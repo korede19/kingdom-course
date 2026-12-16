@@ -4,6 +4,8 @@ import { rv } from "@/lib/reveal";
 import { davidPage } from "@/lib/seo";
 import styles from "../site.module.css";
 import { RiseWords } from "../RiseWords";
+import { TESTIMONIALS } from "@/lib/testimonials";
+import { CLIENTS, HIGHLIGHTS } from "@/lib/clients";
 import { Breadcrumbs } from "../Breadcrumbs";
 
 const TITLE = "Clients & Past Events | David Dixon Keynote Speaker";
@@ -16,67 +18,7 @@ export const metadata: Metadata = davidPage({
   path: "/past-events",
 });
 
-const CLIENTS = [
-  "Xerox",
-  "Rolls-Royce",
-  "Marriott Hotels",
-  "Quixtar",
-  "AT&T",
-  "Coca-Cola",
-  "Harley-Davidson",
-  "LPGA",
-  "Suzuki",
-  "Disney",
-  "ESPN",
-  "Knott’s Berry Farm",
-  "Anaheim Angels",
-  "Long Beach Ice Dogs",
-  "Orange County Performing Arts Center",
-  "Orange County Philharmonic Society",
-  "Rotary’s 100th Anniversary World Convention",
-  "Lions Club Regional Convention",
-  "California Bus Owners Association",
-  "The Jonathan Club (Los Angeles Father-Daughter Event)",
-  "Newport Nautical Museum Dedication",
-  "Miss Wheelchair America",
-  "FGBMFI 50th Anniversary World Convention",
-];
 
-const HIGHLIGHTS = [
-  "Bush Inauguration, 2005: The First Ladies Tea",
-  "9/11 Pentagon Pray for America Event with Pat Robertson, 2003",
-  "United States Senate & House Chapel Facilities, 2001–2011",
-  "Congressional Prayer Conference for Pastors, 2001–2011",
-  "Supreme Court steps: Judge Roy Moore’s Ten Commandments Monument tour",
-  "California Veterans Day Celebration with Gov. Gray Davis",
-  "National Anthem at Angels Baseball",
-  "Television appearances: TBN, CBS, OC Local",
-];
-
-const TESTIMONIALS = [
-  {
-    quote:
-      "When you want to get serious about your talent, send me your resume and I’ll get you some auditions.",
-    by: "Geo Elmer",
-    role: "Managing Director, Circle in the Square Theatre, Broadway",
-  },
-  {
-    quote:
-      "Will you provide our Keynote Presentation for our personal New Year’s Eve Celebration of the Millennium?",
-    by: "Ron Nulty",
-    role: "Vice President, William Morris Agency",
-  },
-  {
-    quote: "The fans want you back!",
-    by: "Corky Lippert",
-    role: "Anaheim Angels Baseball",
-  },
-  {
-    quote: "“WOW” you filled the arena without a microphone.",
-    by: "Sound Designer",
-    role: "IceDogs Hockey, Long Beach, CA",
-  },
-];
 
 export default function ClientsPage() {
   return (

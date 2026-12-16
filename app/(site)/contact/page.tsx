@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { BOOKING_INTERESTS } from "@/lib/booking";
 import { rv } from "@/lib/reveal";
+import { PHONE } from "@/lib/site";
 import { davidPage } from "@/lib/seo";
 import styles from "../site.module.css";
 import { RiseWords } from "../RiseWords";
@@ -60,6 +61,10 @@ export default async function ContactPage({
             <p {...rv(3)}>
               <strong>3. You get a custom proposal.</strong> Keynote, concert,
               stage show, or a mix, shaped around your audience.
+            </p>
+            <p {...rv(4)}>
+              <strong>Prefer to talk?</strong> Call{" "}
+              <a href={`tel:${PHONE.tel}`}>{PHONE.display}</a>.
             </p>
           </div>
           <ContactForm defaultInterest={defaultInterest} />

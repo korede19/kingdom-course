@@ -5,26 +5,64 @@ import Image from "next/image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getSessionUser } from "@/lib/session";
+import { SERVICES } from "@/lib/services";
 import { LESSONS } from "@/lib/lessons-data";
-import { PASS_THRESHOLD, MAX_ATTEMPTS } from "@/lib/progress";
 import { BrandLink, MegaNav, MenuButton, SkipLink } from "@/components/PrimaryNav";
-import { personNode } from "@/lib/schema";
-import { ids } from "@/lib/site";
-import { CREATE_ACCOUNT, FOOTER_ITEMS, SIGN_IN } from "@/lib/nav";
+import { faqNode, personNode } from "@/lib/schema";
+import { ids, PHONE } from "@/lib/site";
+import { FOOTER_ITEMS, SIGN_IN } from "@/lib/nav";
 import { ALBUMS } from "@/lib/music";
+import { QuickBooking } from "@/components/QuickBooking";
+import { TESTIMONIALS } from "@/lib/testimonials";
+import { BOOKING_EVENT_TYPES } from "@/lib/booking";
 import { NewsletterForm } from "@/components/NewsletterForm";
-import heroPhoto from "@/public/images/hero.jpg";
 import { LandingMotion } from "./LandingMotion";
 import styles from "./landing.module.css";
 
 const APP_URL = (process.env.NEXT_PUBLIC_APP_URL || "https://kingdomcultureacademy.com").replace(/\/$/, "");
 
-/** Left, centre, right of the fan on the home page. Chosen for variety of colour, not for order. */
-const FEATURED_COVERS = ["gospel-standard", "original-country-music", "christmas-spirit"];
+const SERVICE_CARDS = [
+  {
+    slug: "keynote-concert",
+    title: "Keynote Concert",
+    label: "Talk + live music",
+    text: "A keynote talk woven together with live music, so the message is felt as well as heard.",
+    tags: ["Conferences", "Galas", "Churches"],
+    image: "/images/david/smile.jpg",
+    focus: "50% 22%",
+  },
+  {
+    slug: "prelude-to-success",
+    title: "A Prelude to Success",
+    label: "Signature stage show",
+    text: "Historical and Broadway characters brought to life, blending education and entertainment.",
+    tags: ["Corporate", "Galas", "Churches"],
+    image: "/images/david/silhouette.jpg",
+    focus: "70% 40%",
+  },
+  {
+    slug: "custom-songs",
+    title: "Custom Songs",
+    label: "An original song",
+    text: "A song written for your story, your mission or your moment, with a clear call to action.",
+    tags: ["Fundraisers", "Organisations", "Celebrations"],
+    image: "/images/david/christmas.jpg",
+    focus: "45% 30%",
+  },
+];
 
-const PAGE_TITLE = "Kingdom Culture Academy | Live the Culture of Heaven on Earth";
+const PROOF = ["Xerox", "Rolls-Royce", "Marriott Hotels", "AT&T", "Coca-Cola", "Disney", "ESPN", "Anaheim Angels"];
+
+const WHO = [
+  { type: "Corporate event or conference", title: "Companies and conferences", text: "A keynote your team will remember, with music that makes it stick." },
+  { type: "Church or ministry event", title: "Churches and ministries", text: "Worship, story and a message that fits your gathering." },
+  { type: "Fundraiser or gala", title: "Fundraisers and galas", text: "An evening of music and heart that moves people to give." },
+  { type: "Private or family celebration", title: "Private celebrations", text: "A song written for your family, anniversary or milestone." },
+];
+
+const PAGE_TITLE = "David Dixon | Keynote Concert, Music and Free Online Course";
 const PAGE_DESCRIPTION =
-  "A ten-lesson Kingdom course that gives you the tools to live the culture of heaven on earth. Lessons, quizzes, badges and a certificate of completion.";
+  "Book David Dixon for a keynote and live concert in one program. Hear his music, and take the free ten-lesson Kingdom Culture Academy online course.";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -65,61 +103,6 @@ function Words({ text, start = 0 }: { text: string; start?: number }) {
   );
 }
 
-/** Words that light up one by one as the reader scrolls (driven by `LandingMotion`). */
-function ScrubWords({ text }: { text: string }) {
-  return (
-    <>
-      {text.split(" ").map((word, i) => (
-        <Fragment key={i}>
-          <span data-w="">{word}</span>{" "}
-        </Fragment>
-      ))}
-    </>
-  );
-}
-
-/** "The Original Mandate: Colonizing Earth with Heaven" → ["The Original Mandate", "Colonizing Earth with Heaven"] */
-function splitTitle(title: string): [string, string | null] {
-  const i = title.indexOf(": ");
-  if (i === -1) return [title, null];
-  return [title.slice(0, i), title.slice(i + 2)];
-}
-
-/** Mirrors the "coming soon" courses on the member dashboard. */
-const UPCOMING = [
-  {
-    title: "Kingdom Prayer & Intercession",
-    body: "Learning to pray as a governing citizen, not a beggar.",
-  },
-  {
-    title: "Marketplace Ministry",
-    body: "Carrying kingdom culture into work, business, and industry.",
-  },
-  {
-    title: "Family Discipleship",
-    body: "Raising children who know their identity from day one.",
-  },
-];
-
-const STEPS = [
-  {
-    title: "Read",
-    body: "Each lesson opens with a word, sets out its objectives, then walks through the teaching in short, unhurried parts.",
-  },
-  {
-    title: "Reflect",
-    body: "Five questions per lesson, answered in your own words. Written for the heart before the head.",
-  },
-  {
-    title: "Be tested",
-    body: `Ten questions. ${PASS_THRESHOLD} correct to pass, ${MAX_ATTEMPTS} attempts before a short rest. Explanations follow every answer.`,
-  },
-  {
-    title: "Receive the seal",
-    body: "Pass the quiz and the lesson’s badge is yours. Finish all ten and your certificate is issued.",
-  },
-];
-
 function buildJsonLd() {
   const org = `${APP_URL}/#organization`;
   return {
@@ -135,6 +118,7 @@ function buildJsonLd() {
         founder: { "@id": ids.person },
       },
       personNode(),
+      faqNode(SERVICES[0].faq),
       {
         "@type": "WebSite",
         "@id": `${APP_URL}/#website`,
@@ -143,37 +127,20 @@ function buildJsonLd() {
         inLanguage: "en",
         publisher: { "@id": org },
       },
-      {
-        "@type": "Course",
-        "@id": `${APP_URL}/#course`,
-        name: "The Kingdom Course",
-        description: PAGE_DESCRIPTION,
-        url: APP_URL,
-        inLanguage: "en",
-        provider: { "@id": org },
-        educationalCredentialAwarded: "Certificate of completion",
-        hasCourseInstance: { "@type": "CourseInstance", courseMode: "online" },
-        syllabusSections: LESSONS.map((lesson) => ({
-          "@type": "Syllabus",
-          name: lesson.title,
-          position: lesson.num,
-        })),
-      },
     ],
   };
 }
 
-export default async function LandingPage() {
+export default async function LandingPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ type?: string }>;
+}) {
+  const { type } = await searchParams;
+  const defaultType = (BOOKING_EVENT_TYPES as readonly string[]).includes(type ?? "") ? type : undefined;
+
   const user = await getSessionUser();
   if (user) redirect("/dashboard");
-
-  const quizTotal = LESSONS.reduce((n, l) => n + l.quiz.length, 0);
-  const facts = [
-    { label: "Lessons", value: LESSONS.length },
-    { label: "Badges to earn", value: LESSONS.length },
-    { label: "Quiz questions", value: quizTotal },
-    { label: "Certificate", value: 1 },
-  ];
 
   return (
     <div className={styles.page} data-landing="">
@@ -189,14 +156,14 @@ export default async function LandingPage() {
         <BrandLink className={styles.wordmark} kcaHeight={40} />
         <MegaNav />
         <div className={styles.navActions}>
-          <Link href="/keynote-concert" className={styles.navBook}>
-            Book David
-          </Link>
           <Link href={SIGN_IN.href} className={styles.navSignIn}>
             {SIGN_IN.label}
           </Link>
-          <Link href={CREATE_ACCOUNT.href} className={styles.navSignUp}>
-            {CREATE_ACCOUNT.label}
+          <Link href="/support" className={styles.navGive}>
+            <span aria-hidden="true">♥</span> Give
+          </Link>
+          <Link href="/contact" className={styles.navSignUp}>
+            Book David
           </Link>
           <MenuButton />
         </div>
@@ -204,178 +171,215 @@ export default async function LandingPage() {
       </header>
 
       <main id="content">
-        {/* ───────── Hero ───────── */}
-        <section className={styles.hero}>
+        {/* ───────── Hero: the Keynote Concert comes first ───────── */}
+        <section className={`${styles.hero} ${styles.keynoteHero}`}>
           <div className={styles.heroInner}>
             <div className={styles.heroCopy}>
               <div
                 className={`${styles.paths} ${styles.intro}`}
                 style={{ "--d": 0 } as CssVars}
               >
-                <span className={styles.pathHere} aria-current="page">
-                  Free online course
+                <span className={styles.pathMain} aria-current="page">
+                  Keynote Concert
                 </span>
-                <Link href="/keynote-concert" className={styles.pathOther}>
-                  Planning an event? Book David <span aria-hidden="true">→</span>
+                <Link href="/free-course" className={styles.pathHere}>
+                  Free online course <span aria-hidden="true">→</span>
                 </Link>
               </div>
               <p
                 className={`${styles.kicker} ${styles.intro}`}
                 style={{ "--d": 0 } as CssVars}
               >
-                The Kingdom Culture Academy
+                David Dixon · Keynote speaker and singer
               </p>
-              <h1 className={styles.headline}>
-                <Words text="Learn the culture of heaven" />
+              <h1 className={`${styles.headline} ${styles.keynoteHeadline}`}>
+                <Words text="A keynote and a concert," />
                 <em>
-                  <Words text="to take dominion on earth." start={5} />
+                  <Words text="in one unforgettable program." start={5} />
                 </em>
               </h1>
               <p
                 className={`${styles.lede} ${styles.intro}`}
                 style={{ "--d": 1 } as CssVars}
               >
-                Seek, study, know first the culture of the Heaven, then you will
-                know and fulfill God’s will for your life.
-              </p>
-              <p
-                className={`${styles.heroVerse} ${styles.intro}`}
-                style={{ "--d": 2 } as CssVars}
-              >
-                <q>Seek first the kingdom of God.</q>
-                <cite>Matthew 6:33</cite>
+                Live music, true stories and a message shaped around your
+                audience, for conferences, company events, galas, churches and
+                communities.
               </p>
               <div
                 className={`${styles.ctaRow} ${styles.intro}`}
                 style={{ "--d": 3 } as CssVars}
               >
-                <Link href="/login?mode=register" className={styles.ctaPrimary}>
-                  Begin the journey
+                <Link href="/contact" className={styles.ctaPrimary}>
+                  Book David
                   <span aria-hidden="true">→</span>
                 </Link>
-                <Link href="/login" className={styles.ctaGhost}>
-                  I already have an account
+                <Link href="/keynote-concert" className={styles.ctaGhost}>
+                  See how it works
                 </Link>
               </div>
             </div>
 
-            <figure className={styles.arch}>
+            <figure className={styles.portrait}>
               <Image
-                src={heroPhoto}
-                alt="A congregation with raised hands in worship"
+                src="/images/david/portrait.jpg"
+                alt="David Dixon speaking into a microphone"
                 fill
                 priority
-                sizes="(min-width: 960px) 420px, 80vw"
-                className={styles.archImage}
+                sizes="(min-width: 1000px) 420px, 90vw"
+                className={styles.portraitImage}
               />
-              <div className={styles.archTint} />
-              <figcaption className={styles.archCaption}>
-                <span>Matthew 6:10</span>
-                <q>
-                  Your kingdom come, your will be done, on earth as it is in
-                  heaven.
-                </q>
+              <div className={styles.portraitShade} />
+              <figcaption className={styles.portraitCaption}>
+                <q>“WOW” you filled the arena without a microphone.</q>
+                <span>IceDogs Hockey, Long Beach</span>
               </figcaption>
             </figure>
           </div>
+        </section>
 
-          <dl className={styles.facts}>
-            {facts.map((fact, i) => (
-              <div key={fact.label} {...rv("up", i)}>
-                <dt>{fact.label}</dt>
-                <dd data-count={fact.value}>{fact.value}</dd>
-              </div>
+        {/* ───────── Proof strip ───────── */}
+        <section className={styles.proof} aria-label="Organisations David has performed for">
+          <p>Trusted by</p>
+          <ul>
+            {PROOF.map((name) => (
+              <li key={name}>{name}</li>
             ))}
-          </dl>
+          </ul>
         </section>
 
-        {/* ───────── Premise ───────── */}
-        <section className={styles.premise}>
-          <p className={styles.premiseText} data-scrub="">
-            <ScrubWords text="Every citizen is shaped by the culture they were raised in. This course gives you the culture of heaven:" />
-            <em>
-              <ScrubWords text="10 lessons teaching you God's precepts" />
-            </em>
+        {/* ───────── Availability bar ───────── */}
+        <section className={styles.availBar} aria-label="Request a quote">
+          <p>
+            <strong>Planning an event?</strong> Tell us the date and we will check David’s availability.
           </p>
-        </section>
-
-        {/* ───────── Scripture ───────── */}
-        <section className={styles.scripture}>
-          <span className={styles.scriptureRule} aria-hidden="true" />
-          <blockquote className={styles.scriptureQuote} {...rv("words")}>
-            <Words text="“Seek first the kingdom of God and his righteousness, and all these things will be added to you.”" />
-          </blockquote>
-          <p className={styles.scriptureRef} {...rv("up", 5)}>
-            Matthew 6:33
-          </p>
-        </section>
-
-        {/* ───────── Curriculum ───────── */}
-        <section id="journey" className={styles.journey}>
-          <div className={styles.journeyHead}>
-            <p className={styles.eyebrow} {...rv("up")}>
-              The Kingdom Course
-            </p>
-            <h2 className={styles.h2} {...rv("words", 1)}>
-              <Words text="Ten lessons." />
-              <br />
-              <Words text="One formation." start={2} />
-            </h2>
-            <p className={styles.sectionLede} {...rv("up", 4)}>
-              From the original mandate to the eternal kingdom, each lesson
-              builds on the last and closes with a seal you earn.
-            </p>
+          <div>
+            <Link href="#book" className={styles.availCta}>
+              Request a quote
+            </Link>
+            <a href={`tel:${PHONE.tel}`} className={styles.availPhone}>
+              or call {PHONE.display}
+            </a>
           </div>
-
-          <ol className={styles.lessonList} {...rv("line")}>
-            {LESSONS.map((lesson) => {
-              const [main, sub] = splitTitle(lesson.title);
-              return (
-                <li
-                  key={lesson.num}
-                  className={styles.lessonRow}
-                  {...rv("row")}
-                >
-                  <span className={styles.lessonNum}>
-                    {String(lesson.num).padStart(2, "0")}
-                  </span>
-                  <div className={styles.lessonBody}>
-                    <h3 className={styles.lessonTitle}>{main}</h3>
-                    {sub ? <p className={styles.lessonSub}>{sub}</p> : null}
-                  </div>
-                  <span className={styles.lessonBadge}>{lesson.badge}</span>
-                </li>
-              );
-            })}
-          </ol>
         </section>
 
-        {/* ───────── Method ───────── */}
-        <section id="method" className={styles.method}>
-          <div className={styles.methodInner}>
-            <div className={styles.methodHead}>
-              <p
-                className={`${styles.eyebrow} ${styles.eyebrowLight}`}
-                {...rv("up")}
-              >
-                How it works
+        {/* ───────── Services ───────── */}
+        <section className={styles.services}>
+          <div className={styles.svcHead}>
+            <div>
+              <p className={styles.eyebrow} {...rv("up")}>
+                What David offers
               </p>
-              <h2
-                className={`${styles.h2} ${styles.h2Light}`}
-                {...rv("words", 1)}
-              >
-                <Words text="A rhythm you can keep." />
+              <h2 className={styles.h2} {...rv("words", 1)}>
+                <Words text="Three ways to bring him to your event." />
               </h2>
             </div>
-            <ol className={styles.steps} {...rv("line")}>
-              {STEPS.map((step, i) => (
-                <li key={step.title} className={styles.step} {...rv("up", i)}>
-                  <span className={styles.stepNum}>{i + 1}</span>
-                  <h3 className={styles.stepTitle}>{step.title}</h3>
-                  <p className={styles.stepBody}>{step.body}</p>
-                </li>
-              ))}
-            </ol>
+            <p className={styles.svcLede} {...rv("up", 3)}>
+              Every event is different, so there is no price list. Tell us about your audience and we will send
+              a quote shaped around it.
+            </p>
+          </div>
+          <ul className={styles.svcGrid}>
+            {SERVICE_CARDS.map((card, i) => (
+              <li key={card.slug} className={styles.svcCard} {...rv("up", i)}>
+                <Link href={`/${card.slug}`} className={styles.svcMedia} aria-label={`${card.title}: learn more`}>
+                  <Image
+                    src={card.image}
+                    alt=""
+                    width={640}
+                    height={480}
+                    sizes="(min-width: 900px) 380px, 90vw"
+                    style={{ objectPosition: card.focus }}
+                  />
+                  <span className={styles.svcLabel}>{card.label}</span>
+                </Link>
+                <div className={styles.svcBody}>
+                  <h3>{card.title}</h3>
+                  <p>{card.text}</p>
+                  <ul className={styles.svcTags} aria-label="Best for">
+                    {card.tags.map((t) => (
+                      <li key={t}>{t}</li>
+                    ))}
+                  </ul>
+                  <div className={styles.svcActions}>
+                    <Link href="/contact" className={styles.svcQuote}>
+                      Request a quote
+                    </Link>
+                    <Link href={`/${card.slug}`} className={styles.svcMore}>
+                      Learn more <span aria-hidden="true">→</span>
+                    </Link>
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* ───────── Who books David ───────── */}
+        <section className={styles.who}>
+          <p className={styles.eyebrow} {...rv("up")}>
+            Who books David
+          </p>
+          <ul className={styles.whoGrid}>
+            {WHO.map((w, i) => (
+              <li key={w.type} {...rv("up", i)}>
+                <Link href={`/?type=${encodeURIComponent(w.type)}#book`} scroll>
+                  <strong>{w.title}</strong>
+                  <span>{w.text}</span>
+                  <em>Request a quote →</em>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* ───────── Testimonials ───────── */}
+        <section className={styles.voices}>
+          <p className={styles.eyebrow} {...rv("up")}>
+            In their words
+          </p>
+          <div className={styles.voiceGrid}>
+            {TESTIMONIALS.map((t, i) => (
+              <figure key={t.by} className={styles.voice} {...rv("up", i)}>
+                <blockquote>{t.quote}</blockquote>
+                <figcaption>
+                  <strong>{t.by}</strong>
+                  <span>{t.role}</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+          <p className={styles.voiceMore}>
+            <Link href="/past-events">See past events →</Link>
+          </p>
+        </section>
+
+        {/* ───────── How booking works + quick form ───────── */}
+        <section id="book" className={styles.bookSection}>
+          <div className={styles.bookInner}>
+            <div>
+              <p className={styles.eyebrow} {...rv("up")}>
+                How booking works
+              </p>
+              <h2 className={styles.h2} {...rv("words", 1)}>
+                <Words text="Simple from first message to standing ovation." />
+              </h2>
+              <ol className={styles.bookSteps} {...rv("up", 2)}>
+                {SERVICES[0].steps.map((step, i) => (
+                  <li key={step.title}>
+                    <span aria-hidden="true">{i + 1}</span>
+                    <div>
+                      <h3>{step.title}</h3>
+                      <p>{step.text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+              <p className={styles.callLine}>
+                Prefer to talk? Call <a href={`tel:${PHONE.tel}`}>{PHONE.display}</a>
+              </p>
+            </div>
+            <QuickBooking defaultType={defaultType} />
           </div>
         </section>
 
@@ -384,7 +388,7 @@ export default async function LandingPage() {
           <div className={styles.musicInner}>
             <div className={styles.musicCopy}>
               <p className={styles.eyebrow} {...rv("up")}>
-                Free music by David Dixon
+                Music by David Dixon
               </p>
               <h2 className={styles.h2} {...rv("words", 1)}>
                 <Words text="Songs for the journey." />
@@ -403,100 +407,117 @@ export default async function LandingPage() {
                   <span aria-hidden="true">♥</span> Give a gift
                 </Link>
               </div>
-              <div className={styles.musicNews} {...rv("up", 5)}>
-                <NewsletterForm source="home" tone="light" heading="Hear about new music first" />
+              <div className={styles.musicGive} {...rv("up", 4)}>
+                <p>
+                  <strong>Free to you, not free to make.</strong> Give monthly:
+                </p>
+                <div>
+                  {[10, 25, 50].map((a) => (
+                    <Link key={a} href={`/support?amount=${a}&frequency=monthly`}>
+                      ${a}
+                    </Link>
+                  ))}
+                  <Link href="/support?frequency=once">One time</Link>
+                </div>
               </div>
             </div>
 
-            <Link
-              href="/music"
-              className={styles.musicFan}
-              aria-label="Browse David Dixon's free albums"
-              {...rv("scale", 2)}
-            >
-              {FEATURED_COVERS.map((slug) => ALBUMS.find((x) => x.slug === slug)!).map((album, i) => (
-                <Image
-                  key={album.slug}
-                  src={album.cover}
-                  alt=""
-                  width={360}
-                  height={360}
-                  sizes="(min-width: 960px) 230px, 40vw"
-                  className={`${styles.musicCover} ${styles[`musicCover${i}` as "musicCover0"]}`}
-                />
+            <ul className={styles.shelf} {...rv("scale", 2)} aria-label="David Dixon's nine albums">
+              {ALBUMS.map((album) => (
+                <li key={album.slug}>
+                  <Link href="/music#albums" className={styles.shelfItem}>
+                    <span className={styles.shelfCover}>
+                      <Image
+                        src={album.cover}
+                        alt=""
+                        width={240}
+                        height={240}
+                        sizes="(min-width: 960px) 170px, 28vw"
+                      />
+                    </span>
+                    <span className={styles.shelfTitle}>{album.title}</span>
+                  </Link>
+                </li>
               ))}
-            </Link>
-          </div>
-        </section>
-
-        {/* ───────── Doorway to the Keynote Concert track ───────── */}
-        <section id="beyond" className={`${styles.beyond} ${styles.doorway}`}>
-          <div className={styles.beyondHead}>
-            <p className={styles.eyebrow} {...rv("up")}>
-              Beyond the course
-            </p>
-            <h2 className={styles.h2} {...rv("words", 1)}>
-              <Words text="Carry it further." />
-            </h2>
-            <p className={styles.sectionLede} {...rv("up", 3)}>
-              Planning an event? David Dixon brings music, story and a clear
-              message to conferences, companies and communities. His books and
-              the Kingdom Passport live there too.
-            </p>
-            <div className={styles.doorwayCta} {...rv("up", 4)}>
-              <Link href="/keynote-concert" className={styles.ctaPrimary}>
-                Explore the Keynote Concert
-                <span aria-hidden="true">→</span>
-              </Link>
+            </ul>
+            <div className={styles.musicNews} {...rv("up", 5)}>
+              <NewsletterForm source="home" tone="light" heading="Hear about new music first" />
             </div>
           </div>
         </section>
 
-        {/* ───────── More courses ───────── */}
-        <section className={styles.academy}>
-          <div className={styles.academyHead}>
-            <p className={styles.eyebrow} {...rv("up")}>
-              The Academy
-            </p>
-            <h2 className={styles.h2} {...rv("words", 1)}>
-              <Words text="This is where it begins." />
-            </h2>
-            <p className={styles.sectionLede} {...rv("up", 4)}>
-              The Kingdom Course is the foundation. More courses are on the way,
-              each building on it.
-            </p>
+        {/* ───────── The free online course ───────── */}
+        <section id="course" className={styles.courseBand}>
+          <div className={styles.courseBandInner}>
+            <div>
+              <p className={styles.eyebrow} {...rv("up")}>
+                Also from David · Free online course
+              </p>
+              <h2 className={styles.h2} {...rv("words", 1)}>
+                <Words text="Learn the culture of heaven." />
+              </h2>
+              <p className={styles.sectionLede} {...rv("up", 3)}>
+                Seek, study, know first the culture of the Heaven, then you will
+                know and fulfill God’s will for your life. The Kingdom Culture
+                Academy is a free, self-paced course you can start today.
+              </p>
+              <div className={styles.musicActions} {...rv("up", 4)}>
+                <Link href="/login?mode=register" className={styles.ctaPrimary}>
+                  Begin the journey
+                  <span aria-hidden="true">→</span>
+                </Link>
+                <Link href="/free-course" className={styles.giftLink}>
+                  See the ten lessons <span aria-hidden="true">→</span>
+                </Link>
+              </div>
+            </div>
+            <dl className={styles.courseFacts} {...rv("up", 2)}>
+              <div>
+                <dd data-count={LESSONS.length}>{LESSONS.length}</dd>
+                <dt>Lessons</dt>
+              </div>
+              <div>
+                <dd data-count={LESSONS.length}>{LESSONS.length}</dd>
+                <dt>Badges to earn</dt>
+              </div>
+              <div>
+                <dd data-count={1}>1</dd>
+                <dt>Certificate</dt>
+              </div>
+            </dl>
           </div>
-          <ul className={styles.upcomingList} {...rv("line")}>
-            {UPCOMING.map((course, i) => (
-              <li
-                key={course.title}
-                className={styles.upcomingRow}
-                {...rv("row", i * 0.5)}
-              >
-                <h3 className={styles.upcomingTitle}>{course.title}</h3>
-                <p className={styles.upcomingBody}>{course.body}</p>
-                <span className={styles.upcomingTag}>Coming soon</span>
-              </li>
-            ))}
-          </ul>
         </section>
 
-        {/* ───────── Closing ───────── */}
+        {/* ───────── FAQ ───────── */}
+        <section className={styles.faqSection}>
+          <p className={styles.eyebrow} {...rv("up")}>
+            Questions, answered
+          </p>
+          <div className={styles.faqList}>
+            {SERVICES[0].faq.map((f) => (
+              <details key={f.q}>
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+
         <section className={styles.closing}>
           <p className={styles.closingVerse} {...rv("words")}>
-            <Words text="“Do not be conformed to this world, but be transformed by the renewal of your mind.”" />
+            <Words text="Let’s make your event unforgettable." />
           </p>
           <p className={styles.closingRef} {...rv("up", 4)}>
-            Romans 12:2
+            We reply within two working days
           </p>
           <div className={styles.closingCta} {...rv("up", 5)}>
-            <Link href="/login?mode=register" className={styles.ctaPrimary}>
-              Create your account
+            <Link href="/contact" className={styles.ctaPrimary}>
+              Book David
               <span aria-hidden="true">→</span>
             </Link>
-            <Link href="/login" className={styles.closingSignIn}>
-              Sign in
-            </Link>
+            <a href={`tel:${PHONE.tel}`} className={styles.closingSignIn}>
+              Call {PHONE.display}
+            </a>
           </div>
         </section>
       </main>
@@ -504,8 +525,9 @@ export default async function LandingPage() {
       <footer className={styles.footer}>
         <div className={styles.footerTop}>
           <div>
-            <div className={styles.footerBrand}>Kingdom Culture Academy</div>
-            <p className={styles.footerLine}>With David Dixon, The SingInspirationalist</p>
+            <div className={styles.footerBrand}>David Dixon</div>
+            <p className={styles.footerLine}>The SingInspirationalist · Keynote speaker, singer and author</p>
+            <p className={styles.footerLine}><a href={`tel:${PHONE.tel}`}>{PHONE.display}</a></p>
           </div>
           <nav aria-label="Footer">
             {FOOTER_ITEMS.map((item) => (
@@ -516,13 +538,20 @@ export default async function LandingPage() {
           </nav>
         </div>
         <div className={styles.footerBottom}>
-          <span>© {new Date().getFullYear()} Kingdom Culture Academy</span>
+          <span>© {new Date().getFullYear()} David Dixon · <Link href="/free-course">Kingdom Culture Academy</Link></span>
           <nav aria-label="Legal">
             <Link href="/terms">Terms</Link>
             <Link href="/privacy">Privacy</Link>
           </nav>
         </div>
       </footer>
+
+      <div className={styles.stickyBar}>
+        <a href={`tel:${PHONE.tel}`} aria-label={`Call ${PHONE.display}`}>
+          Call
+        </a>
+        <Link href="/contact">Book David</Link>
+      </div>
     </div>
   );
 }

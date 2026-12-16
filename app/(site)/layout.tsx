@@ -7,6 +7,7 @@ import {
 } from "@/components/PrimaryNav";
 import { FOOTER_ITEMS, SIGN_IN } from "@/lib/nav";
 import { rv } from "@/lib/reveal";
+import { PHONE } from "@/lib/site";
 import { SiteMotion } from "./SiteMotion";
 import styles from "./site.module.css";
 
@@ -27,6 +28,9 @@ export default function SiteLayout({
           <Link href={SIGN_IN.href} className={styles.navSignIn}>
             {SIGN_IN.label}
           </Link>
+          <Link href="/support" className={styles.navGive}>
+            <span aria-hidden="true">♥</span> Give
+          </Link>
           <Link href="/contact" className={styles.navCta}>
             Book David
           </Link>
@@ -43,6 +47,9 @@ export default function SiteLayout({
             <div className={styles.footerBrand}>David Dixon</div>
             <p className={styles.footerLine}>
               The SingInspirationalist · Keynote speaker, singer and author
+            </p>
+            <p className={styles.footerLine}>
+              <a href={`tel:${PHONE.tel}`}>{PHONE.display}</a>
             </p>
           </div>
           <nav aria-label="Footer">

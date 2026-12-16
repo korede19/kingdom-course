@@ -33,7 +33,7 @@ vi.mock("next/navigation", () => ({
 }));
 
 import { submitBookingAction } from "@/actions/booking";
-import { submitMusicGiftAction } from "@/actions/donations";
+import { submitMusicGiftAction, submitPublicGiftAction } from "@/actions/donations";
 import { subscribeNewsletterAction } from "@/actions/newsletter";
 
 const form = (fields: Record<string, string>) => {
@@ -136,6 +136,53 @@ describe("music gift", () => {
   it("stops when the rate limit is hit", async () => {
     limit.ok = false;
     expect(await submitMusicGiftAction(null, form({ name: "A", email: "a@example.com", amount: "10" }))).toMatchObject({ error: expect.stringMatching(/too many/i) });
+    expect(stripe.create).not.toHaveBeenCalled();
+  });
+});
+
+describe("short booking form on the home page", () => {
+  it("accepts a quick request and fills the detail fields it leaves out", async () => {
+    db.bookingInquiry.create.mockResolvedValue({});
+    const { organization, participants, location, interest, ...rest } = goodBooking;
+    void organization; void participants; void location; void interest;
+    const result = await submitBookingAction(null, form({ ...rest, quick: "1" }));
+    expect(result).toEqual({ success: true });
+    expect(db.bookingInquiry.create.mock.calls[0]![0].data).toMatchObject({
+      organization: "Not given yet",
+      participants: "Not given yet",
+      location: "Not given yet",
+      interest: "Something else",
+    });
+  });
+
+  it("still requires the full form when it is not the quick one", async () => {
+    const { organization, ...rest } = goodBooking;
+    void organization;
+    expect(await submitBookingAction(null, form(rest))).toMatchObject({ error: expect.any(String) });
+  });
+});
+
+describe("public gift (support page)", () => {
+  it("opens a monthly subscription checkout with the gift on the subscription too", async () => {
+    stripe.create.mockResolvedValue({ url: "https://checkout.stripe.test/sub" });
+    await expect(
+      submitPublicGiftAction(null, form({ name: "Ada", email: "ada@example.com", amount: "25", frequency: "monthly", source: "home" })),
+    ).rejects.toThrow("REDIRECT:https://checkout.stripe.test/sub");
+    const args = stripe.create.mock.calls[0]![0];
+    expect(args.mode).toBe("subscription");
+    expect(args.line_items[0].price_data).toMatchObject({ unit_amount: 2500, recurring: { interval: "month" } });
+    expect(args.subscription_data.metadata).toMatchObject({ kind: "donation", frequency: "monthly", source: "home" });
+    expect(args.success_url).toContain("/support?thanks=1");
+  });
+
+  it("treats anything but 'monthly' as one-time and refuses an unknown source", async () => {
+    stripe.create.mockResolvedValue({ url: "https://checkout.stripe.test/once" });
+    await expect(
+      submitPublicGiftAction(null, form({ name: "A", email: "a@example.com", amount: "10", frequency: "weekly", source: "support" })),
+    ).rejects.toThrow("REDIRECT");
+    expect(stripe.create.mock.calls[0]![0].mode).toBe("payment");
+    stripe.create.mockClear();
+    expect(await submitPublicGiftAction(null, form({ name: "A", email: "a@example.com", amount: "10", source: "evil" }))).toMatchObject({ error: expect.any(String) });
     expect(stripe.create).not.toHaveBeenCalled();
   });
 });
