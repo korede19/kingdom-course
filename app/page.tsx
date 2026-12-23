@@ -3,13 +3,10 @@ import type { CSSProperties } from "react";
 import { Fragment } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { redirect } from "next/navigation";
-import { getSessionUser } from "@/lib/session";
 import { SERVICES } from "@/lib/services";
-import { LESSONS } from "@/lib/lessons-data";
 import { BrandLink, MegaNav, MenuButton, SkipLink } from "@/components/PrimaryNav";
 import { faqNode, personNode } from "@/lib/schema";
-import { ids, PHONE } from "@/lib/site";
+import { ids, PHONE, APP_URL, academy } from "@/lib/site";
 import { FOOTER_ITEMS, SIGN_IN } from "@/lib/nav";
 import { ALBUMS } from "@/lib/music";
 import { QuickBooking } from "@/components/QuickBooking";
@@ -19,7 +16,6 @@ import { NewsletterForm } from "@/components/NewsletterForm";
 import { LandingMotion } from "./LandingMotion";
 import styles from "./landing.module.css";
 
-const APP_URL = (process.env.NEXT_PUBLIC_APP_URL || "https://kingdomcultureacademy.com").replace(/\/$/, "");
 
 const SERVICE_CARDS = [
   {
@@ -123,7 +119,7 @@ function buildJsonLd() {
         "@type": "WebSite",
         "@id": `${APP_URL}/#website`,
         url: APP_URL,
-        name: "Kingdom Culture Academy",
+        name: "David Dixon · Keynote Concert",
         inLanguage: "en",
         publisher: { "@id": org },
       },
@@ -138,9 +134,6 @@ export default async function LandingPage({
 }) {
   const { type } = await searchParams;
   const defaultType = (BOOKING_EVENT_TYPES as readonly string[]).includes(type ?? "") ? type : undefined;
-
-  const user = await getSessionUser();
-  if (user) redirect("/dashboard");
 
   return (
     <div className={styles.page} data-landing="">
@@ -182,7 +175,7 @@ export default async function LandingPage({
                 <span className={styles.pathMain} aria-current="page">
                   Keynote Concert
                 </span>
-                <Link href="/free-course" className={styles.pathHere}>
+                <Link href={academy()} className={styles.pathHere}>
                   Free online course <span aria-hidden="true">→</span>
                 </Link>
               </div>
@@ -462,22 +455,22 @@ export default async function LandingPage({
                 Academy is a free, self-paced course you can start today.
               </p>
               <div className={styles.musicActions} {...rv("up", 4)}>
-                <Link href="/login?mode=register" className={styles.ctaPrimary}>
+                <Link href={academy("/login?mode=register")} className={styles.ctaPrimary}>
                   Begin the journey
                   <span aria-hidden="true">→</span>
                 </Link>
-                <Link href="/free-course" className={styles.giftLink}>
+                <Link href={academy()} className={styles.giftLink}>
                   See the ten lessons <span aria-hidden="true">→</span>
                 </Link>
               </div>
             </div>
             <dl className={styles.courseFacts} {...rv("up", 2)}>
               <div>
-                <dd data-count={LESSONS.length}>{LESSONS.length}</dd>
+                <dd data-count={10}>10</dd>
                 <dt>Lessons</dt>
               </div>
               <div>
-                <dd data-count={LESSONS.length}>{LESSONS.length}</dd>
+                <dd data-count={10}>10</dd>
                 <dt>Badges to earn</dt>
               </div>
               <div>
@@ -538,7 +531,7 @@ export default async function LandingPage({
           </nav>
         </div>
         <div className={styles.footerBottom}>
-          <span>© {new Date().getFullYear()} David Dixon · <Link href="/free-course">Kingdom Culture Academy</Link></span>
+          <span>© {new Date().getFullYear()} David Dixon · <Link href={academy()}>Kingdom Culture Academy</Link></span>
           <nav aria-label="Legal">
             <Link href="/terms">Terms</Link>
             <Link href="/privacy">Privacy</Link>

@@ -5,7 +5,7 @@ import { AdminCodeForm } from "./AdminCodeForm";
 import { AdminLoginForm } from "./AdminLoginForm";
 import styles from "./page.module.css";
 
-export const metadata: Metadata = { title: "Admin Login · Kingdom Culture Academy", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "Admin Login · David Dixon", robots: { index: false, follow: false } };
 
 export default async function AdminLoginPage() {
   const admin = await getSessionAdmin();

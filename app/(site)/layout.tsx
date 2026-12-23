@@ -7,7 +7,7 @@ import {
 } from "@/components/PrimaryNav";
 import { FOOTER_ITEMS, SIGN_IN } from "@/lib/nav";
 import { rv } from "@/lib/reveal";
-import { PHONE } from "@/lib/site";
+import { PHONE, academy } from "@/lib/site";
 import { SiteMotion } from "./SiteMotion";
 import styles from "./site.module.css";
 
@@ -61,7 +61,7 @@ export default function SiteLayout({
           </nav>
         </div>
         <div className={styles.footerBottom}>
-          <span>© {new Date().getFullYear()} David Dixon · <Link href="/">Kingdom Culture Academy</Link></span>
+          <span>© {new Date().getFullYear()} David Dixon · <Link href={academy()}>Kingdom Culture Academy</Link></span>
           <nav aria-label="Legal">
             <Link href="/terms">Terms</Link>
             <Link href="/privacy">Privacy</Link>

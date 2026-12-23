@@ -9,7 +9,7 @@ import { SecurityPanel } from "./SecurityPanel";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
-  title: "Security · Kingdom Culture Academy",
+  title: "Security · David Dixon",
   robots: { index: false, follow: false },
 };
 

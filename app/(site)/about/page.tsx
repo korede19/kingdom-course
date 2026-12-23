@@ -5,6 +5,7 @@ import { graph, personNode } from "@/lib/schema";
 import { Breadcrumbs } from "../Breadcrumbs";
 import { rv } from "@/lib/reveal";
 import { davidPage } from "@/lib/seo";
+import { academy } from "@/lib/site";
 import styles from "../site.module.css";
 import { RiseWords } from "../RiseWords";
 
@@ -55,7 +56,7 @@ export default function DavePage() {
           <Link href="/contact" className={styles.btn}>
             Book David →
           </Link>
-          <Link href="/free-course" className={styles.ghost}>
+          <Link href={academy()} className={styles.ghost}>
             Take the free course
           </Link>
         </div>

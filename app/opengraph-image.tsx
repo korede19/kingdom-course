@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
-export const alt = "Kingdom Culture Academy: learn the culture of heaven to take dominion on earth";
+export const alt = "David Dixon: keynote speaker, singer and author";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -61,7 +61,7 @@ export default async function OpenGraphImage() {
               color: "rgba(244,239,227,0.68)",
             }}
           >
-            Kingdom Culture Academy · The Kingdom Course
+            David Dixon · The SingInspirationalist
           </div>
         </div>
       </div>

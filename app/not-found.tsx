@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-export const metadata: Metadata = { title: "Page Not Found · Kingdom Culture Academy" };
+export const metadata: Metadata = { title: "Page Not Found · David Dixon" };
 
 export default function NotFound() {
   return (
@@ -46,7 +46,7 @@ export default function NotFound() {
           The page you&apos;re looking for doesn&apos;t exist or may have moved.
         </p>
         <Link
-          href="/dashboard"
+          href="/"
           style={{
             display: "inline-block",
             padding: "14px 26px",
@@ -59,7 +59,7 @@ export default function NotFound() {
             textDecoration: "none",
           }}
         >
-          Back to Dashboard
+          Back to the home page
         </Link>
       </div>
     </div>

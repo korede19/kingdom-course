@@ -68,24 +68,6 @@ export function AdminSidebar({ adminName }: { adminName: string }) {
             Overview
           </Link>
           <Link
-            href="/admin/orders"
-            className={pathname.startsWith("/admin/orders") ? styles.navItemActive : styles.navItem}
-          >
-            <span className={styles.navIcon}>
-              <Icon name="cart" size={18} />
-            </span>
-            Orders
-          </Link>
-          <Link
-            href="/admin/passport-applications"
-            className={pathname.startsWith("/admin/passport-applications") ? styles.navItemActive : styles.navItem}
-          >
-            <span className={styles.navIcon}>
-              <Icon name="passport" size={18} />
-            </span>
-            Passports
-          </Link>
-          <Link
             href="/admin/bookings"
             className={pathname.startsWith("/admin/bookings") ? styles.navItemActive : styles.navItem}
           >

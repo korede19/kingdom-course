@@ -1,6 +1,15 @@
 import type { NextConfig } from "next";
 
+const ACADEMY_URL = (process.env.NEXT_PUBLIC_ACADEMY_URL || "https://academy.keynoteconcert.net").replace(/\/$/, "");
+
 const nextConfig: NextConfig = {
+  // The course moved to its own site. Temporary (307) on purpose: browsers cache permanent redirects hard.
+  async redirects() {
+    return [
+      { source: "/free-course", destination: ACADEMY_URL, permanent: false },
+      { source: "/login", destination: `${ACADEMY_URL}/login`, permanent: false },
+    ];
+  },
   async headers() {
     return [
       {

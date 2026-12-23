@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import type Stripe from "stripe";
 import { getStripe } from "@/lib/stripe";
 import { prisma } from "@/lib/db";
-import { fulfillCheckoutSession } from "@/lib/stripeFulfillment";
+import { fulfillCheckoutSession, isOwnPayment } from "@/lib/stripeFulfillment";
 import { sendDonationThankYouEmail } from "@/lib/email";
 
 export const dynamic = "force-dynamic";
@@ -13,16 +13,9 @@ async function handleReversal(charge: Stripe.Charge) {
 
   const sessions = await getStripe().checkout.sessions.list({ payment_intent: paymentIntentId, limit: 1 });
   const session = sessions.data[0];
-  if (!session) return;
+  if (!session || !isOwnPayment(session.metadata)) return;
 
-  await Promise.all([
-    prisma.order.updateMany({ where: { stripeSessionId: session.id }, data: { paymentStatus: "refunded" } }),
-    prisma.passportApplication.updateMany({
-      where: { stripeSessionId: session.id },
-      data: { paymentStatus: "refunded" },
-    }),
-    prisma.donation.updateMany({ where: { stripeSessionId: session.id }, data: { paymentStatus: "refunded" } }),
-  ]);
+  await prisma.donation.updateMany({ where: { stripeSessionId: session.id }, data: { paymentStatus: "refunded" } });
 }
 
 /** Records each recurring monthly-gift charge as its own Donation row, after the first (handled by checkout.session.completed). */
@@ -35,7 +28,8 @@ async function handleInvoicePaid(invoice: Stripe.Invoice) {
   if (!subscriptionId) return;
 
   const subscription = await getStripe().subscriptions.retrieve(subscriptionId);
-  const { userId, name, email, frequency } = subscription.metadata ?? {};
+  if (!isOwnPayment(subscription.metadata)) return;
+  const { name, email, frequency } = subscription.metadata ?? {};
   if (!name || !email) return;
 
   const customerId = typeof invoice.customer === "string" ? invoice.customer : null;
@@ -46,7 +40,6 @@ async function handleInvoicePaid(invoice: Stripe.Invoice) {
 
   await prisma.donation.create({
     data: {
-      userId: userId || null,
       name,
       email,
       amountCents: invoice.amount_paid,

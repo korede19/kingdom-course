@@ -1,12 +1,11 @@
-/** Fixed course shape — safe to import from client components (no server-only data). */
-export const LESSON_COUNT = 10;
-export const LESSON_NUMS = Array.from({ length: LESSON_COUNT }, (_, i) => i + 1);
-
-/** Shared with proxy.ts (edge runtime, can't import lib/session.ts's Prisma dependency). */
-export const SESSION_COOKIE = "kca_session";
-
-/** Separate cookie for the admin credential system — never overlaps with SESSION_COOKIE. */
+/** Separate cookie for the admin credential system. */
 export const ADMIN_SESSION_COOKIE = "kca_admin_session";
 
-/** Shortest password accepted when a password is created or reset. */
+/** Shortest password accepted for an admin account. */
 export const MIN_PASSWORD_LENGTH = 8;
+
+/**
+ * Marks Stripe payments made through this app. The Kingdom Culture Academy shares the same Stripe account,
+ * and each site's webhook receives every event, so each one only handles payments tagged for itself.
+ */
+export const STRIPE_APP = "keynote";

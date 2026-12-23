@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbNode, graph } from "@/lib/schema";
+import { academy } from "@/lib/site";
 import styles from "./site.module.css";
 
 /** Visible trail at the top of a page, plus the same trail as structured data. */
@@ -13,7 +14,7 @@ export function Breadcrumbs({ trail }: { trail: { name: string; path: string }[]
         <span className={styles.pathHere} aria-current="page">
           David Dixon
         </span>
-        <Link href="/free-course" className={styles.pathOther}>
+        <Link href={academy()} className={styles.pathOther}>
           Free online course <span aria-hidden="true">→</span>
         </Link>
       </div>
