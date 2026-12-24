@@ -31,6 +31,10 @@ endpoint for `https://keynoteconcert.net/api/webhooks/stripe` and use its signin
 
 ## Database note
 
-The course tables (User, Session, LessonProgress, Order, ...) moved to the Academy. They still exist in this
-database from the old shared app, but the Prisma schema here no longer maps them. Once you have copied any
-student data across, `docs/drop-course-tables.sql` removes them.
+This site and the Academy share one Postgres database. The Academy owns the course tables (User, Session,
+LessonProgress, Order, ...); this app owns BookingInquiry and NewsletterSubscriber; Admin, AdminSession and
+Donation are used by both. Use the same `AUTH_SECRET` in both apps.
+
+Each repo has its own migration history in the shared `_prisma_migrations` table. Before adding a migration that
+changes a shared table (Admin, Donation), check the other repo. Never run `prisma migrate reset` or `db push`
+against this database, and take a backup before risky changes.
