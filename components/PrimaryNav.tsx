@@ -13,13 +13,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  CREATE_ACCOUNT,
-  DAVID_SECTION_PREFIXES,
   MEGA_GROUPS,
   NAV_ITEMS,
-  SIGN_IN,
 } from "@/lib/nav";
-import { KcaLogo } from "@/components/Logo";
 import { Icon } from "@/components/Icon";
 import styles from "./PrimaryNav.module.css";
 
@@ -38,46 +34,12 @@ function isCurrent(pathname: string, href: string): boolean {
     : pathname === href || pathname.startsWith(`${href}/`);
 }
 
-function inDavidSection(pathname: string): boolean {
-  if (pathname === "/") return true;
-  return DAVID_SECTION_PREFIXES.some(
-    (p) => pathname === p || pathname.startsWith(`${p}/`),
-  );
-}
-
-/**
- * The header logo follows the section. On the course it is the Academy logo; on David's pages it is
- * his own name. Both look like one family (same colour, same height) so it still reads as one site,
- * and each links to the front page of the section you are in.
- */
-export function BrandLink({
-  className,
-  kcaHeight = 36,
-}: {
-  className?: string;
-  kcaHeight?: number;
-}) {
-  const pathname = usePathname();
-  if (inDavidSection(pathname)) {
-    return (
-      <Link
-        key="david"
-        href="/"
-        className={`${className ?? ""} ${styles.brand}`}
-      >
-        <span className={styles.brandName}>David Dixon</span>
-        <span className={styles.brandTag}>The SingInspirationalist</span>
-      </Link>
-    );
-  }
+/** The header logo is David's name. The Academy has its own site, so there is no second logo here. */
+export function BrandLink({ className }: { className?: string; kcaHeight?: number }) {
   return (
-    <Link
-      key="kca"
-      href="/free-course"
-      className={`${className ?? ""} ${styles.brand}`}
-      aria-label="Kingdom Culture Academy, course home page"
-    >
-      <KcaLogo height={kcaHeight} />
+    <Link href="/" className={`${className ?? ""} ${styles.brand}`}>
+      <span className={styles.brandName}>David Dixon</span>
+      <span className={styles.brandTag}>The SingInspirationalist</span>
     </Link>
   );
 }
@@ -150,12 +112,7 @@ export function MegaNav() {
     leaveTimer.current = setTimeout(() => setOpenId(null), 240);
   };
 
-  // On the course pages the course group leads; everywhere else David's groups do.
-  const orderedGroups = inDavidSection(pathname)
-    ? MEGA_GROUPS
-    : [...MEGA_GROUPS].sort(
-        (a, b) => Number(b.id === "course") - Number(a.id === "course"),
-      );
+  const orderedGroups = MEGA_GROUPS;
 
   const renderPanel = (g: (typeof MEGA_GROUPS)[number]) => (
     <div
@@ -216,23 +173,6 @@ export function MegaNav() {
               Gospel, Broadway, country, Christmas and more.
             </span>
           </Link>
-        ) : g.id === "course" ? (
-          <div className={styles.megaFeature} aria-label="Course at a glance">
-            <ul className={styles.glance}>
-              <li>
-                <strong>10</strong> lessons
-              </li>
-              <li>
-                <strong>Free</strong> to take
-              </li>
-              <li>
-                <strong>Your</strong> own pace
-              </li>
-            </ul>
-            <span className={styles.featureText}>
-              Finish all ten and you receive a certificate.
-            </span>
-          </div>
         ) : (
           <div className={styles.megaFeature} aria-label="Good to know">
             <span className={styles.featureTitle}>No set prices</span>
@@ -450,28 +390,6 @@ export function MenuButton() {
                 ))}
               </nav>
 
-              <div
-                className={styles.sheetAccount}
-                style={stagger(NAV_ITEMS.length + 1)}
-              >
-                <p className={styles.sheetAccountTitle}>
-                  For students of the course
-                </p>
-                <Link
-                  href={SIGN_IN.href}
-                  className={styles.sheetGhost}
-                  onClick={close}
-                >
-                  {SIGN_IN.label}
-                </Link>
-                <Link
-                  href={CREATE_ACCOUNT.href}
-                  className={styles.sheetPrimary}
-                  onClick={close}
-                >
-                  {CREATE_ACCOUNT.label}
-                </Link>
-              </div>
             </div>,
             document.body,
           )

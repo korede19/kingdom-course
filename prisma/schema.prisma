@@ -7,118 +7,8 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-model User {
-  id             String    @id @default(cuid())
-  name           String
-  email          String    @unique
-  passwordHash   String
-  completionDate DateTime?
-  lastNudgedAt   DateTime?
-  createdAt      DateTime  @default(now())
-
-  sessions            Session[]
-  progress            LessonProgress[]
-  cartItems           CartItem[]
-  orders              Order[]
-  donations           Donation[]
-  resetCodes          PasswordResetCode[]
-  passportApplication PassportApplication?
-}
-
-model Session {
-  id        String   @id @default(cuid())
-  userId    String
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  expiresAt DateTime
-
-  @@index([userId])
-}
-
-/// A 6-digit code emailed for "forgot password". Only a keyed hash is stored; it lives 10 minutes
-/// and dies after 5 wrong guesses.
-model PasswordResetCode {
-  id        String    @id @default(cuid())
-  userId    String
-  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
-  codeHash  String
-  attempts  Int       @default(0)
-  expiresAt DateTime
-  usedAt    DateTime?
-  createdAt DateTime  @default(now())
-
-  @@index([userId, createdAt])
-}
-
-model LessonProgress {
-  id            String    @id @default(cuid())
-  userId        String
-  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
-  lessonNum     Int
-  read          Boolean   @default(false)
-  quizPassed    Boolean   @default(false)
-  bestScore     Int       @default(0)
-  attempts      Int       @default(0)
-  cooldownUntil DateTime?
-  badgeEarned   Boolean   @default(false)
-  reflection    Json?
-  updatedAt     DateTime  @updatedAt
-
-  @@unique([userId, lessonNum])
-}
-
-model CartItem {
-  id        String @id @default(cuid())
-  userId    String
-  user      User   @relation(fields: [userId], references: [id], onDelete: Cascade)
-  productId String
-  quantity  Int    @default(1)
-
-  @@unique([userId, productId])
-}
-
-model Order {
-  id              String      @id @default(cuid())
-  userId          String
-  user            User        @relation(fields: [userId], references: [id], onDelete: Cascade)
-  totalCents      Int
-  paymentStatus   String      @default("pending") // "pending" | "paid"
-  paidAt          DateTime?
-  stripeSessionId String?     @unique
-  createdAt       DateTime    @default(now())
-  items           OrderItem[]
-
-  @@index([userId])
-}
-
-model OrderItem {
-  id             String @id @default(cuid())
-  orderId        String
-  order          Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
-  productId      String
-  name           String
-  unitPriceCents Int
-  quantity       Int
-}
-
-model PassportApplication {
-  id              String    @id @default(cuid())
-  userId          String    @unique
-  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
-  fullName        String
-  address         String
-  country         String
-  pictureUrl      String?   @db.Text
-  feeCents        Int       @default(5000)
-  paymentStatus   String    @default("pending") // "pending" | "paid"
-  paidAt          DateTime?
-  stripeSessionId String?   @unique
-  createdAt       DateTime  @default(now())
-}
-
 model Donation {
   id                   String    @id @default(cuid())
-  userId               String?
-  user                 User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
   name                 String
   email                String
   amountCents          Int
@@ -134,8 +24,7 @@ model Donation {
   @@index([stripeSubscriptionId])
 }
 
-/// Fully separate from User — admins sign in with their own credentials,
-/// distinct from course-taking users, via /admin/login.
+/// Admins sign in with their own credentials via /admin/login.
 model Admin {
   id           String   @id @default(cuid())
   name         String

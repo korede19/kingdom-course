@@ -4,7 +4,7 @@ import { prisma } from "@/lib/db";
 import { formatDate } from "@/lib/format";
 import styles from "./page.module.css";
 
-export const metadata: Metadata = { title: "Newsletter · Admin · Kingdom Culture Academy" };
+export const metadata: Metadata = { title: "Newsletter · Admin · David Dixon" };
 
 const PAGE_SIZE = 50;
 

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { APP_URL } from "@/lib/site";
 import Script from "next/script";
 import localFont from "next/font/local";
 import "./globals.css";
@@ -25,8 +26,7 @@ const unbounded = localFont({
   weight: "200 900",
   variable: "--font-unbounded",
   display: "swap",
-  // Used only inside the course app: don't preload it on the public marketing pages.
-  preload: false,
+    preload: false,
 });
 
 const spectral = localFont({
@@ -42,39 +42,36 @@ const spectral = localFont({
   ],
   variable: "--font-spectral",
   display: "swap",
-  // Used only inside the course app: don't preload it on the public marketing pages.
-  preload: false,
+    preload: false,
 });
 
-const APP_URL = (process.env.NEXT_PUBLIC_APP_URL || "https://kingdomcultureacademy.com").replace(/\/$/, "");
-
 const SITE_DESCRIPTION =
-  "Kingdom Culture Academy: a ten-lesson course that gives you the tools to live the culture of heaven on earth.";
+  "David Dixon is a keynote speaker, singer and author. Book a keynote concert for your conference, church or corporate event.";
 
 /** Privacy-friendly analytics (no cookies). Off until NEXT_PUBLIC_PLAUSIBLE_DOMAIN is set. */
 const PLAUSIBLE_DOMAIN = process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN;
 
 export const metadata: Metadata = {
   metadataBase: new URL(APP_URL),
-  title: "Kingdom Culture Academy",
+  title: "David Dixon · Keynote Concert",
   description: SITE_DESCRIPTION,
-  applicationName: "Kingdom Culture Academy",
-  category: "education",
+  applicationName: "David Dixon",
+  category: "music",
   verification: {
     google: process.env.GOOGLE_SITE_VERIFICATION || undefined,
     other: process.env.BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION } : undefined,
   },
   openGraph: {
-    title: "Kingdom Culture Academy",
+    title: "David Dixon · Keynote Concert",
     description: SITE_DESCRIPTION,
     url: APP_URL,
-    siteName: "Kingdom Culture Academy",
+    siteName: "David Dixon",
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Kingdom Culture Academy",
+    title: "David Dixon · Keynote Concert",
     description: SITE_DESCRIPTION,
   },
 };

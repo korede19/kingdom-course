@@ -5,7 +5,7 @@ import {
   MenuButton,
   SkipLink,
 } from "@/components/PrimaryNav";
-import { FOOTER_ITEMS, SIGN_IN } from "@/lib/nav";
+import { FOOTER_ITEMS } from "@/lib/nav";
 import { rv } from "@/lib/reveal";
 import { PHONE } from "@/lib/site";
 import { SiteMotion } from "./SiteMotion";
@@ -25,9 +25,6 @@ export default function SiteLayout({
         <BrandLink className={styles.wordmark} />
         <MegaNav />
         <div className={styles.navActions}>
-          <Link href={SIGN_IN.href} className={styles.navSignIn}>
-            {SIGN_IN.label}
-          </Link>
           <Link href="/support" className={styles.navGive}>
             <span aria-hidden="true">♥</span> Give
           </Link>
@@ -61,7 +58,7 @@ export default function SiteLayout({
           </nav>
         </div>
         <div className={styles.footerBottom}>
-          <span>© {new Date().getFullYear()} David Dixon · <Link href="/">Kingdom Culture Academy</Link></span>
+          <span>© {new Date().getFullYear()} David Dixon · The SingInspirationalist</span>
           <nav aria-label="Legal">
             <Link href="/terms">Terms</Link>
             <Link href="/privacy">Privacy</Link>

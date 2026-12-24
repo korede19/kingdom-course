@@ -55,9 +55,6 @@ export default function DavePage() {
           <Link href="/contact" className={styles.btn}>
             Book David →
           </Link>
-          <Link href="/free-course" className={styles.ghost}>
-            Take the free course
-          </Link>
         </div>
       </section>
 
@@ -86,9 +83,8 @@ export default function DavePage() {
             </p>
             <p>
               Today he also serves as an ambassador of the Kingdom of Heaven,
-              and is the voice behind the Kingdom Culture Academy: a course for
-              people who want to live the culture of heaven right where they
-              are.
+              carrying the same message of purpose and belonging into every
+              room he is invited to.
             </p>
           </div>
         </div>

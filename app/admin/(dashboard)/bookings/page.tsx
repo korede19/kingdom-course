@@ -6,7 +6,7 @@ import { updateBookingStatusAction } from "@/actions/admin-booking";
 import { BOOKING_STATUSES, BOOKING_STATUS_LABELS, type BookingStatus } from "@/lib/booking";
 import styles from "./page.module.css";
 
-export const metadata: Metadata = { title: "Booking Requests · Admin · Kingdom Culture Academy" };
+export const metadata: Metadata = { title: "Booking Requests · Admin · David Dixon" };
 
 const PAGE_SIZE = 25;
 

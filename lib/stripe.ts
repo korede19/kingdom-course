@@ -1,4 +1,5 @@
 import Stripe from "stripe";
+import { APP_URL } from "@/lib/site";
 
 let client: Stripe | null = null;
 
@@ -14,5 +15,5 @@ export function getStripe(): Stripe {
 }
 
 export function getAppUrl(): string {
-  return (process.env.NEXT_PUBLIC_APP_URL || "https://kingdomcultureacademy.com").replace(/\/$/, "");
+  return APP_URL;
 }

@@ -2,10 +2,10 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Kingdom Culture Academy",
-    short_name: "KCA",
-    description: "A 10-Week Journey into the Culture of Heaven on Earth.",
-    start_url: "/dashboard",
+    name: "David Dixon · Keynote Concert",
+    short_name: "David Dixon",
+    description: "Keynote speaker, singer and author. Book David for your event.",
+    start_url: "/",
     display: "standalone",
     background_color: "#faf7ef",
     theme_color: "#123b36",

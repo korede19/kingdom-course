@@ -17,7 +17,7 @@ export function AdminCodeForm() {
       </div>
       <h1 className={styles.heading}>Enter your code</h1>
       <p className={styles.subheading}>
-        Open your authenticator app and type the 6-digit code for Kingdom Culture Academy. Lost your phone? Use one of
+        Open your authenticator app and type the 6-digit code for David Dixon. Lost your phone? Use one of
         your recovery codes instead.
       </p>
 

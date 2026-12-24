@@ -4,33 +4,8 @@ import bcrypt from "bcryptjs";
 
 const prisma = new PrismaClient();
 
-const DEMO_EMAIL = "demo@kingdom.com";
-const DEMO_PASSWORD = "demo1234";
-
-async function seedDemoUser() {
-  const existing = await prisma.user.findUnique({ where: { email: DEMO_EMAIL } });
-  if (existing) {
-    console.log(`Demo user already exists (${DEMO_EMAIL}), skipping.`);
-    return;
-  }
-
-  const passwordHash = await bcrypt.hash(DEMO_PASSWORD, 12);
-  const user = await prisma.user.create({
-    data: {
-      name: "Friend",
-      email: DEMO_EMAIL,
-      passwordHash,
-      progress: {
-        create: Array.from({ length: 10 }, (_, i) => ({ lessonNum: i + 1 })),
-      },
-    },
-  });
-
-  console.log(`Seeded demo user ${user.email} (password: ${DEMO_PASSWORD})`);
-}
-
 async function seedSuperAdmin() {
-  const email = (process.env.ADMIN_EMAIL ?? "admin@kingdomcultureacademy.local").trim().toLowerCase();
+  const email = (process.env.ADMIN_EMAIL ?? "admin@keynoteconcert.local").trim().toLowerCase();
 
   const existing = await prisma.admin.findUnique({ where: { email } });
   if (existing) {
@@ -52,7 +27,6 @@ async function seedSuperAdmin() {
 }
 
 async function main() {
-  await seedDemoUser();
   await seedSuperAdmin();
 }
 

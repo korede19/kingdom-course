@@ -5,7 +5,7 @@ import Link from "next/link";
 
 export default function ErrorPage({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   useEffect(() => {
-    console.error("[Kingdom Culture Academy] Unhandled error:", error);
+    console.error("[David Dixon] Unhandled error:", error);
   }, [error]);
 
   return (
@@ -50,8 +50,7 @@ export default function ErrorPage({ error, reset }: { error: Error & { digest?: 
           Something went wrong
         </h1>
         <p style={{ color: "var(--color-text-muted)", fontSize: 15, lineHeight: 1.6, margin: "0 0 28px" }}>
-          We hit an unexpected snag loading this page. It&apos;s not you — try again, or head back to your
-          dashboard.
+          We hit an unexpected snag loading this page. It&apos;s not you — try again, or head back to the home page.
         </p>
         <div style={{ display: "flex", gap: 12, flexDirection: "column" }}>
           <button
@@ -71,7 +70,7 @@ export default function ErrorPage({ error, reset }: { error: Error & { digest?: 
             Try again
           </button>
           <Link
-            href="/dashboard"
+            href="/"
             style={{
               padding: "14px 26px",
               border: "1.5px solid var(--color-border-strong)",
@@ -82,7 +81,7 @@ export default function ErrorPage({ error, reset }: { error: Error & { digest?: 
               textDecoration: "none",
             }}
           >
-            Back to Dashboard
+            Back to the home page
           </Link>
         </div>
       </div>

@@ -1,14 +1,13 @@
 import type { MetadataRoute } from "next";
 
 /** Bump when the page content meaningfully changes, not on every request. */
-const LAST_UPDATED = new Date("2026-12-05");
+const LAST_UPDATED = new Date("2026-12-23");
 
-const APP_URL = (process.env.NEXT_PUBLIC_APP_URL || "https://kingdomcultureacademy.com").replace(/\/$/, "");
+import { APP_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: APP_URL, lastModified: LAST_UPDATED, changeFrequency: "monthly", priority: 1 },
-    { url: `${APP_URL}/free-course`, lastModified: LAST_UPDATED, changeFrequency: "monthly", priority: 0.8 },
     { url: `${APP_URL}/about`, lastModified: LAST_UPDATED, changeFrequency: "monthly", priority: 0.8 },
     { url: `${APP_URL}/music`, lastModified: LAST_UPDATED, changeFrequency: "monthly", priority: 0.7 },
     { url: `${APP_URL}/past-events`, lastModified: LAST_UPDATED, changeFrequency: "monthly", priority: 0.7 },

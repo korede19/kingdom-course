@@ -10,8 +10,7 @@ export const NAV_ITEMS: NavItem[] = [
   { href: "/music", label: "Music", hint: "Nine albums to download at no cost" },
   { href: "/about", label: "About David", hint: "His story, his message and how he serves" },
   { href: "/past-events", label: "Past Events", hint: "Who David has performed for, and what they say" },
-  { href: "/free-course", label: "Free Online Course", hint: "Ten lessons on living Kingdom culture, with a certificate" },
-  { href: "/support", label: "Give", hint: "The music and course are free. Your gift keeps them coming" },
+  { href: "/support", label: "Give", hint: "The music is free. Your gift keeps it coming" },
   { href: "/contact", label: "Book David", hint: "Invite David to speak or sing at your event" },
 ];
 
@@ -22,16 +21,9 @@ export const FOOTER_ITEMS: NavItem[] = [
   { href: "/custom-songs", label: "Custom Songs", hint: "An original song that tells your story" },
 ];
 
-export const SIGN_IN = { href: "/login", label: "Student sign in", hint: "Already taking the course? Continue here" };
-export const CREATE_ACCOUNT = {
-  href: "/login?mode=register",
-  label: "Create an account",
-  hint: "Start the free course today",
-};
-
 export type MegaLink = { href: string; label: string; hint: string };
 export type MegaGroup = {
-  id: "course" | "david" | "book";
+  id: "david" | "book";
   /** Short name shown in the header. */
   label: string;
   /** Where the label itself goes when clicked. */
@@ -46,8 +38,7 @@ export type MegaGroup = {
 
 /**
  * Desktop mega menu. Grouped by what a visitor wants to do: hire David, get to know him, or take
- * the free course. David's groups lead, because the home page is his; on the course pages the
- * header moves the course group to the front (see MegaNav). The phone menu keeps the flat NAV_ITEMS list instead (less to scan on a small screen).
+ * the music. The phone menu keeps the flat NAV_ITEMS list instead (less to scan on a small screen).
  */
 export const MEGA_GROUPS: MegaGroup[] = [
   {
@@ -86,38 +77,7 @@ export const MEGA_GROUPS: MegaGroup[] = [
       { href: "/about", label: "About David", hint: "His story, his message and how he serves" },
       { href: "/music", label: "Music", hint: "Nine albums to download at no cost" },
       { href: "/past-events", label: "Past Events", hint: "Who David has performed for, and what they say" },
-      { href: "/support", label: "Give", hint: "Keep the music and the course free for everyone" },
+      { href: "/support", label: "Give", hint: "Keep the music free for everyone" },
     ],
   },
-  {
-    id: "course",
-    label: "The Course",
-    href: "/free-course",
-    match: ["/free-course"],
-    blurb: "A free online course on living the culture of heaven, right where you are.",
-    links: [
-      { href: "/free-course", label: "Course overview", hint: "What the course is and who it is for" },
-      { href: "/free-course#journey", label: "What you will learn", hint: "The ten lessons, one at a time" },
-      { href: "/free-course#method", label: "How it works", hint: "Read, reflect, take a short quiz, earn your badge" },
-      { href: "/keynote-concert#more", label: "Books and Kingdom Passport", hint: "Go further, from David's Keynote Concert page" },
-    ],
-    cta: { href: "/login?mode=register", label: "Create a free account" },
-    footnote: { href: "/login", lead: "Already a student?", label: "Sign in" },
-  },
-];
-
-/**
- * David's section is the front page ("/") and the pages below. There the header shows his name
- * and "Book David" is the main button. Everything else (the free course) shows the Academy logo
- * and "Create an account" instead.
- */
-export const DAVID_SECTION_PREFIXES = [
-  "/about",
-  "/music",
-  "/past-events",
-  "/support",
-  "/contact",
-  "/keynote-concert",
-  "/prelude-to-success",
-  "/custom-songs",
 ];
