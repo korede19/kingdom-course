@@ -13,10 +13,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  CREATE_ACCOUNT,
   MEGA_GROUPS,
   NAV_ITEMS,
-  SIGN_IN,
 } from "@/lib/nav";
 import { Icon } from "@/components/Icon";
 import styles from "./PrimaryNav.module.css";
@@ -175,23 +173,6 @@ export function MegaNav() {
               Gospel, Broadway, country, Christmas and more.
             </span>
           </Link>
-        ) : g.id === "course" ? (
-          <div className={styles.megaFeature} aria-label="Course at a glance">
-            <ul className={styles.glance}>
-              <li>
-                <strong>10</strong> lessons
-              </li>
-              <li>
-                <strong>Free</strong> to take
-              </li>
-              <li>
-                <strong>Your</strong> own pace
-              </li>
-            </ul>
-            <span className={styles.featureText}>
-              Finish all ten and you receive a certificate.
-            </span>
-          </div>
         ) : (
           <div className={styles.megaFeature} aria-label="Good to know">
             <span className={styles.featureTitle}>No set prices</span>
@@ -409,28 +390,6 @@ export function MenuButton() {
                 ))}
               </nav>
 
-              <div
-                className={styles.sheetAccount}
-                style={stagger(NAV_ITEMS.length + 1)}
-              >
-                <p className={styles.sheetAccountTitle}>
-                  For students of the course
-                </p>
-                <Link
-                  href={SIGN_IN.href}
-                  className={styles.sheetGhost}
-                  onClick={close}
-                >
-                  {SIGN_IN.label}
-                </Link>
-                <Link
-                  href={CREATE_ACCOUNT.href}
-                  className={styles.sheetPrimary}
-                  onClick={close}
-                >
-                  {CREATE_ACCOUNT.label}
-                </Link>
-              </div>
             </div>,
             document.body,
           )

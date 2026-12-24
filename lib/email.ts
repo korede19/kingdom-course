@@ -145,7 +145,7 @@ export async function sendDonationThankYouEmail(
   const monthly = frequency === "monthly";
   const html = wrapper(`
     <h1 style="color:#123b36;font-size:22px;margin:0 0 12px;">Thank you, ${esc(name)}</h1>
-    <p>Your ${monthly ? "monthly " : ""}gift of <strong>${money(amountCents)}</strong> has been received. Your generosity helps us keep the course free and growing.</p>
+    <p>Your ${monthly ? "monthly " : ""}gift of <strong>${money(amountCents)}</strong> has been received. Your generosity helps us keep the music free and growing.</p>
     ${monthly ? '<p style="color:#7c7157;font-size:13.5px;">You will be charged this amount each month until you cancel.</p>' : ""}
     <p style="color:#7c7157;font-size:13.5px;">Keep this email as your receipt.</p>
   `);
@@ -160,7 +160,7 @@ export async function sendNewsletterConfirmEmail(email: string, subscriberId: st
   const confirmUrl = `${APP_URL}/newsletter/confirm?id=${subscriberId}&t=${token}`;
   const html = wrapper(`
     <h1 style="color:#123b36;font-size:22px;margin:0 0 12px;">Confirm your email</h1>
-    <p>Thanks for joining David Dixon's list. Please confirm that this is your address, and we'll send you news about new music, events and courses.</p>
+    <p>Thanks for joining David Dixon's list. Please confirm that this is your address, and we'll send you news about new music and events.</p>
     ${button("Yes, keep me posted", confirmUrl)}
     <p style="color:#7c7157;font-size:13.5px;">If you didn't sign up, ignore this email and nothing will happen. <a href="${newsletterUnsubscribeUrl(subscriberId)}" style="color:#a85f1e;">Unsubscribe</a></p>
   `);

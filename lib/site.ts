@@ -17,7 +17,7 @@ export const academy = (path = "") => `${ACADEMY_URL}${path}`;
 /** Shown on the site and used for tap-to-call links. */
 export const PHONE = { display: "+1 (714) 356-0202", tel: "+17143560202" };
 
-export const ORG = { name: "Kingdom Culture Academy", alternateName: "KCA" };
+export const ORG = { name: "David Dixon", alternateName: "The SingInspirationalist" };
 
 export const ids = {
   org: `${APP_URL}/#organization`,

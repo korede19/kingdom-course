@@ -10,9 +10,9 @@ import { SuccessMark } from "../SuccessMark";
 import { GiveForm } from "./GiveForm";
 
 export const metadata: Metadata = davidPage({
-  title: "Give: Support David Dixon's Music and the Free Course",
+  title: "Give: Support David Dixon's Music",
   description:
-    "The music and the Kingdom Culture Academy course are free. Your gift, once or monthly, is how David keeps creating them. Every amount helps.",
+    "The music is free. Your gift, once or monthly, is how David keeps creating it. Every amount helps.",
   path: "/support",
 });
 
@@ -48,8 +48,8 @@ export default async function SupportPage({
           </em>
         </h1>
         <p className={styles.lede}>
-          The music and the Kingdom Culture Academy course cost you nothing, and they never will. They do cost
-          time, craft and care to make. Gifts from people like you are how they keep being made.
+          The music costs you nothing, and it never will. It does cost time, craft and care to make.
+          Gifts from people like you are how it keeps being made.
         </p>
       </section>
 
@@ -64,17 +64,14 @@ export default async function SupportPage({
                 <strong>New songs.</strong> The writing, recording and mixing behind each album
               </li>
               <li>
-                <strong>Keeping it free.</strong> The hosting and downloads that let anyone listen or take the
-                course at no cost
-              </li>
-              <li>
-                <strong>New lessons.</strong> More courses for the Kingdom Culture Academy
+                <strong>Keeping it free.</strong> The hosting and downloads that let anyone listen
+                at no cost
               </li>
             </ul>
             <p className={styles.eyebrow}>Why it matters</p>
             <ul className={styles.giftWhy}>
-              <li>Keeps every album and every lesson free for the next person</li>
-              <li>Helps David write, record and share new songs and lessons</li>
+              <li>Keeps every album free for the next person</li>
+              <li>Helps David write, record and share new songs</li>
               <li>Monthly gifts let him plan ahead, even a small one makes a real difference</li>
               <li>Any amount, from $1, with a receipt emailed to you</li>
             </ul>

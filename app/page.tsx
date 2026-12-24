@@ -6,8 +6,8 @@ import Link from "next/link";
 import { SERVICES } from "@/lib/services";
 import { BrandLink, MegaNav, MenuButton, SkipLink } from "@/components/PrimaryNav";
 import { faqNode, personNode } from "@/lib/schema";
-import { ids, PHONE, APP_URL, academy } from "@/lib/site";
-import { FOOTER_ITEMS, SIGN_IN } from "@/lib/nav";
+import { ids, PHONE, APP_URL } from "@/lib/site";
+import { FOOTER_ITEMS } from "@/lib/nav";
 import { ALBUMS } from "@/lib/music";
 import { QuickBooking } from "@/components/QuickBooking";
 import { TESTIMONIALS } from "@/lib/testimonials";
@@ -56,9 +56,9 @@ const WHO = [
   { type: "Private or family celebration", title: "Private celebrations", text: "A song written for your family, anniversary or milestone." },
 ];
 
-const PAGE_TITLE = "David Dixon | Keynote Concert, Music and Free Online Course";
+const PAGE_TITLE = "David Dixon | Keynote Concert and Music";
 const PAGE_DESCRIPTION =
-  "Book David Dixon for a keynote and live concert in one program. Hear his music, and take the free ten-lesson Kingdom Culture Academy online course.";
+  "Book David Dixon for a keynote and live concert in one program. Hear and download his music.";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -107,8 +107,8 @@ function buildJsonLd() {
       {
         "@type": "Organization",
         "@id": org,
-        name: "Kingdom Culture Academy",
-        alternateName: "KCA",
+        name: "David Dixon",
+        alternateName: "The SingInspirationalist",
         url: APP_URL,
         logo: `${APP_URL}/icon.svg`,
         founder: { "@id": ids.person },
@@ -146,12 +146,9 @@ export default async function LandingPage({
 
       {/* ───────── Nav (fixed) ───────── */}
       <header className={styles.nav}>
-        <BrandLink className={styles.wordmark} kcaHeight={40} />
+        <BrandLink className={styles.wordmark} />
         <MegaNav />
         <div className={styles.navActions}>
-          <Link href={SIGN_IN.href} className={styles.navSignIn}>
-            {SIGN_IN.label}
-          </Link>
           <Link href="/support" className={styles.navGive}>
             <span aria-hidden="true">♥</span> Give
           </Link>
@@ -168,17 +165,6 @@ export default async function LandingPage({
         <section className={`${styles.hero} ${styles.keynoteHero}`}>
           <div className={styles.heroInner}>
             <div className={styles.heroCopy}>
-              <div
-                className={`${styles.paths} ${styles.intro}`}
-                style={{ "--d": 0 } as CssVars}
-              >
-                <span className={styles.pathMain} aria-current="page">
-                  Keynote Concert
-                </span>
-                <Link href={academy()} className={styles.pathHere}>
-                  Free online course <span aria-hidden="true">→</span>
-                </Link>
-              </div>
               <p
                 className={`${styles.kicker} ${styles.intro}`}
                 style={{ "--d": 0 } as CssVars}
@@ -439,48 +425,6 @@ export default async function LandingPage({
           </div>
         </section>
 
-        {/* ───────── The free online course ───────── */}
-        <section id="course" className={styles.courseBand}>
-          <div className={styles.courseBandInner}>
-            <div>
-              <p className={styles.eyebrow} {...rv("up")}>
-                Also from David · Free online course
-              </p>
-              <h2 className={styles.h2} {...rv("words", 1)}>
-                <Words text="Learn the culture of heaven." />
-              </h2>
-              <p className={styles.sectionLede} {...rv("up", 3)}>
-                Seek, study, know first the culture of the Heaven, then you will
-                know and fulfill God’s will for your life. The Kingdom Culture
-                Academy is a free, self-paced course you can start today.
-              </p>
-              <div className={styles.musicActions} {...rv("up", 4)}>
-                <Link href={academy("/login?mode=register")} className={styles.ctaPrimary}>
-                  Begin the journey
-                  <span aria-hidden="true">→</span>
-                </Link>
-                <Link href={academy()} className={styles.giftLink}>
-                  See the ten lessons <span aria-hidden="true">→</span>
-                </Link>
-              </div>
-            </div>
-            <dl className={styles.courseFacts} {...rv("up", 2)}>
-              <div>
-                <dd data-count={10}>10</dd>
-                <dt>Lessons</dt>
-              </div>
-              <div>
-                <dd data-count={10}>10</dd>
-                <dt>Badges to earn</dt>
-              </div>
-              <div>
-                <dd data-count={1}>1</dd>
-                <dt>Certificate</dt>
-              </div>
-            </dl>
-          </div>
-        </section>
-
         {/* ───────── FAQ ───────── */}
         <section className={styles.faqSection}>
           <p className={styles.eyebrow} {...rv("up")}>
@@ -531,7 +475,7 @@ export default async function LandingPage({
           </nav>
         </div>
         <div className={styles.footerBottom}>
-          <span>© {new Date().getFullYear()} David Dixon · <Link href={academy()}>Kingdom Culture Academy</Link></span>
+          <span>© {new Date().getFullYear()} David Dixon</span>
           <nav aria-label="Legal">
             <Link href="/terms">Terms</Link>
             <Link href="/privacy">Privacy</Link>
