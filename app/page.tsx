@@ -9,6 +9,7 @@ import { faqNode, personNode } from "@/lib/schema";
 import { ids, PHONE, APP_URL } from "@/lib/site";
 import { FOOTER_ITEMS } from "@/lib/nav";
 import { ALBUMS } from "@/lib/music";
+import { GiveBand } from "@/components/GiveBand";
 import { QuickBooking } from "@/components/QuickBooking";
 import { TESTIMONIALS } from "@/lib/testimonials";
 import { BOOKING_EVENT_TYPES } from "@/lib/booking";
@@ -424,6 +425,8 @@ export default async function LandingPage({
             </div>
           </div>
         </section>
+
+        <GiveBand />
 
         {/* ───────── FAQ ───────── */}
         <section className={styles.faqSection}>
