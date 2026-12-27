@@ -74,17 +74,11 @@ export default function PrivacyPage() {
             <p>This site is not directed at children under 13, and we do not knowingly collect data from them.</p>
           </div>
           <div className={styles.section}>
-            <h2 className={styles.sectionTitle}>8. The Kingdom Culture Academy</h2>
-            <p>
-              The free online course is a separate site at academy.keynoteconcert.net, with its own privacy policy.
-            </p>
-          </div>
-          <div className={styles.section}>
-            <h2 className={styles.sectionTitle}>9. Changes to this policy</h2>
+            <h2 className={styles.sectionTitle}>8. Changes to this policy</h2>
             <p>We may update this policy from time to time. We will update the date at the top when we do.</p>
           </div>
           <div className={styles.section}>
-            <h2 className={styles.sectionTitle}>10. Contact</h2>
+            <h2 className={styles.sectionTitle}>9. Contact</h2>
             <p>
               Questions? Use the <Link href="/contact">contact page</Link> and we will reply within a reasonable time.
             </p>

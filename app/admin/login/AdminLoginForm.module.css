@@ -29,8 +29,6 @@
   display: block;
   font-size: 12.5px;
   font-weight: 700;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
   color: var(--color-gold-deep);
   margin-bottom: 7px;
 }
@@ -52,7 +50,7 @@
   width: 100%;
   box-sizing: border-box;
   padding: 14px 16px 14px 40px;
-  border-radius: 11px;
+  border-radius: 3px;
   border: 1.5px solid var(--color-input-border);
   font-size: 16px;
   background: #fffcf3;
@@ -94,7 +92,7 @@
   padding: 16px;
   border: none;
   border-radius: var(--radius-md);
-  background: linear-gradient(135deg, var(--color-green-mid), var(--color-green-darkest));
+  background: var(--color-green-darkest);
   color: var(--color-gold);
   font-weight: 700;
   font-size: 16px;

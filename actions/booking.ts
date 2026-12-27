@@ -16,11 +16,14 @@ export type BookingValues = {
   participants: string;
   location: string;
   message: string;
+  eventDate: string;
 };
 
 export type BookingState = { error: string; values: BookingValues } | { success: true } | null;
 
 const text = (max: number) => z.string().trim().min(1, "Please fill in every required field.").max(max);
+
+const NOT_GIVEN = "Not given yet";
 
 const bookingSchema = z.object({
   name: text(120),
@@ -28,15 +31,15 @@ const bookingSchema = z.object({
   phone: z
     .string()
     .trim()
-    .min(1, "Please fill in every required field.")
     .max(40)
-    .regex(/^[\d\s()+\-.ext#]{6,40}$/i, "Enter a valid phone number."),
+    .refine((v) => v === NOT_GIVEN || /^[\d\s()+\-.ext#]{6,40}$/i.test(v), "Enter a valid phone number."),
   eventType: z.enum(BOOKING_EVENT_TYPES, "Choose a type of event."),
   interest: z.enum(BOOKING_INTERESTS, "Choose what you are interested in."),
   organization: text(160),
   participants: text(40),
   location: text(200),
   message: z.string().trim().max(2000),
+  eventDate: z.string().trim().max(80),
 });
 
 const LIMIT = 4;
@@ -54,22 +57,23 @@ export async function submitBookingAction(_prev: BookingState, formData: FormDat
     participants: raw("participants"),
     location: raw("location"),
     message: raw("message"),
+    eventDate: raw("eventDate"),
   };
 
   // Honeypot: real visitors never see or fill this field. Pretend success so bots move on.
   if (raw("website").trim() !== "") return { success: true };
 
-  // The short form on the home page leaves out the detail fields; fill them so the saved inquiry and the
-  // emails still read sensibly, and David's team can ask for the rest when they reply.
-  if (raw("quick") === "1") {
-    const notGiven = "Not given yet";
-    values.organization ||= notGiven;
-    values.participants ||= notGiven;
-    values.location ||= notGiven;
-    values.interest ||= "Something else";
-  }
-
-  const parsed = bookingSchema.safeParse(values);
+  // Only the essentials are required. Fill the details a visitor skipped so the saved inquiry and the emails
+  // still read sensibly; David's team can ask for the rest when they reply.
+  const orNotGiven = (value: string) => value.trim() || NOT_GIVEN;
+  const parsed = bookingSchema.safeParse({
+    ...values,
+    phone: orNotGiven(values.phone),
+    organization: orNotGiven(values.organization),
+    participants: orNotGiven(values.participants),
+    location: orNotGiven(values.location),
+    interest: values.interest || (raw("quick") === "1" ? "Something else" : ""),
+  });
   if (!parsed.success) {
     return { error: parsed.error.issues[0]?.message ?? "Please check your details.", values };
   }
@@ -80,7 +84,12 @@ export async function submitBookingAction(_prev: BookingState, formData: FormDat
     return { error: "Too many requests from this connection. Please try again later.", values };
   }
 
-  const data = parsed.data;
+  // The date is saved at the top of the message, so it reaches the admin page and the emails as they are.
+  const { eventDate, ...rest } = parsed.data;
+  const data = {
+    ...rest,
+    message: [eventDate && `Event date: ${eventDate}`, rest.message].filter(Boolean).join("\n\n"),
+  };
   try {
     await prisma.bookingInquiry.create({
       data: { ...data, message: data.message || null },

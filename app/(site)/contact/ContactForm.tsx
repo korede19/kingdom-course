@@ -92,26 +92,32 @@ export function ContactForm({ defaultInterest }: { defaultInterest?: string }) {
         />
       </div>
       <div className={styles.field}>
-        <label htmlFor="phone">Phone</label>
-        <input
-          id="phone"
-          name="phone"
-          type="tel"
+        <label htmlFor="eventType">Type of event</label>
+        <select
+          id="eventType"
+          name="eventType"
           required
-          maxLength={40}
-          autoComplete="tel"
-          defaultValue={v?.phone}
-        />
+          defaultValue={v?.eventType || ""}
+        >
+          <option value="" disabled>
+            Choose one
+          </option>
+          {BOOKING_EVENT_TYPES.map((o) => (
+            <option key={o} value={o}>
+              {o}
+            </option>
+          ))}
+        </select>
       </div>
       <div className={styles.field}>
-        <label htmlFor="organization">Company or organisation</label>
+        <label htmlFor="eventDate">Event date or month</label>
         <input
-          id="organization"
-          name="organization"
+          id="eventDate"
+          name="eventDate"
           required
-          maxLength={160}
-          autoComplete="organization"
-          defaultValue={v?.organization}
+          maxLength={80}
+          placeholder="e.g. 14 June, or not sure yet"
+          defaultValue={v?.eventDate}
         />
       </div>
       <div className={styles.field}>
@@ -133,29 +139,20 @@ export function ContactForm({ defaultInterest }: { defaultInterest?: string }) {
         </select>
       </div>
       <div className={styles.field}>
-        <label htmlFor="eventType">Type of event</label>
-        <select
-          id="eventType"
-          name="eventType"
-          required
-          defaultValue={v?.eventType || ""}
-        >
-          <option value="" disabled>
-            Choose one
-          </option>
-          {BOOKING_EVENT_TYPES.map((o) => (
-            <option key={o} value={o}>
-              {o}
-            </option>
-          ))}
-        </select>
+        <label htmlFor="location">Location (optional)</label>
+        <input
+          id="location"
+          name="location"
+          maxLength={200}
+          placeholder="City, state or country"
+          defaultValue={v?.location}
+        />
       </div>
       <div className={styles.field}>
-        <label htmlFor="participants">Number of participants</label>
+        <label htmlFor="participants">Number of participants (optional)</label>
         <input
           id="participants"
           name="participants"
-          required
           maxLength={40}
           inputMode="numeric"
           placeholder="e.g. 150"
@@ -163,14 +160,24 @@ export function ContactForm({ defaultInterest }: { defaultInterest?: string }) {
         />
       </div>
       <div className={styles.field}>
-        <label htmlFor="location">Location of the event</label>
+        <label htmlFor="phone">Phone (optional)</label>
         <input
-          id="location"
-          name="location"
-          required
-          maxLength={200}
-          placeholder="City, state or country"
-          defaultValue={v?.location}
+          id="phone"
+          name="phone"
+          type="tel"
+          maxLength={40}
+          autoComplete="tel"
+          defaultValue={v?.phone}
+        />
+      </div>
+      <div className={`${styles.field} ${styles.fieldFull}`}>
+        <label htmlFor="organization">Company or organisation (optional)</label>
+        <input
+          id="organization"
+          name="organization"
+          maxLength={160}
+          autoComplete="organization"
+          defaultValue={v?.organization}
         />
       </div>
       <div className={`${styles.field} ${styles.fieldFull}`}>

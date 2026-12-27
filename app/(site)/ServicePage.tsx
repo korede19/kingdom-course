@@ -1,11 +1,16 @@
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
+import { Staves } from "@/components/Staves";
 import { rv } from "@/lib/reveal";
 import { faqNode, graph, serviceNode } from "@/lib/schema";
 import { SERVICES, type ServiceContent } from "@/lib/services";
 import { Breadcrumbs } from "./Breadcrumbs";
 import { RiseWords } from "./RiseWords";
 import styles from "./site.module.css";
+
+/** Each show keeps the artwork of its own poster from the home page. */
+const ART = { "keynote-concert": "sunset", "prelude-to-success": "spotlight", "custom-songs": "staves" } as const;
+const SKY = { "keynote-concert": "amber", "prelude-to-success": "clay", "custom-songs": "gold" } as const;
 
 /** One layout for every service page, so each gets the same strong structure for visitors and search engines. */
 export function ServicePage({ service: s }: { service: ServiceContent }) {
@@ -22,7 +27,8 @@ export function ServicePage({ service: s }: { service: ServiceContent }) {
         )}
       />
 
-      <section className={styles.hero}>
+      <section className={styles.hero} data-sky={SKY[s.slug]} data-art={ART[s.slug]}>
+        {s.slug === "custom-songs" ? <Staves className={styles.heroStaves} /> : null}
         <Breadcrumbs trail={[{ name: s.name, path }]} />
         <p className={styles.kicker}>{s.kicker}</p>
         <h1 className={styles.title}>

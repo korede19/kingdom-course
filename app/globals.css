@@ -1,5 +1,5 @@
 :root {
-  --color-bg: #faf7ef;
+  --color-bg: #f6efe0;
   --color-bg-card: #fffcf3;
   --color-bg-card-alt: #fffdf8;
   --color-bg-card-solid: #fffef9;
@@ -26,13 +26,13 @@
 
   --font-sans: var(--font-figtree), sans-serif;
   --font-serif: var(--font-spectral), serif;
-  --font-display: var(--font-unbounded), sans-serif;
+  --font-display: var(--font-archivo), sans-serif;
 
   --shadow-card: 0 10px 26px rgba(20, 15, 5, 0.06);
   --shadow-panel: 0 24px 60px rgba(20, 15, 5, 0.14), 0 2px 8px rgba(20, 15, 5, 0.06);
-  --radius-md: 12px;
-  --radius-lg: 18px;
-  --radius-xl: 24px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+  --radius-xl: 4px;
 }
 
 * {

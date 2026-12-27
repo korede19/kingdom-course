@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { Sleeve } from "@/components/Sleeve";
 import { ALBUMS } from "@/lib/music";
 import { reconcileCheckoutSession } from "@/lib/stripeFulfillment";
 import { rv } from "@/lib/reveal";
@@ -37,7 +37,12 @@ export default async function MusicPage({
   return (
     <>
       <GiftNudge />
-      <section className={styles.hero}>
+      <section className={styles.hero} data-sky="rose" data-art="sleeves">
+        <div className={styles.heroWall} aria-hidden="true">
+          {ALBUMS.map((a) => (
+            <Sleeve key={a.slug} slug={a.slug} title={a.title} />
+          ))}
+        </div>
         <JsonLd data={graph(musicNode())} />
         <Breadcrumbs trail={[{ name: "Music", path: "/music" }]} />
         <p className={styles.kicker}>Music · Free to download</p>
@@ -79,15 +84,7 @@ export default async function MusicPage({
                 rel="noopener noreferrer"
                 className={styles.albumLink}
               >
-                <Image
-                  src={a.cover}
-                  alt={`${a.title} album cover`}
-                  width={400}
-                  height={400}
-                  sizes="(max-width: 560px) 46vw, (max-width: 900px) 30vw, 300px"
-                  priority={i < 3}
-                  className={styles.cover}
-                />
+                <Sleeve slug={a.slug} title={a.title} />
                 <span className={styles.albumTitle}>{a.title}</span>
                 <span className={styles.albumCta}>
                   Free download →

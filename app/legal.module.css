@@ -29,10 +29,8 @@
 }
 
 .brand {
-  font-family: var(--font-serif);
-  font-size: 13px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  font-size: 15px;
+  font-weight: 700;
   color: var(--color-gold-deep);
   margin-bottom: 10px;
 }
@@ -45,7 +43,7 @@
 }
 
 .updated {
-  color: var(--color-text-faint);
+  color: var(--color-text-muted);
   font-size: 13px;
   margin-bottom: 32px;
 }

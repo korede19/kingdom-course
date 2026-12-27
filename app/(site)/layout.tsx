@@ -9,6 +9,7 @@ import { FOOTER_ITEMS } from "@/lib/nav";
 import { rv } from "@/lib/reveal";
 import { GiveBandSlot } from "@/components/GiveBandSlot";
 import { PHONE } from "@/lib/site";
+import { BookBar } from "./BookBar";
 import { SiteMotion } from "./SiteMotion";
 import styles from "./site.module.css";
 
@@ -68,6 +69,7 @@ export default function SiteLayout({
           </nav>
         </div>
       </footer>
+      <BookBar />
     </div>
   );
 }
