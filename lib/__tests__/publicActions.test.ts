@@ -76,8 +76,8 @@ describe("booking request", () => {
     expect(db.bookingInquiry.create).not.toHaveBeenCalled();
   });
 
-  it("rejects a missing field and a bad phone number", async () => {
-    expect(await submitBookingAction(null, form({ ...goodBooking, organization: "" }))).toMatchObject({ error: expect.stringMatching(/every required/i) });
+  it("rejects a missing name and a bad phone number", async () => {
+    expect(await submitBookingAction(null, form({ ...goodBooking, name: "" }))).toMatchObject({ error: expect.stringMatching(/every required/i) });
     expect(await submitBookingAction(null, form({ ...goodBooking, phone: "abc" }))).toMatchObject({ error: expect.stringMatching(/phone/i) });
   });
 
@@ -155,10 +155,20 @@ describe("short booking form on the home page", () => {
     });
   });
 
-  it("still requires the full form when it is not the quick one", async () => {
-    const { organization, ...rest } = goodBooking;
-    void organization;
-    expect(await submitBookingAction(null, form(rest))).toMatchObject({ error: expect.any(String) });
+  it("needs only the essentials on the full form, and saves the date with the message", async () => {
+    db.bookingInquiry.create.mockResolvedValue({});
+    const { organization, participants, location, phone, ...rest } = goodBooking;
+    void organization; void participants; void location; void phone;
+    expect(await submitBookingAction(null, form({ ...rest, eventDate: "14 June" }))).toEqual({ success: true });
+    const saved = db.bookingInquiry.create.mock.calls[0]![0].data;
+    expect(saved).toMatchObject({ phone: "Not given yet", organization: "Not given yet", message: "Event date: 14 June\n\nHello" });
+    expect(saved).not.toHaveProperty("eventDate");
+  });
+
+  it("still asks what the visitor is interested in on the full form", async () => {
+    const { interest, ...rest } = goodBooking;
+    void interest;
+    expect(await submitBookingAction(null, form(rest))).toMatchObject({ error: expect.stringMatching(/interested/i) });
   });
 });
 

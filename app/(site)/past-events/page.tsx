@@ -5,7 +5,7 @@ import { davidPage } from "@/lib/seo";
 import styles from "../site.module.css";
 import { RiseWords } from "../RiseWords";
 import { TESTIMONIALS } from "@/lib/testimonials";
-import { CLIENTS, HIGHLIGHTS } from "@/lib/clients";
+import { CLIENTS, TOUR } from "@/lib/clients";
 import { Breadcrumbs } from "../Breadcrumbs";
 
 const TITLE = "Clients & Past Events | David Dixon Keynote Speaker";
@@ -23,7 +23,7 @@ export const metadata: Metadata = davidPage({
 export default function ClientsPage() {
   return (
     <>
-      <section className={styles.hero}>
+      <section className={styles.hero} data-sky="teal" data-art="tour">
         <Breadcrumbs trail={[{ name: "Past Events", path: "/past-events" }]} />
         <p className={styles.kicker}>Clients &amp; performances</p>
         <h1 className={styles.title}>
@@ -41,7 +41,19 @@ export default function ClientsPage() {
           <Link href="/contact" className={styles.btn}>
             Book David →
           </Link>
+          <a href="https://www.youtube.com/@DavidDixon7" target="_blank" rel="noopener noreferrer" className={styles.ghost}>
+            Watch David on YouTube
+          </a>
         </div>
+        <ul className={styles.tour} aria-label="Performance highlights">
+          {TOUR.map((t) => (
+            <li key={t.what}>
+              <span>{t.when}</span>
+              <strong>{t.what}</strong>
+              <em>{t.where}</em>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className={styles.section}>
@@ -65,22 +77,6 @@ export default function ClientsPage() {
               </figcaption>
             </figure>
           ))}
-        </div>
-      </section>
-
-      <section className={`${styles.section} ${styles.sectionDeep}`}>
-        <div className={styles.split}>
-          <div {...rv(0)}>
-            <p className={styles.eyebrow}>Performance highlights</p>
-            <h2 className={styles.h2}>Stages that mattered</h2>
-          </div>
-          <ul className={styles.facts}>
-            {HIGHLIGHTS.map((h, i) => (
-              <li key={h} {...rv(Math.min(i, 5))}>
-                {h}
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
 

@@ -1,13 +1,14 @@
 .shell {
-  --paper: #f4efe3;
-  --paper-deep: #ebe4d2;
+  --paper: #f6efe0;
+  --paper-deep: #ece2cb;
+  --amber: #dd8640;
   --ink: #0b2622;
   --ink-soft: #16463f;
   --hairline: rgba(11, 38, 34, 0.16);
   --hairline-light: rgba(244, 239, 227, 0.18);
   --gold: #f2c99b;
   --copper: #8c4b12; /* darker than the brand copper so small labels pass contrast on cream */
-  --pad: max(clamp(20px, 5vw, 72px), calc((100% - 1240px) / 2));
+  --pad: max(clamp(20px, 4.4vw, 64px), calc((100% - 1360px) / 2));
 
   background: var(--paper);
   color: var(--ink);
@@ -32,9 +33,7 @@
   align-items: center;
   gap: 24px;
   padding: 14px var(--pad);
-  background: rgba(11, 38, 34, 0.96);
-  backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--hairline-light);
+  background: var(--ink);
   color: var(--paper);
 }
 
@@ -56,7 +55,7 @@
   font-weight: 600;
   text-decoration: none;
   padding: 10px 14px;
-  border-radius: 999px;
+  border-radius: 3px;
   white-space: nowrap;
 }
 
@@ -71,7 +70,7 @@
   font-weight: 700;
   text-decoration: none;
   padding: 11px 20px;
-  border-radius: 999px;
+  border-radius: 3px;
   white-space: nowrap;
   transition: background 0.2s ease;
 }
@@ -90,26 +89,27 @@
 
 .kicker {
   margin: 0 0 22px;
-  font-size: 12.5px;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+  font-size: 17px;
+
   color: var(--gold);
   font-weight: 600;
 }
 
 .title {
   margin: 0;
-  max-width: 17ch;
-  font-family: var(--font-hanken), var(--font-sans);
-  font-weight: 700;
-  font-size: clamp(38px, 5.6vw, 78px);
-  line-height: 1.04;
-  letter-spacing: -0.03em;
+  max-width: 13ch;
+  font-family: var(--font-display), var(--font-sans);
+  font-weight: 900;
+  font-stretch: 64%;
+  font-size: clamp(50px, 7.4vw, 116px);
+  line-height: 0.88;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
 }
 
 .title em {
   font-style: normal;
-  color: var(--gold);
+  font-weight: 600;
 }
 
 .lede {
@@ -141,7 +141,7 @@
   font-size: 15px;
   text-decoration: none;
   padding: 16px 28px;
-  border-radius: 999px;
+  border-radius: 3px;
   transition: background 0.2s ease;
 }
 
@@ -191,9 +191,8 @@
 
 .eyebrow {
   margin: 0 0 14px;
-  font-size: 12.5px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  font-size: 17px;
+
   font-weight: 600;
   color: var(--copper);
 }
@@ -205,11 +204,14 @@
 .h2 {
   margin: 0;
   max-width: 22ch;
-  font-family: var(--font-hanken), var(--font-sans);
-  font-weight: 700;
-  font-size: clamp(28px, 3.6vw, 48px);
-  line-height: 1.1;
-  letter-spacing: -0.025em;
+  font-family: var(--font-display), var(--font-sans);
+  font-weight: 800;
+  font-stretch: 68%;
+  font-size: clamp(38px, 4.7vw, 72px);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  text-wrap: balance;
 }
 
 .prose {
@@ -231,21 +233,28 @@
 
 .quote {
   margin: 0;
-  font-family: var(--font-hanken), var(--font-sans);
-  font-weight: 600;
-  font-size: clamp(22px, 2.6vw, 34px);
-  line-height: 1.3;
-  letter-spacing: -0.02em;
+  font-family: var(--font-display), var(--font-sans);
+  font-weight: 900;
+  font-stretch: 62%;
+  font-size: clamp(46px, 7.6vw, 118px);
+  line-height: 0.88;
+  text-transform: uppercase;
+  max-width: 17ch;
 }
 
 .quote cite {
   display: block;
   margin-top: 16px;
-  font-size: 12.5px;
+  font-size: 17px;
   font-style: normal;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+
   color: var(--gold);
+  font-family: var(--font-sans);
+  font-size: 18px;
+  font-weight: 600;
+  font-stretch: normal;
+  line-height: 1.4;
+  text-transform: none;
 }
 
 .cards {
@@ -256,10 +265,8 @@
 }
 
 .card {
-  background: var(--paper);
-  border: 1px solid var(--hairline);
-  border-radius: 18px;
-  padding: 28px 26px 30px;
+  border-top: 6px solid var(--ink);
+  padding: 22px 0 0;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -267,23 +274,25 @@
 
 .card h3 {
   margin: 0;
-  font-family: var(--font-hanken), var(--font-sans);
-  font-size: 22px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-family: var(--font-display), var(--font-sans);
+  font-size: 30px;
+  font-weight: 800;
+  font-stretch: 74%;
+  line-height: 1;
+  text-transform: uppercase;
 }
 
 .card p {
   margin: 0;
-  font-size: 15px;
-  line-height: 1.65;
+  font-size: 17px;
+  line-height: 1.55;
   color: rgba(11, 38, 34, 0.78);
 }
 
 .card ul {
   margin: 4px 0 0;
   padding-left: 18px;
-  font-size: 14.5px;
+  font-size: 16px;
   line-height: 1.7;
   color: rgba(11, 38, 34, 0.78);
 }
@@ -293,7 +302,7 @@
   padding-top: 8px;
   color: var(--copper);
   font-weight: 700;
-  font-size: 14.5px;
+  font-size: 16px;
   text-decoration: none;
 }
 
@@ -318,9 +327,8 @@
 
 .facts strong {
   display: block;
-  font-size: 12.5px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-size: 17px;
+
   color: var(--copper);
   margin-bottom: 4px;
 }
@@ -336,9 +344,9 @@
 
 .clients li {
   border: 1px solid var(--hairline-light);
-  border-radius: 999px;
+  border-radius: 3px;
   padding: 9px 18px;
-  font-size: 14.5px;
+  font-size: 16px;
   color: rgba(244, 239, 227, 0.86);
 }
 
@@ -361,9 +369,9 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
-  background: #fbf8ef;
+  background: #fffaf0;
   border: 1px solid var(--hairline);
-  border-radius: 22px;
+  border-radius: 0;
   padding: clamp(22px, 3.4vw, 40px);
 }
 
@@ -378,7 +386,7 @@
 }
 
 .field label {
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
   letter-spacing: 0.02em;
 }
@@ -391,7 +399,7 @@
   color: var(--ink);
   background: #fff;
   border: 1px solid var(--hairline);
-  border-radius: 12px;
+  border-radius: 3px;
   padding: 13px 14px;
   width: 100%;
   transition:
@@ -424,10 +432,10 @@
   grid-column: 1 / -1;
   margin: 0;
   padding: 12px 16px;
-  border-radius: 12px;
+  border-radius: 3px;
   background: #fbe9e3;
   color: #8a2a12;
-  font-size: 14.5px;
+  font-size: 16px;
 }
 
 .submitRow {
@@ -440,20 +448,20 @@
 
 .fine {
   margin: 0;
-  font-size: 13px;
+  font-size: 15px;
   color: rgba(11, 38, 34, 0.62);
 }
 
 .thanks {
-  background: #fbf8ef;
+  background: #fffaf0;
   border: 1px solid var(--hairline);
-  border-radius: 22px;
+  border-radius: 0;
   padding: clamp(28px, 4vw, 52px);
 }
 
 .thanks h2 {
   margin: 0 0 14px;
-  font-family: var(--font-hanken), var(--font-sans);
+  font-family: var(--font-display), var(--font-sans);
   font-size: clamp(26px, 3vw, 38px);
   letter-spacing: -0.02em;
 }
@@ -485,7 +493,7 @@
 
 .footerBrand {
   color: var(--paper);
-  font-family: var(--font-hanken), var(--font-sans);
+  font-family: var(--font-display), var(--font-sans);
   font-weight: 700;
   font-size: 18px;
 }
@@ -507,7 +515,7 @@
   justify-content: space-between;
   gap: 12px 24px;
   padding-top: 22px;
-  font-size: 13px;
+  font-size: 15px;
 }
 
 .footer a {
@@ -582,7 +590,7 @@
   height: auto;
   aspect-ratio: 1;
   object-fit: cover;
-  border-radius: 14px;
+  border-radius: 3px;
   border: 1px solid var(--hairline);
   margin-bottom: 8px;
   transition:
@@ -598,7 +606,7 @@
 }
 
 .albumTitle {
-  font-family: var(--font-hanken), var(--font-sans);
+  font-family: var(--font-display), var(--font-sans);
   font-weight: 700;
   font-size: 18px;
   letter-spacing: -0.015em;
@@ -616,7 +624,7 @@
   align-items: center;
   gap: 10px;
   padding: 15px 26px;
-  border-radius: 999px;
+  border-radius: 3px;
   font-weight: 700;
   font-size: 15px;
   text-decoration: none;
@@ -650,7 +658,7 @@
   justify-content: space-between;
   gap: 18px 32px;
   padding: 22px 28px;
-  border-radius: 18px;
+  border-radius: 0;
   background: var(--ink);
   border: 1px solid rgba(242, 201, 155, 0.5);
   box-shadow: 0 20px 44px -26px rgba(168, 95, 30, 0.6);
@@ -745,9 +753,9 @@
 .giftForm {
   display: grid;
   gap: 18px;
-  background: #fbf8ef;
+  background: #fffaf0;
   border: 1px solid var(--hairline);
-  border-radius: 22px;
+  border-radius: 0;
   padding: clamp(22px, 3.4vw, 40px);
 }
 
@@ -766,7 +774,7 @@
   font-weight: 700;
   font-size: 15px;
   padding: 12px 22px;
-  border-radius: 999px;
+  border-radius: 3px;
   cursor: pointer;
   border: 1px solid var(--hairline);
   background: #fff;
@@ -784,7 +792,7 @@
   align-items: center;
   gap: 6px;
   padding: 0 16px;
-  border-radius: 999px;
+  border-radius: 3px;
   border: 1px solid var(--hairline);
   background: #fff;
   font-weight: 700;
@@ -809,10 +817,10 @@
 .notice {
   margin: 0 0 16px;
   padding: 12px 16px;
-  border-radius: 12px;
+  border-radius: 3px;
   background: #f6e3c8;
   color: #6d3d12;
-  font-size: 14.5px;
+  font-size: 16px;
 }
 
 .quotes {
@@ -824,9 +832,8 @@
 
 .quoteCard {
   margin: 0;
-  background: var(--paper-deep);
-  border-radius: 18px;
-  padding: 30px 30px 28px;
+  border-top: 6px solid var(--amber);
+  padding: 22px 0 0;
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -834,7 +841,7 @@
 
 .quoteCard blockquote {
   margin: 0;
-  font-family: var(--font-hanken), var(--font-sans);
+  font-family: var(--font-display), var(--font-sans);
   font-weight: 600;
   font-size: clamp(18px, 1.9vw, 24px);
   line-height: 1.35;
@@ -1094,12 +1101,6 @@
       border-color 0.2s ease;
   }
 
-  .card:hover,
-  .quoteCard:hover {
-    translate: 0 -6px;
-    box-shadow: 0 24px 40px -28px rgba(11, 38, 34, 0.45);
-  }
-
   .clients li:hover {
     translate: 0 -3px;
     border-color: var(--gold);
@@ -1231,8 +1232,6 @@
     stroke-dashoffset: 0;
   }
 
-  .card:hover,
-  .quoteCard:hover,
   .clients li:hover,
   .btn:hover,
   .navCta:hover {
@@ -1291,7 +1290,7 @@
   align-items: center;
   gap: 10px;
   padding: 10px 18px;
-  border-radius: 999px;
+  border-radius: 3px;
   font-size: 13.5px;
   line-height: 1.2;
   text-decoration: none;
@@ -1354,20 +1353,20 @@
   gap: 8px;
   padding-top: 20px;
   border-top: 1px solid var(--hairline-light);
-  font-size: 15px;
-  line-height: 1.6;
+  font-size: 17px;
+  line-height: 1.5;
   color: rgba(244, 239, 227, 0.74);
 }
 
 .steps strong {
   color: var(--paper);
-  font-family: var(--font-hanken), var(--font-sans);
+  font-family: var(--font-display), var(--font-sans);
   font-size: 19px;
   letter-spacing: -0.01em;
 }
 
 .stepNum {
-  font-family: var(--font-hanken), var(--font-sans);
+  font-family: var(--font-display), var(--font-sans);
   font-weight: 700;
   font-size: 40px;
   line-height: 1;
@@ -1389,7 +1388,7 @@
   cursor: pointer;
   padding: 20px 36px 20px 0;
   position: relative;
-  font-family: var(--font-hanken), var(--font-sans);
+  font-family: var(--font-display), var(--font-sans);
   font-weight: 600;
   font-size: 18px;
   letter-spacing: -0.01em;
@@ -1452,7 +1451,7 @@
   gap: 8px;
   margin-bottom: 18px;
   padding: 5px;
-  border-radius: 16px;
+  border-radius: 3px;
   background: rgba(11, 38, 34, 0.07);
 }
 
@@ -1462,7 +1461,7 @@
   font-weight: 700;
   font-size: 15px;
   padding: 12px 10px;
-  border-radius: 12px;
+  border-radius: 3px;
   border: 0;
   cursor: pointer;
   display: flex;
@@ -1505,7 +1504,7 @@
 .amount,
 .amountOn {
   text-align: center;
-  border-radius: 16px;
+  border-radius: 3px;
 }
 
 .navGive {
@@ -1539,7 +1538,7 @@
   justify-content: space-between;
   gap: 10px 18px;
   padding: 14px 18px;
-  border-radius: 18px;
+  border-radius: 0;
   background: var(--ink);
   color: var(--paper);
   border: 1px solid rgba(244, 239, 227, 0.2);
@@ -1561,7 +1560,7 @@
 
 .nudge a {
   padding: 10px 18px;
-  border-radius: 999px;
+  border-radius: 3px;
   background: var(--gold);
   color: var(--ink);
   font-weight: 700;
@@ -1605,7 +1604,7 @@
   background: #fff;
   color: #0b2622;
   padding: clamp(24px, 4vw, 48px);
-  border-radius: 20px;
+  border-radius: 0;
 }
 
 .sheetTop {
@@ -1738,7 +1737,7 @@
   gap: 7px;
   min-height: 40px;
   padding: 0 18px;
-  border-radius: 999px;
+  border-radius: 3px;
   border: 1px solid rgba(242, 201, 155, 0.55);
   font-size: 14px;
   font-weight: 700;
@@ -1752,7 +1751,7 @@
 
 .navGive span {
   color: var(--gold);
-  font-size: 13px;
+  font-size: 15px;
 }
 
 .navGive:hover {
@@ -1765,7 +1764,7 @@
 .navSignIn:focus-visible {
   outline: 3px solid var(--gold);
   outline-offset: 3px;
-  border-radius: 999px;
+  border-radius: 3px;
 }
 
 .navCta {
@@ -1783,5 +1782,647 @@
   .navGive,
   .navCta {
     display: none;
+  }
+}
+
+/* ═════════ The poster series ═════════
+   Every inner page opens like a show poster with its own sky and its own artwork (see `data-art` below). */
+
+.shell {
+  --sky-a: #d97c35;
+  --sky-b: #f2c48e;
+  --sun: #fbe3bf;
+}
+
+.shell:has([data-sky="gold"]) {
+  --sky-a: #e6a948;
+  --sky-b: #f8dfa9;
+  --sun: #fff3d3;
+}
+
+.shell:has([data-sky="rose"]) {
+  --sky-a: #d98270;
+  --sky-b: #f3c7b2;
+  --sun: #fde6d3;
+}
+
+.shell:has([data-sky="teal"]) {
+  --sky-a: #77b0a0;
+  --sky-b: #dfe6c6;
+  --sun: #fbf0cf;
+}
+
+.shell:has([data-sky="clay"]) {
+  --sky-a: #cf6f45;
+  --sky-b: #eeb27f;
+  --sun: #fbdcb4;
+}
+
+/* The header belongs to the sky until you scroll, then turns to ink. */
+.shell:not([data-scrolled]) .nav {
+  --nav-fg: var(--ink);
+  --nav-fg-soft: rgba(11, 38, 34, 0.88);
+  --nav-accent: var(--ink);
+  --nav-line: rgba(11, 38, 34, 0.45);
+  background: var(--sky-a);
+}
+
+.shell:not([data-scrolled]) .navGive {
+  color: var(--ink);
+  border-color: rgba(11, 38, 34, 0.45);
+}
+
+.shell:not([data-scrolled]) .navGive span {
+  color: var(--ink);
+}
+
+.shell:not([data-scrolled]) .navCta {
+  background: var(--ink);
+  color: var(--gold);
+}
+
+.nav {
+  transition:
+    padding 0.35s var(--ease),
+    background-color 0.3s ease;
+}
+
+.navCta {
+  box-shadow: none;
+}
+
+.hero {
+  --fig: min(56vw, 860px);
+
+  color: var(--ink);
+  background: linear-gradient(var(--sky-a), var(--sky-b) 92%);
+  min-height: min(calc(var(--fig) * 0.72), 78svh);
+  padding: clamp(28px, 4vw, 56px) var(--pad) clamp(56px, 7vw, 104px);
+}
+
+.hero::before {
+  inset: auto calc(var(--fig) * 0.2) calc(var(--fig) * 0.16) auto;
+  width: calc(var(--fig) * 0.44);
+  border-radius: 50%;
+  background: var(--sun);
+  z-index: -2;
+  animation: sunrise 1.3s var(--ease) backwards;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: 0;
+  bottom: calc(var(--fig) * -0.085);
+  width: var(--fig);
+  aspect-ratio: 2400 / 1596;
+  background: url("/images/david/silhouette.svg") 0 0 / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+@keyframes sunrise {
+  from {
+    transform: translateY(50%);
+  }
+}
+
+.hero .kicker {
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  margin-bottom: 14px;
+}
+
+.hero .lede {
+  color: var(--ink);
+  max-width: 40ch;
+  margin-top: 24px;
+  font-size: clamp(18px, 1.4vw, 20px);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.hero .ctaRow {
+  margin-top: 28px;
+}
+
+.hero .btn {
+  background: var(--ink);
+  color: var(--gold);
+}
+
+.hero .btn:hover {
+  background: var(--ink-soft);
+}
+
+.hero .btnGold {
+  background: none;
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.hero .btnGold:hover {
+  background: var(--ink);
+  color: var(--gold);
+}
+
+.hero .ghost {
+  color: var(--ink);
+}
+
+.ghost {
+  border: 0;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  font-size: 16.5px;
+  font-weight: 700;
+}
+
+.btn {
+  font-size: 16.5px;
+}
+
+.hero .crumbs {
+  margin-bottom: clamp(24px, 3.4vw, 48px);
+  font-size: 15px;
+}
+
+.hero .crumbs a,
+.hero .crumbs [aria-current],
+.hero .crumbs li + li::before {
+  color: var(--ink);
+}
+
+/* About: his face instead of his silhouette, printed in two inks. */
+.heroPortrait::before,
+.heroPortrait::after {
+  display: none;
+}
+
+.heroPhoto {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 auto;
+  width: 52%;
+  background: var(--sky-a);
+  mask-image: linear-gradient(90deg, transparent, #000 34%);
+}
+
+.heroPhoto img {
+  object-fit: cover;
+  object-position: 30% 18%;
+  filter: grayscale(1) contrast(1.35) brightness(1.12);
+  mix-blend-mode: multiply;
+}
+
+/* Clients read as billing on a show card, not as a wall of tags. */
+.clients {
+  gap: 0.06em 0.6em;
+  align-items: baseline;
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.clients li {
+  border: 0;
+  padding: 0;
+  font-size: clamp(24px, 3vw, 46px);
+  font-stretch: 64%;
+  line-height: 1.06;
+  color: var(--paper);
+}
+
+.clients li:nth-child(3n + 1) {
+  font-stretch: 96%;
+  font-weight: 900;
+}
+
+.clients li:nth-child(4n) {
+  color: var(--gold);
+}
+
+.clients li:hover {
+  translate: none;
+  background: none;
+}
+
+.stepNum {
+  font-weight: 900;
+  font-stretch: 62%;
+  font-size: 76px;
+  line-height: 0.86;
+}
+
+.faq summary {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.footerBrand {
+  margin-bottom: 10px;
+  font-weight: 900;
+  font-size: 30px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.footer {
+  font-size: 16px;
+  color: rgba(246, 239, 224, 0.8);
+}
+
+.albumTitle {
+  font-size: 24px;
+  font-weight: 800;
+  font-stretch: 78%;
+  text-transform: uppercase;
+  line-height: 1.05;
+}
+
+@media (max-width: 720px) {
+  .hero {
+    --fig: 118vw;
+
+    padding-bottom: calc(var(--fig) * 0.62);
+  }
+
+  .hero::after {
+    right: -10vw;
+  }
+
+  .heroPortrait {
+    padding-bottom: 96vw;
+  }
+
+  .heroPhoto {
+    inset: auto 0 0;
+    width: 100%;
+    height: 100vw;
+    mask-image: linear-gradient(transparent, #000 26%);
+  }
+}
+
+/* ───────── Finishing ───────── */
+
+.title {
+  line-height: 0.91;
+}
+
+.hero::after {
+  bottom: calc(var(--fig) * -0.0975);
+}
+
+.heroPortrait {
+  background: var(--sky-a);
+}
+
+.h2 + .eyebrow,
+.giftWhy + .eyebrow {
+  margin-top: 34px;
+}
+
+.quotes {
+  gap: 48px 32px;
+}
+
+.clients {
+  gap: 4px 26px;
+}
+
+.giftSection,
+.giftBand {
+  background: var(--ink);
+  box-shadow: none;
+}
+
+.giftSection .giftForm,
+.giftSection .btnInk {
+  box-shadow: none;
+}
+
+/* ───────── One artwork per page ───────── */
+
+.hero[data-art="band"]::before,
+.hero[data-art="band"]::after,
+.hero[data-art="staves"]::before,
+.hero[data-art="staves"]::after,
+.hero[data-art="sleeves"]::before,
+.hero[data-art="sleeves"]::after,
+.hero[data-art="tour"]::before,
+.hero[data-art="tour"]::after {
+  display: none;
+}
+
+/* Contact and Give: a short band, so the form is on the first screen. */
+.hero[data-art="band"] {
+  min-height: 0;
+  padding-block: clamp(20px, 2vw, 28px) clamp(28px, 3vw, 44px);
+}
+
+.hero[data-art="band"] .crumbs {
+  margin-bottom: 20px;
+}
+
+.hero[data-art="band"] .title {
+  max-width: none;
+  font-size: clamp(42px, 5.4vw, 84px);
+}
+
+.hero[data-art="band"] .lede {
+  max-width: 68ch;
+  margin-top: 16px;
+}
+
+.bookSection {
+  padding-top: clamp(28px, 3.4vw, 52px);
+}
+
+/* A Prelude to Success: the lights are down and only the spotlight shows him. */
+.shell:has([data-art="spotlight"]) {
+  --sky-a: #0b2622;
+  --sky-b: #0b2622;
+  --sun: #f2c99b;
+}
+
+.shell:has([data-art="spotlight"]):not([data-scrolled]) .nav {
+  --nav-fg: var(--paper);
+  --nav-fg-soft: rgba(246, 239, 224, 0.88);
+  --nav-accent: var(--gold);
+  --nav-line: rgba(246, 239, 224, 0.4);
+}
+
+.shell:has([data-art="spotlight"]):not([data-scrolled]) .navGive {
+  color: var(--paper);
+  border-color: rgba(242, 201, 155, 0.55);
+}
+
+.shell:has([data-art="spotlight"]):not([data-scrolled]) .navGive span {
+  color: var(--gold);
+}
+
+.shell:has([data-art="spotlight"]):not([data-scrolled]) .navCta {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.hero[data-art="spotlight"] {
+  color: var(--gold);
+}
+
+.hero[data-art="spotlight"]::before {
+  right: calc(var(--fig) * 0.03);
+  bottom: calc(var(--fig) * 0.02);
+  width: calc(var(--fig) * 0.62);
+}
+
+.hero[data-art="spotlight"] :is(.kicker, .lede, .ghost, .crumbs a, .crumbs [aria-current]) {
+  color: var(--paper);
+}
+
+.hero[data-art="spotlight"] .crumbs li + li::before {
+  color: var(--paper);
+}
+
+.hero[data-art="spotlight"] .btn {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+/* Custom Songs: the staves run the width of the page. */
+.heroStaves {
+  position: absolute;
+  z-index: -1;
+  right: -2%;
+  bottom: -12%;
+  width: min(62vw, 980px);
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.heroStaves g path {
+  stroke-width: 5;
+}
+
+.heroStaves ellipse {
+  fill: var(--ink);
+  stroke: none;
+}
+
+/* Music: a wall of his nine sleeves. */
+.heroWall {
+  position: absolute;
+  z-index: -1;
+  top: -12%;
+  right: -5%;
+  width: min(54vw, 860px);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  rotate: -7deg;
+}
+
+/* Past Events: the poster is the list of dates. */
+.hero[data-art="tour"] {
+  min-height: 0;
+}
+
+.hero[data-art="tour"] .title {
+  max-width: none;
+}
+
+.hero[data-art="tour"] .lede {
+  max-width: 62ch;
+}
+
+.tour {
+  margin: clamp(40px, 5vw, 72px) 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 4px solid var(--ink);
+}
+
+.tour li {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 2fr) minmax(0, 1.4fr);
+  align-items: baseline;
+  gap: 4px 32px;
+  padding: 14px 0 12px;
+  border-bottom: 1px solid rgba(11, 38, 34, 0.45);
+}
+
+.tour span,
+.tour strong {
+  font-family: var(--font-display);
+  font-size: clamp(25px, 3vw, 44px);
+  font-stretch: 66%;
+  line-height: 0.98;
+  text-transform: uppercase;
+}
+
+.tour span {
+  font-weight: 600;
+}
+
+.tour strong {
+  font-weight: 900;
+}
+
+.tour em {
+  font-style: normal;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* Small print on dark sections was ink on ink. */
+.giftSection .fine,
+.sectionDark .fine {
+  color: rgba(246, 239, 224, 0.82);
+}
+
+.giftSection .fine a,
+.sectionDark .fine a {
+  color: var(--gold);
+}
+
+.footer nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.bookBar {
+  display: none;
+}
+
+@media (max-width: 1000px) {
+  /* The portrait sat under the words at tablet widths. */
+  .hero:not([data-art]).heroPortrait > :is(.title, .lede) {
+    max-width: 46%;
+  }
+
+  .heroPortrait .title {
+    font-size: clamp(46px, 7vw, 70px);
+  }
+}
+
+@media (max-width: 720px) {
+  .hero:not([data-art]).heroPortrait > :is(.title, .lede) {
+    max-width: none;
+  }
+
+  .hero[data-art="band"] {
+    padding-bottom: 28px;
+  }
+
+  .hero[data-art="tour"] {
+    padding-bottom: 48px;
+  }
+
+  .hero[data-art="staves"],
+  .hero[data-art="sleeves"] {
+    padding-bottom: 78vw;
+  }
+
+  .heroStaves {
+    width: 108vw;
+    right: -6vw;
+    bottom: -14vw;
+  }
+
+  .heroWall {
+    top: auto;
+    bottom: -34vw;
+    right: -8vw;
+    width: 116vw;
+  }
+
+  .tour li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* On a phone the form comes first and the explanation follows it. */
+  .bookSection .aside {
+    order: 2;
+  }
+
+  .bookBar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 35;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    background: var(--ink);
+    padding-bottom: env(safe-area-inset-bottom);
+    translate: 0 110%;
+    transition: translate 0.3s ease;
+  }
+
+  .shell[data-scrolled] .bookBar {
+    translate: 0 0;
+  }
+
+  .bookBar a {
+    display: grid;
+    place-items: center;
+    min-height: 60px;
+    font-size: 18px;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--gold);
+  }
+
+  .bookBar a + a {
+    background: var(--gold);
+    color: var(--ink);
+  }
+
+  .shell:has(.bookBar) .footer {
+    padding-bottom: 92px;
+  }
+}
+
+/* ───────── Fit ───────── */
+
+.hero[data-art="band"] .title,
+.hero[data-art="tour"] .title {
+  text-wrap: balance;
+}
+
+.heroStaves {
+  mask-image: linear-gradient(90deg, transparent, #000 22%);
+}
+
+@media (min-width: 721px) and (max-width: 1180px) {
+  .hero[data-art="staves"] {
+    padding-bottom: 50vw;
+  }
+
+  .heroStaves {
+    width: 104vw;
+    right: -2vw;
+    bottom: -20vw;
+    mask-image: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .hero[data-art="sleeves"] {
+    padding-bottom: 98vw;
+  }
+
+  .hero[data-art="spotlight"] {
+    padding-bottom: 88vw;
+  }
+
+  .heroStaves {
+    mask-image: none;
   }
 }

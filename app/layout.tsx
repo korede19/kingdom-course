@@ -14,19 +14,14 @@ const figtree = localFont({
   display: "swap",
 });
 
-const hanken = localFont({
-  src: "../node_modules/@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2",
+// Archivo has a width axis (62% to 125%), which is what lets the headlines be set like a printed show
+// bill: each line narrower or wider so they all fill the same measure.
+const archivo = localFont({
+  src: "../node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2",
   weight: "100 900",
-  variable: "--font-hanken",
+  declarations: [{ prop: "font-stretch", value: "62% 125%" }],
+  variable: "--font-archivo",
   display: "swap",
-});
-
-const unbounded = localFont({
-  src: "../node_modules/@fontsource-variable/unbounded/files/unbounded-latin-wght-normal.woff2",
-  weight: "200 900",
-  variable: "--font-unbounded",
-  display: "swap",
-    preload: false,
 });
 
 const spectral = localFont({
@@ -77,12 +72,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport = {
-  themeColor: "#123b36",
+  themeColor: "#dd8640",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${figtree.variable} ${spectral.variable} ${unbounded.variable} ${hanken.variable}`}>
+    <html lang="en" className={`${figtree.variable} ${spectral.variable} ${archivo.variable}`}>
       <body>
         {children}
         {PLAUSIBLE_DOMAIN ? (

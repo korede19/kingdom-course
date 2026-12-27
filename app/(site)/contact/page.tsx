@@ -29,9 +29,8 @@ export default async function ContactPage({
 
   return (
     <>
-      <section className={styles.hero}>
+      <section className={styles.hero} data-sky="amber" data-art="band">
         <Breadcrumbs trail={[{ name: "Book David", path: "/contact" }]} />
-        <p className={styles.kicker}>Book David</p>
         <h1 className={styles.title}>
           <RiseWords text="Let’s plan an event" />{" "}
           <em>
@@ -44,7 +43,7 @@ export default async function ContactPage({
         </p>
       </section>
 
-      <section className={styles.section}>
+      <section className={`${styles.section} ${styles.bookSection}`}>
         <div className={styles.formWrap}>
           <div className={styles.aside}>
             <p className={styles.eyebrow} {...rv(0)}>

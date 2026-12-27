@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
-import { Fragment } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { SERVICES } from "@/lib/services";
@@ -11,6 +10,9 @@ import { FOOTER_ITEMS } from "@/lib/nav";
 import { ALBUMS } from "@/lib/music";
 import { GiveBand } from "@/components/GiveBand";
 import { QuickBooking } from "@/components/QuickBooking";
+import { Sleeve } from "@/components/Sleeve";
+import { Staves } from "@/components/Staves";
+import { TOUR } from "@/lib/clients";
 import { TESTIMONIALS } from "@/lib/testimonials";
 import { BOOKING_EVENT_TYPES } from "@/lib/booking";
 import { NewsletterForm } from "@/components/NewsletterForm";
@@ -18,35 +20,32 @@ import { LandingMotion } from "./LandingMotion";
 import styles from "./landing.module.css";
 
 
-const SERVICE_CARDS = [
+const POSTERS = [
   {
     slug: "keynote-concert",
-    title: "Keynote Concert",
-    label: "Talk + live music",
+    title: ["Keynote", "Concert"],
+    label: "Talk and live music",
     text: "A keynote talk woven together with live music, so the message is felt as well as heard.",
-    tags: ["Conferences", "Galas", "Churches"],
-    image: "/images/david/smile.jpg",
-    focus: "50% 22%",
+    bestFor: "Conferences, galas, churches",
+    art: "portrait",
   },
   {
     slug: "prelude-to-success",
-    title: "A Prelude to Success",
+    title: ["A Prelude", "to Success"],
     label: "Signature stage show",
     text: "Historical and Broadway characters brought to life, blending education and entertainment.",
-    tags: ["Corporate", "Galas", "Churches"],
-    image: "/images/david/silhouette.jpg",
-    focus: "70% 40%",
+    bestFor: "Corporate events, galas, churches",
+    art: "spotlight",
   },
   {
     slug: "custom-songs",
-    title: "Custom Songs",
+    title: ["Custom", "Songs"],
     label: "An original song",
     text: "A song written for your story, your mission or your moment, with a clear call to action.",
-    tags: ["Fundraisers", "Organisations", "Celebrations"],
-    image: "/images/david/christmas.jpg",
-    focus: "45% 30%",
+    bestFor: "Fundraisers, organisations, celebrations",
+    art: "staves",
   },
-];
+] as const;
 
 const PROOF = ["Xerox", "Rolls-Royce", "Marriott Hotels", "AT&T", "Coca-Cola", "Disney", "ESPN", "Anaheim Angels"];
 
@@ -81,23 +80,8 @@ export const metadata: Metadata = {
 type CssVars = CSSProperties & Record<`--${string}`, string | number>;
 
 /** Scroll-reveal hook-up: `LandingMotion` flips `data-in` when the element enters the viewport. */
-function rv(kind: "up" | "row" | "scale" | "words" | "line", delay = 0) {
+function rv(kind: "up", delay = 0) {
   return { "data-reveal": kind, style: { "--d": delay } as CssVars };
-}
-
-/** Splits text into words that rise out of a mask, one after another. */
-function Words({ text, start = 0 }: { text: string; start?: number }) {
-  return (
-    <>
-      {text.split(" ").map((word, i) => (
-        <Fragment key={i}>
-          <span className={styles.word} style={{ "--i": start + i } as CssVars}>
-            <span className={styles.wordInner}>{word}</span>
-          </span>{" "}
-        </Fragment>
-      ))}
-    </>
-  );
 }
 
 function buildJsonLd() {
@@ -136,6 +120,9 @@ export default async function LandingPage({
   const { type } = await searchParams;
   const defaultType = (BOOKING_EVENT_TYPES as readonly string[]).includes(type ?? "") ? type : undefined;
 
+  // The two quotes that are about a performance. The rest are on Past Events.
+  const voices = [...TESTIMONIALS].sort((x, y) => x.quote.length - y.quote.length).slice(0, 2);
+
   return (
     <div className={styles.page} data-landing="">
       <script
@@ -145,7 +132,6 @@ export default async function LandingPage({
       <LandingMotion />
       <SkipLink />
 
-      {/* ───────── Nav (fixed) ───────── */}
       <header className={styles.nav}>
         <BrandLink className={styles.wordmark} />
         <MegaNav />
@@ -153,7 +139,7 @@ export default async function LandingPage({
           <Link href="/support" className={styles.navGive}>
             <span aria-hidden="true">♥</span> Give
           </Link>
-          <Link href="/contact" className={styles.navSignUp}>
+          <Link href="/contact" className={styles.navCta}>
             Book David
           </Link>
           <MenuButton />
@@ -162,133 +148,105 @@ export default async function LandingPage({
       </header>
 
       <main id="content">
-        {/* ───────── Hero: the Keynote Concert comes first ───────── */}
-        <section className={`${styles.hero} ${styles.keynoteHero}`}>
-          <div className={styles.heroInner}>
-            <div className={styles.heroCopy}>
-              <p
-                className={`${styles.kicker} ${styles.intro}`}
-                style={{ "--d": 0 } as CssVars}
-              >
-                David Dixon · Keynote speaker and singer
-              </p>
-              <h1 className={`${styles.headline} ${styles.keynoteHeadline}`}>
-                <Words text="A keynote and a concert," />
-                <em>
-                  <Words text="in one unforgettable program." start={5} />
-                </em>
-              </h1>
-              <p
-                className={`${styles.lede} ${styles.intro}`}
-                style={{ "--d": 1 } as CssVars}
-              >
-                Live music, true stories and a message shaped around your
-                audience, for conferences, company events, galas, churches and
-                communities.
-              </p>
-              <div
-                className={`${styles.ctaRow} ${styles.intro}`}
-                style={{ "--d": 3 } as CssVars}
-              >
-                <Link href="/contact" className={styles.ctaPrimary}>
-                  Book David
-                  <span aria-hidden="true">→</span>
-                </Link>
-                <Link href="/keynote-concert" className={styles.ctaGhost}>
-                  See how it works
-                </Link>
-              </div>
-            </div>
+        {/* ───────── The poster: David, singing, against the sunset ───────── */}
+        <section className={styles.hero}>
+          <div className={styles.sun} aria-hidden="true">
+            <i />
+            <i />
+            <i />
+          </div>
+          {/* A plain <img>: it is a small vector file, so the image optimiser has nothing to add. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/david/silhouette.svg"
+            alt="David Dixon in silhouette, singing into a microphone beside his guitar"
+            width={2400}
+            height={1596}
+            fetchPriority="high"
+            className={styles.figure}
+          />
+          <div className={styles.ground} aria-hidden="true" />
 
-            <figure className={styles.portrait}>
-              <Image
-                src="/images/david/portrait.jpg"
-                alt="David Dixon speaking into a microphone"
-                fill
-                priority
-                sizes="(min-width: 1000px) 420px, 90vw"
-                className={styles.portraitImage}
-              />
-              <div className={styles.portraitShade} />
-              <figcaption className={styles.portraitCaption}>
-                <q>“WOW” you filled the arena without a microphone.</q>
-                <span>IceDogs Hockey, Long Beach</span>
-              </figcaption>
-            </figure>
+          <div className={styles.heroCopy}>
+            <h1 className={styles.headline}>
+              <span className={styles.l1}>A keynote</span> <span className={styles.l2}>and a concert,</span>{" "}
+              <span className={styles.l3}>in one unforgettable program.</span>
+            </h1>
+            <p className={styles.lede}>
+              David Dixon brings live music, true stories and a message shaped around your audience.
+            </p>
+            <div className={styles.ctaRow}>
+              <Link href="/contact" className={styles.btnInk}>
+                Book David
+              </Link>
+              <Link href="/keynote-concert" className={styles.textLink}>
+                See how it works
+              </Link>
+            </div>
           </div>
         </section>
 
-        {/* ───────── Proof strip ───────── */}
-        <section className={styles.proof} aria-label="Organisations David has performed for">
-          <p>Trusted by</p>
-          <ul>
+        {/* ───────── Billing: who he has played for ───────── */}
+        <section className={styles.billing} aria-label="Organisations David has performed for">
+          <p className={styles.billingLead}>He has performed for</p>
+          <ul className={styles.bill}>
             {PROOF.map((name) => (
               <li key={name}>{name}</li>
             ))}
           </ul>
-        </section>
-
-        {/* ───────── Availability bar ───────── */}
-        <section className={styles.availBar} aria-label="Request a quote">
-          <p>
-            <strong>Planning an event?</strong> Tell us the date and we will check David’s availability.
-          </p>
-          <div>
-            <Link href="#book" className={styles.availCta}>
-              Request a quote
-            </Link>
-            <a href={`tel:${PHONE.tel}`} className={styles.availPhone}>
-              or call {PHONE.display}
-            </a>
+          <div className={styles.avail}>
+            <p>
+              <strong>Planning an event?</strong> Tell us the date and we will check David’s availability.
+            </p>
+            <div>
+              <Link href="#book" className={styles.btnGold}>
+                Request a quote
+              </Link>
+              <a href={`tel:${PHONE.tel}`} className={styles.availPhone}>
+                or call {PHONE.display}
+              </a>
+            </div>
           </div>
         </section>
 
-        {/* ───────── Services ───────── */}
-        <section className={styles.services}>
-          <div className={styles.svcHead}>
-            <div>
-              <p className={styles.eyebrow} {...rv("up")}>
-                What David offers
-              </p>
-              <h2 className={styles.h2} {...rv("words", 1)}>
-                <Words text="Three ways to bring him to your event." />
-              </h2>
-            </div>
-            <p className={styles.svcLede} {...rv("up", 3)}>
-              Every event is different, so there is no price list. Tell us about your audience and we will send
-              a quote shaped around it.
+        {/* ───────── Three shows, three posters ───────── */}
+        <section className={styles.shows}>
+          <div className={styles.showsHead}>
+            <h2 className={styles.h2} {...rv("up")}>
+              Three ways to bring him to your event
+            </h2>
+            <p {...rv("up", 1)}>
+              Every event is different, so there is no price list. Tell us about your audience and we will send a
+              quote shaped around it.
             </p>
           </div>
-          <ul className={styles.svcGrid}>
-            {SERVICE_CARDS.map((card, i) => (
-              <li key={card.slug} className={styles.svcCard} {...rv("up", i)}>
-                <Link href={`/${card.slug}`} className={styles.svcMedia} aria-label={`${card.title}: learn more`}>
-                  <Image
-                    src={card.image}
-                    alt=""
-                    width={640}
-                    height={480}
-                    sizes="(min-width: 900px) 380px, 90vw"
-                    style={{ objectPosition: card.focus }}
-                  />
-                  <span className={styles.svcLabel}>{card.label}</span>
+          <ul className={styles.posters}>
+            {POSTERS.map((p, i) => (
+              <li key={p.slug} {...rv("up", i)}>
+                <Link href={`/${p.slug}`} className={styles.poster} data-art={p.art}>
+                  {p.art === "portrait" ? (
+                    <span className={styles.duotone} aria-hidden="true">
+                      <Image src="/images/david/portrait.jpg" alt="" fill sizes="(min-width: 900px) 400px, 92vw" />
+                    </span>
+                  ) : p.art === "spotlight" ? (
+                    <span className={styles.spot} aria-hidden="true" />
+                  ) : (
+                    <Staves className={styles.staves} />
+                  )}
+                  <span className={styles.posterLabel}>{p.label}</span>
+                  <h3 className={styles.posterTitle}>
+                    <span>{p.title[0]}</span> <span>{p.title[1]}</span>
+                  </h3>
                 </Link>
-                <div className={styles.svcBody}>
-                  <h3>{card.title}</h3>
-                  <p>{card.text}</p>
-                  <ul className={styles.svcTags} aria-label="Best for">
-                    {card.tags.map((t) => (
-                      <li key={t}>{t}</li>
-                    ))}
-                  </ul>
-                  <div className={styles.svcActions}>
-                    <Link href="/contact" className={styles.svcQuote}>
-                      Request a quote
-                    </Link>
-                    <Link href={`/${card.slug}`} className={styles.svcMore}>
-                      Learn more <span aria-hidden="true">→</span>
-                    </Link>
-                  </div>
+                <p className={styles.showText}>{p.text}</p>
+                <p className={styles.showFor}>Best for: {p.bestFor}</p>
+                <div className={styles.showActions}>
+                  <Link href="/contact" className={styles.btnInk}>
+                    Request a quote
+                  </Link>
+                  <Link href={`/${p.slug}`} className={styles.textLink}>
+                    Learn more
+                  </Link>
                 </div>
               </li>
             ))}
@@ -297,30 +255,39 @@ export default async function LandingPage({
 
         {/* ───────── Who books David ───────── */}
         <section className={styles.who}>
-          <p className={styles.eyebrow} {...rv("up")}>
+          <h2 className={styles.h2} {...rv("up")}>
             Who books David
-          </p>
-          <ul className={styles.whoGrid}>
+          </h2>
+          <ul className={styles.whoList}>
             {WHO.map((w, i) => (
               <li key={w.type} {...rv("up", i)}>
                 <Link href={`/?type=${encodeURIComponent(w.type)}#book`} scroll>
                   <strong>{w.title}</strong>
                   <span>{w.text}</span>
-                  <em>Request a quote →</em>
+                  <em>Request a quote</em>
                 </Link>
               </li>
             ))}
           </ul>
         </section>
 
-        {/* ───────── Testimonials ───────── */}
+        {/* ───────── Voices ───────── */}
         <section className={styles.voices}>
-          <p className={styles.eyebrow} {...rv("up")}>
-            In their words
-          </p>
+          <h2 className={styles.tourTitle} {...rv("up")}>
+            Stages that mattered
+          </h2>
+          <ul className={styles.tour}>
+            {TOUR.filter((t) => t.home).map((t) => (
+              <li key={t.what}>
+                <span>{t.when}</span>
+                <strong>{t.what}</strong>
+                <em>{t.where}</em>
+              </li>
+            ))}
+          </ul>
           <div className={styles.voiceGrid}>
-            {TESTIMONIALS.map((t, i) => (
-              <figure key={t.by} className={styles.voice} {...rv("up", i)}>
+            {voices.map((t, i) => (
+              <figure key={t.by} {...rv("up", i)}>
                 <blockquote>{t.quote}</blockquote>
                 <figcaption>
                   <strong>{t.by}</strong>
@@ -329,110 +296,75 @@ export default async function LandingPage({
               </figure>
             ))}
           </div>
-          <p className={styles.voiceMore}>
-            <Link href="/past-events">See past events →</Link>
-          </p>
+          <Link href="/past-events" className={styles.textLink}>
+            See past events
+          </Link>
         </section>
 
-        {/* ───────── How booking works + quick form ───────── */}
-        <section id="book" className={styles.bookSection}>
-          <div className={styles.bookInner}>
-            <div>
-              <p className={styles.eyebrow} {...rv("up")}>
-                How booking works
-              </p>
-              <h2 className={styles.h2} {...rv("words", 1)}>
-                <Words text="Simple from first message to standing ovation." />
-              </h2>
-              <ol className={styles.bookSteps} {...rv("up", 2)}>
-                {SERVICES[0].steps.map((step, i) => (
-                  <li key={step.title}>
-                    <span aria-hidden="true">{i + 1}</span>
-                    <div>
-                      <h3>{step.title}</h3>
-                      <p>{step.text}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-              <p className={styles.callLine}>
-                Prefer to talk? Call <a href={`tel:${PHONE.tel}`}>{PHONE.display}</a>
-              </p>
-            </div>
-            <QuickBooking defaultType={defaultType} />
-          </div>
-        </section>
-
-        {/* ───────── Free music ───────── */}
-        <section id="music" className={styles.music}>
-          <div className={styles.musicInner}>
-            <div className={styles.musicCopy}>
-              <p className={styles.eyebrow} {...rv("up")}>
-                Music by David Dixon
-              </p>
-              <h2 className={styles.h2} {...rv("words", 1)}>
-                <Words text="Songs for the journey." />
-              </h2>
-              <p className={styles.sectionLede} {...rv("up", 3)}>
-                Nine albums of gospel, Broadway, pop and opera, country and
-                more. Every one is free to download. If a song lifts you, give a
-                gift to keep them coming.
-              </p>
-              <div className={styles.musicActions} {...rv("up", 4)}>
-                <Link href="/music" className={styles.ctaPrimary}>
-                  Browse the albums
-                  <span aria-hidden="true">→</span>
-                </Link>
-                <Link href="/music#gift" className={styles.giftLink}>
-                  <span aria-hidden="true">♥</span> Give a gift
-                </Link>
-              </div>
-              <div className={styles.musicGive} {...rv("up", 4)}>
-                <p>
-                  <strong>Free to you, not free to make.</strong> Give monthly:
-                </p>
-                <div>
-                  {[10, 25, 50].map((a) => (
-                    <Link key={a} href={`/support?amount=${a}&frequency=monthly`}>
-                      ${a}
-                    </Link>
-                  ))}
-                  <Link href="/support?frequency=once">One time</Link>
-                </div>
-              </div>
-            </div>
-
-            <ul className={styles.shelf} {...rv("scale", 2)} aria-label="David Dixon's nine albums">
-              {ALBUMS.map((album) => (
-                <li key={album.slug}>
-                  <Link href="/music#albums" className={styles.shelfItem}>
-                    <span className={styles.shelfCover}>
-                      <Image
-                        src={album.cover}
-                        alt=""
-                        width={240}
-                        height={240}
-                        sizes="(min-width: 960px) 170px, 28vw"
-                      />
-                    </span>
-                    <span className={styles.shelfTitle}>{album.title}</span>
-                  </Link>
+        {/* ───────── Booking ───────── */}
+        <section id="book" className={styles.book}>
+          <div>
+            <h2 className={styles.h2} {...rv("up")}>
+              Simple from first message to standing ovation
+            </h2>
+            <ol className={styles.bookSteps} {...rv("up", 1)}>
+              {SERVICES[0].steps.map((step, i) => (
+                <li key={step.title}>
+                  <span aria-hidden="true">{i + 1}</span>
+                  <div>
+                    <h3>{step.title}</h3>
+                    <p>{step.text}</p>
+                  </div>
                 </li>
               ))}
-            </ul>
-            <div className={styles.musicNews} {...rv("up", 5)}>
-              <NewsletterForm source="home" tone="light" heading="Hear about new music first" />
+            </ol>
+            <p className={styles.callLine}>
+              Prefer to talk? Call <a href={`tel:${PHONE.tel}`}>{PHONE.display}</a>
+            </p>
+          </div>
+          <QuickBooking defaultType={defaultType} />
+        </section>
+
+        {/* ───────── The record shelf ───────── */}
+        <section id="music" className={styles.music}>
+          <div className={styles.musicCopy}>
+            <h2 className={styles.h2} {...rv("up")}>
+              Nine albums, free to download
+            </h2>
+            <p className={styles.musicLede} {...rv("up", 1)}>
+              Gospel, Broadway, pop and opera, country and more. If a song lifts you, give a gift to keep them
+              coming.
+            </p>
+            <div className={styles.ctaRow} {...rv("up", 2)}>
+              <Link href="/music" className={styles.btnGold}>
+                Browse the albums
+              </Link>
+              <Link href="/music#gift" className={styles.textLink}>
+                <span aria-hidden="true">♥</span> Give a gift
+              </Link>
+            </div>
+            <div className={styles.musicNews} {...rv("up", 3)}>
+              <NewsletterForm source="home" tone="dark" heading="Hear about new music first" />
             </div>
           </div>
+          <ul className={styles.shelf} aria-label="David Dixon’s nine albums">
+            {ALBUMS.map((album, i) => (
+              <li key={album.slug} {...rv("up", i % 3)}>
+                <Link href="/music#albums">
+                  <Sleeve slug={album.slug} title={album.title} />
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <GiveBand />
 
         {/* ───────── FAQ ───────── */}
-        <section className={styles.faqSection}>
-          <p className={styles.eyebrow} {...rv("up")}>
-            Questions, answered
-          </p>
+        <section className={styles.faq}>
+          <h2 className={styles.h2} {...rv("up")}>
+            Good to know before you book
+          </h2>
           <div className={styles.faqList}>
             {SERVICES[0].faq.map((f) => (
               <details key={f.q}>
@@ -443,29 +375,27 @@ export default async function LandingPage({
           </div>
         </section>
 
+        {/* ───────── Curtain call ───────── */}
         <section className={styles.closing}>
-          <p className={styles.closingVerse} {...rv("words")}>
-            <Words text="Let’s make your event unforgettable." />
-          </p>
-          <p className={styles.closingRef} {...rv("up", 4)}>
-            We reply within two working days
-          </p>
-          <div className={styles.closingCta} {...rv("up", 5)}>
-            <Link href="/contact" className={styles.ctaPrimary}>
+          <h2 {...rv("up")}>
+            <span>Let’s make your event</span> <span>unforgettable.</span>
+          </h2>
+          <div className={styles.ctaRow} {...rv("up", 1)}>
+            <Link href="/contact" className={styles.btnGold}>
               Book David
-              <span aria-hidden="true">→</span>
             </Link>
-            <a href={`tel:${PHONE.tel}`} className={styles.closingSignIn}>
+            <a href={`tel:${PHONE.tel}`} className={styles.textLink}>
               Call {PHONE.display}
             </a>
           </div>
+          <p>We reply within two working days.</p>
         </section>
       </main>
 
       <footer className={styles.footer}>
         <div className={styles.footerTop}>
           <div>
-            <div className={styles.footerBrand}>David Dixon</div>
+            <p className={styles.footerBrand}>David Dixon</p>
             <p className={styles.footerLine}>The SingInspirationalist · Keynote speaker, singer and author</p>
             <p className={styles.footerLine}><a href={`tel:${PHONE.tel}`}>{PHONE.display}</a></p>
           </div>

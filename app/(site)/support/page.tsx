@@ -38,7 +38,7 @@ export default async function SupportPage({
 
   return (
     <>
-      <section className={styles.hero}>
+      <section className={styles.hero} data-sky="gold" data-art="band">
         <Breadcrumbs trail={[{ name: "Give", path: "/support" }]} />
         <p className={styles.kicker}>Give · Always optional</p>
         <h1 className={styles.title}>

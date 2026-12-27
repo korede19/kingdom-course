@@ -1,11 +1,11 @@
 .band {
   background: var(--gold, #f2c99b);
   color: #0b2622;
-  padding: clamp(56px, 7vw, 88px) clamp(20px, 5vw, 72px);
+  padding: clamp(56px, 7vw, 96px) max(clamp(20px, 4.4vw, 64px), calc((100% - 1360px) / 2));
 }
 
 .inner {
-  max-width: 1240px;
+  max-width: 1360px;
   margin: 0 auto;
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
@@ -15,20 +15,20 @@
 
 .eyebrow {
   margin: 0 0 14px;
-  font-size: 12px;
+  font-size: 17px;
   font-weight: 700;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: #8c4b12;
+  color: #6f3808;
 }
 
 .title {
   margin: 0;
-  font-family: var(--font-hanken), var(--font-sans), sans-serif;
+  font-family: var(--font-display), var(--font-sans), sans-serif;
   font-weight: 700;
-  font-size: clamp(30px, 4vw, 50px);
-  line-height: 1.08;
-  letter-spacing: -0.025em;
+  font-weight: 800;
+  font-stretch: 68%;
+  font-size: clamp(40px, 5.2vw, 78px);
+  line-height: 0.94;
+  text-transform: uppercase;
   text-wrap: balance;
 }
 
@@ -49,10 +49,8 @@
 
 .label {
   margin: 0;
-  font-size: 12px;
+  font-size: 17px;
   font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
 }
 
 .chips {
@@ -63,7 +61,7 @@
 
 .chip {
   padding: 12px 22px;
-  border-radius: 999px;
+  border-radius: 3px;
   border: 1.5px solid #0b2622;
   font-weight: 700;
   font-size: 16px;
@@ -84,7 +82,7 @@
   align-items: center;
   gap: 10px;
   padding: 16px 28px;
-  border-radius: 999px;
+  border-radius: 3px;
   background: #0b2622;
   color: var(--gold, #f2c99b);
   font-weight: 700;
@@ -98,7 +96,7 @@
 
 .once {
   margin: 0;
-  font-size: 14px;
+  font-size: 16px;
 }
 
 .once a {

@@ -39,10 +39,10 @@ export const SERVICES: ServiceContent[] = [
       "A keynote talk and a live concert in one. David Dixon blends music, stories and motivational content, shaped around your audience. Request a quote.",
     serviceType: "Keynote speaking and live concert",
     kicker: "Keynote Concert",
-    h1a: "A keynote and a concert,",
-    h1b: "in one unforgettable program.",
+    h1a: "A talk your people will feel,",
+    h1b: "not only hear.",
     lede: "David Dixon combines a keynote talk with live music: the best balance of creative music, inspirational stories and motivational content, shaped around your audience.",
-    introHeading: "A talk your people will feel, not only hear",
+    introHeading: "A keynote and a concert, in one program",
     intro: [
       "A Keynote Concert is a keynote presentation woven together with live music. Stories carry the message, songs make it stick, and the practical takeaways are built around the people in the room.",
       "Before every event, David learns about your audience: who they are, what your goals and objectives are, and what you want them to walk away with. The program is then tailored to fit, so no two Keynote Concerts are the same.",

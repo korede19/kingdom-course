@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { graph, personNode } from "@/lib/schema";
@@ -37,7 +38,16 @@ export default function DavePage() {
     <>
       <JsonLd data={graph(personNode())} />
 
-      <section className={styles.hero}>
+      <section className={`${styles.hero} ${styles.heroPortrait}`}>
+        <div className={styles.heroPhoto}>
+          <Image
+            src="/images/david/portrait.jpg"
+            alt="David Dixon speaking into a microphone"
+            fill
+            priority
+            sizes="(min-width: 721px) 52vw, 100vw"
+          />
+        </div>
         <Breadcrumbs trail={[{ name: "About David", path: "/about" }]} />
         <p className={styles.kicker}>David Dixon · The SingInspirationalist</p>
         <h1 className={styles.title}>

@@ -7,6 +7,8 @@ export type NavItem = { href: string; label: string; hint: string };
 
 export const NAV_ITEMS: NavItem[] = [
   { href: "/keynote-concert", label: "Keynote Concert", hint: "A talk and a concert in one, shaped around your audience" },
+  { href: "/prelude-to-success", label: "A Prelude to Success", hint: "His signature stage show" },
+  { href: "/custom-songs", label: "Custom Songs", hint: "An original song that tells your story" },
   { href: "/music", label: "Music", hint: "Nine albums to download at no cost" },
   { href: "/about", label: "About David", hint: "His story, his message and how he serves" },
   { href: "/past-events", label: "Past Events", hint: "Who David has performed for, and what they say" },
@@ -14,12 +16,8 @@ export const NAV_ITEMS: NavItem[] = [
   { href: "/contact", label: "Book David", hint: "Invite David to speak or sing at your event" },
 ];
 
-/** Footer links: the main pages plus David’s three services, so every page is two clicks from anywhere. */
-export const FOOTER_ITEMS: NavItem[] = [
-  ...NAV_ITEMS,
-  { href: "/prelude-to-success", label: "A Prelude to Success", hint: "His signature stage show" },
-  { href: "/custom-songs", label: "Custom Songs", hint: "An original song that tells your story" },
-];
+/** Footer links: the same pages, so every page is two clicks from anywhere. */
+export const FOOTER_ITEMS: NavItem[] = NAV_ITEMS;
 
 export type MegaLink = { href: string; label: string; hint: string };
 export type MegaGroup = {
